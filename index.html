@@ -87,7 +87,7 @@ spec:
   rollout: {firstCopyFor: 5s, watch: 10s}
 ---
 kind: Postgres
-name: orders</pre><dl><dt>copies, ports</dt><dd>The proxy, the addresses and the traffic shift during a rollout come with it. No sidecar to add.</dd><dt>uses</dt><dd>The service gets its own database login, and the network opens for it alone. No password sits in Git.</dd><dt>rollout</dt><dd>One new copy takes traffic first. A version that does worse goes back by itself.</dd></dl></div></div></section>
+name: orders</pre><dl><dt>copies, ports</dt><dd>The proxy, the addresses and the traffic shift during a rollout come with it. No sidecar to add.</dd><dt>uses</dt><dd>The service gets its own database login and its own permission in the network. No password sits in Git.</dd><dt>rollout</dt><dd>One new copy takes traffic first. A version that does worse goes back by itself.</dd></dl></div></div></section>
 <section class="white"><div class="in"><h2>Losing something takes a person</h2><div class="shots">
 <figure><img src="plan.png" width="1600" height="1000" loading="lazy" alt="The web console shows a plan that deletes a volume, marked 'loses data', and says that the change will wait for a person."><figcaption>A plan that would lose data says so before the commit. After the commit, it still waits until somebody permits the loss.</figcaption></figure>
 <figure><img src="overview.png" width="1600" height="1000" loading="lazy" alt="The overview page of the web console: one thing waits for a person."><figcaption>The overview starts with what waits for you.</figcaption></figure>
