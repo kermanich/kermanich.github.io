@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kermanich: one control plane for your cluster and your cloud</title>
+<meta name="description" content="Every change is planned first, and nothing that holds data is deleted without a signature. Early work, written in Rust, Apache 2.0.">
+<meta property="og:title" content="kermanich">
+<meta property="og:description" content="One control plane for your cluster and your cloud.">
+<meta property="og:image" content="https://kermanich.github.io/chart.png">
+<meta property="og:url" content="https://kermanich.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#12263f;--mag:#b0166f;--buff:#f3cf77;--water:#dcebec;--deep:#a9cdd4;--soft:#41546a;color-scheme:light;
+ --head:"Avenir Next Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;--text:"Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--water);color:var(--ink);font:1.0625rem/1.6 var(--text)}
+.edge{height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 48px,#fff 48px 96px)}
+.in{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
+a{color:var(--mag);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-stretch:condensed;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(4.2rem,15vw,10rem);line-height:.85;letter-spacing:-.03em;margin-left:-.03em}
+h2{font-size:clamp(1.9rem,4.4vw,2.7rem);margin-bottom:1.4rem}h3{font-size:1.3rem}
+header .in{padding-block:clamp(30px,6vw,64px) 24px;display:grid;gap:26px 56px;align-items:end;grid-template-columns:auto minmax(0,1fr)}
+.lead{font-size:clamp(1.2rem,2.2vw,1.45rem);line-height:1.4;margin:0;max-width:30em}
+.go{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:18px}.btn{background:var(--ink);color:#fff;text-decoration:none;padding:11px 20px;font-weight:600}.btn:hover{background:var(--mag)}
+.status{background:var(--buff);border-block:3px solid var(--ink)}.status p{margin:0 auto;padding-block:14px}
+.chart img{display:block;width:100%;height:auto;max-width:1520px;margin:auto}.route{display:none}
+section{padding-block:clamp(44px,7vw,80px)}.white{background:#fff}.ink{background:var(--ink);color:#e6f0f2}.buff{background:var(--buff)}
+.row{display:grid;grid-template-columns:5fr 7fr;gap:6px 48px;padding-block:20px;border-top:2px solid var(--deep)}.row p{margin:0}.row>p{color:var(--soft)}.row h3{margin-bottom:4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin:0}.nums div{display:flex;flex-direction:column}.nums dt{order:2;font-weight:650;line-height:1.35}.nums dd{margin:0}.nums .n{order:1;font:700 clamp(2.6rem,6vw,3.9rem)/1.05 var(--head);font-stretch:condensed;color:var(--mag)}.nums .d{order:3;color:var(--soft);font-size:1rem;line-height:1.45;margin-top:3px}
+.note{color:var(--soft);font-size:1rem;margin:32px 0 0;max-width:46em}
+.code{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px}pre{margin:0;overflow-x:auto;font:.92rem/1.65 var(--mono)}mark{background:var(--buff);color:var(--ink)}
+.code dl{margin:0}.code dt{font:700 .95rem var(--mono);color:var(--buff)}.code dd{margin:3px 0 20px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border:2px solid var(--ink)}figcaption{margin-top:12px;max-width:40em}.shots{display:grid;grid-template-columns:1fr 1fr;gap:36px}.shots figure:first-child{grid-column:1/-1}
+.buff ul{margin:0;padding-left:1.1em;max-width:48em}.buff li{margin-bottom:12px}
+.repos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px 40px}.repos a{font:700 1.35rem var(--head);font-stretch:condensed}.repos span{display:block}
+footer{background:var(--ink);color:#e6f0f2}footer .in{padding-block:26px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer a{color:var(--buff)}
+@media(max-width:800px){header .in,.row,.code,.shots{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+ .chart{display:none}.route{display:block;padding-block:12px 40px}.route ol{list-style:none;margin:0;padding:0 0 0 30px;border-left:5px solid var(--mag);margin-left:9px}.route li{position:relative;padding-bottom:22px}.route li:last-child{padding-bottom:0}.route li:before{content:"";position:absolute;left:-43px;top:4px;width:15px;height:15px;border:4px solid var(--mag);background:var(--water);border-radius:50%}.route p{margin:2px 0 0}}
+@media(max-width:430px){.nums{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="edge"></div>
+<header><div class="in"><h1>kermanich</h1><div><p class="lead">One control plane for your cluster and your cloud. Every change is planned first, and nothing that holds data is deleted without a signature.</p><div class="go"><a class="btn" href="https://github.com/kermanich/design/blob/main/IDEA.md">Read the design</a><a href="https://github.com/kermanich">Code on GitHub</a></div></div></div></header>
+<main>
+<div class="chart"><img src="chart.png" width="3040" height="1424" alt="A nautical chart. A commit in Git passes a plan and a gate, where losing data waits for a signed approval, and reaches the core, drawn as a ship's wheel. The core steers two islands: your machines and your cloud. A dashed line leads back: real state is read all the time, so drift shows up as a change to plan."></div>
+<div class="route in"><ol>
+<li><h3>Git</h3><p>A commit says what should exist. One branch can feed many installations.</p></li>
+<li><h3>Plan</h3><p>Each controller must say what it would do, without doing it.</p></li>
+<li><h3>Gate</h3><p>Most changes pass. Losing data waits for a signed approval.</p></li>
+<li><h3>Core</h3><p>Three members, one Raft log. The audit row is written in the same transaction as the change.</p></li>
+<li><h3>Your machines and your cloud</h3><p>Real state is read back all the time, so drift shows up as a change to plan.</p></li></ol></div>
+<div class="status"><p class="in"><strong>Early work, not ready for production.</strong> <a href="#not-yet" style="color:inherit">See what it can&rsquo;t do yet.</a></p></div>
+<section class="white"><div class="in"><h2>What changes for a platform team</h2>
+<div class="row"><p>Two control planes, two languages, and glue between a cluster and the cloud it runs in.</p><div><h3>One typed model</h3><p>A service says <code>uses: Postgres/orders</code>. The login, the network opening and the start order follow from that line.</p></div></div>
+<div class="row"><p>Terraform shows a plan, then stops watching. Kubernetes controllers keep watching, but don&rsquo;t show a plan first.</p><div><h3>Both at once</h3><p>Continuous control, and a plan for every change before it happens.</p></div></div>
+<div class="row"><p>A deleted file, an empty response or a bad filter can take real data with it.</p><div><h3>Missing never means delete</h3><p>Empty or unreadable input means hold. A lost database is never quietly replaced by an empty one: it asks.</p></div></div>
+<div class="row"><p>A state file to lock, split and repair, and orphans after a crash halfway.</p><div><h3>No state file</h3><p>A replicated store, and the intent is written down before every cloud call, so a restart knows what was under way.</p></div></div>
+<div class="row"><p>Network, ingress, secrets, GitOps and rollouts are separate products with separate upgrades.</p><div><h3>One release</h3><p>These parts ship, are tested and are upgraded together. Databases, storage and clouds stay replaceable.</p></div></div>
+</div></section>
+<section><div class="in"><h2>Measured, not promised</h2><dl class="nums">
+<div><dt>of 236,740 requests failed</dt><dd class="n">0</dd><dd class="d">during 12 rollouts under load, on three machines</dd></div>
+<div><dt>from commit to a working shop</dt><dd class="n">12 s</dd><dd class="d">with Postgres, secrets and HTTPS, on one machine</dd></div>
+<div><dt>from total loss to answering again</dt><dd class="n">2 min 55 s</dd><dd class="d">machine and disk deleted, then restored on an empty machine</dd></div>
+<div><dt>until traffic avoids a dead machine</dt><dd class="n">0.3 s</dd><dd class="d">10 of 20,000 requests failed, at 1,000 a second</dd></div>
+<div><dt>slowest status reply under overload</dt><dd class="n">13 ms</dd><dd class="d">with programs hogging CPU, memory and disk. Without protection: 30 s</dd></div>
+<div><dt>tests on the core alone</dt><dd class="n">298</dd><dd class="d">with a simulator that injects crashes, lost messages and power cuts</dd></div></dl>
+<p class="note">Measured on 20 and 21 December 2026, on one to three Debian virtual machines with 3 GB each, all on one computer.</p></div></section>
+<section class="ink"><div class="in"><h2>A service and its database</h2><div class="code"><pre tabindex="0" aria-label="Example configuration">kind: Service
+name: shop
+spec:
+  copies: 3
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: registry.example/shop@sha256:…
+        ports: {http: 8080}
+<mark>  uses:
+    - {ref: Postgres/orders, as: DB}
+    - {ref: Secret/session-key, as: SESSION}</mark>
+  rollout: {firstCopyFor: 5s, watch: 10s}
+---
+kind: Postgres
+name: orders</pre><dl><dt>copies, ports</dt><dd>The proxy, the addresses and the traffic shift during a rollout come with it. No sidecar to add.</dd><dt>uses</dt><dd>The service gets its own database login, and the network opens for it alone. No password sits in Git.</dd><dt>rollout</dt><dd>One new copy takes traffic first. A version that does worse goes back by itself.</dd></dl></div></div></section>
+<section class="white"><div class="in"><h2>Losing something takes a person</h2><div class="shots">
+<figure><img src="plan.png" width="1600" height="1000" loading="lazy" alt="The web console shows a plan that deletes a volume, marked 'loses data', and says that the change will wait for a person."><figcaption>A plan that would lose data says so before the commit. After the commit, it still waits until somebody permits the loss.</figcaption></figure>
+<figure><img src="overview.png" width="1600" height="1000" loading="lazy" alt="The overview page of the web console: one thing waits for a person."><figcaption>The overview starts with what waits for you.</figcaption></figure>
+<figure><img src="rollout.png" width="1600" height="1000" loading="lazy" alt="A rollout that went back because 34 percent of requests to the new version failed."><figcaption>A version that failed 34% of its requests went back by itself.</figcaption></figure></div></div></section>
+<section class="buff" id="not-yet"><div class="in"><h2>What it can&rsquo;t do yet</h2><ul>
+<li>It is not ready for production. The AWS engine and plans on GitHub pull requests have only met simulators.</li>
+<li>The largest real cluster so far has three machines. 500 were only simulated.</li>
+<li>When a machine dies, POST and gRPC calls under way can fail. Only reads are retried.</li>
+<li>A backup holds the installation and its secrets, not the contents of your databases.</li>
+<li>There is no Kubernetes API, on purpose. kubectl and operators do not carry over.</li>
+<li>There are no binary releases. You build it from source.</li></ul></div></section>
+<section><div class="in"><h2>Where to look</h2><ul class="repos">
+<li><a href="https://github.com/kermanich/design">design</a><span>Start here: the idea, a design for each resource, and the research behind it.</span></li>
+<li><a href="https://github.com/kermanich/core">core</a><span>The control plane: store, plans, the gate, Git sync, command line. How to try it.</span></li>
+<li><a href="https://github.com/kermanich/node">node</a><span>The agent on each machine: containers, network, traffic, disks.</span></li>
+<li><a href="https://github.com/kermanich/sdk">sdk</a><span>Shared types, file format, protocols and the simulator.</span></li>
+<li><a href="https://github.com/kermanich/ui">ui</a><span>The web console.</span></li>
+<li><a href="https://github.com/kermanich/aws">aws</a><span>The engine for AWS.</span></li>
+<li><a href="https://github.com/kermanich/postgres">postgres</a><span>Databases on your own machines.</span></li>
+<li><a href="https://github.com/kermanich/bucket">bucket</a> and <a href="https://github.com/kermanich/registry">registry</a><span>Planned. Only specs so far.</span></li></ul></div></section>
+</main>
+<footer><div class="in"><span><strong>kermanich</strong> is Ukrainian for helmsman.</span><span>Written in Rust. <a href="https://github.com/kermanich/core/blob/main/LICENSE">Apache 2.0</a>.</span></div></footer>
+<div class="edge"></div>
+</body></html>
