@@ -36,7 +36,7 @@ section{padding-block:clamp(44px,7vw,80px)}.white{background:#fff}.ink{backgroun
 figure{margin:0}figure img{display:block;width:100%;height:auto;border:2px solid var(--ink)}figcaption{margin-top:12px;max-width:40em}.shots{display:grid;grid-template-columns:1fr 1fr;gap:36px}.shots figure:first-child{grid-column:1/-1}
 .buff ul{margin:0;padding-left:1.1em;max-width:48em}.buff li{margin-bottom:12px}
 .repos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px 40px}.repos a{font:700 1.35rem var(--head);font-stretch:condensed}.repos span{display:block}
-footer{background:var(--ink);color:#e6f0f2}footer .in{padding-block:26px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer a{color:var(--buff)}
+footer{background:var(--ink);color:#e6f0f2}footer .in{padding-block:26px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}footer a{color:var(--buff)}.sig{display:flex;gap:16px;align-items:center;line-height:1.4}
 @media(max-width:800px){header .in,.row,.code,.shots{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
  .chart{display:none}.route{display:block;padding-block:12px 40px}.route ol{list-style:none;margin:0;padding:0 0 0 30px;border-left:5px solid var(--mag);margin-left:9px}.route li{position:relative;padding-bottom:22px}.route li:last-child{padding-bottom:0}.route li:before{content:"";position:absolute;left:-43px;top:4px;width:15px;height:15px;border:4px solid var(--mag);background:var(--water);border-radius:50%}.route p{margin:2px 0 0}}
 @media(max-width:430px){.nums{grid-template-columns:minmax(0,1fr)}}
@@ -47,7 +47,7 @@ footer{background:var(--ink);color:#e6f0f2}footer .in{padding-block:26px;display
 <div class="edge"></div>
 <header><div class="in"><h1>kermanich</h1><div><p class="lead">One control plane for your cluster and your cloud. Every change is planned first, and nothing that holds data is deleted without a signature.</p><div class="go"><a class="btn" href="https://github.com/kermanich/design/blob/main/IDEA.md">Read the design</a><a href="https://github.com/kermanich">Code on GitHub</a></div></div></div></header>
 <main>
-<div class="chart"><img src="chart.png" width="3040" height="1424" alt="A nautical chart. A commit in Git passes a plan and a gate, where losing data waits for a signed approval, and reaches the core, drawn as a ship's wheel. The core steers two islands: your machines and your cloud. A dashed line leads back: real state is read all the time, so drift shows up as a change to plan."></div>
+<div class="chart"><img src="chart.png" width="3040" height="1424" alt="A nautical chart. A commit in Git passes a plan and a gate, where losing data waits for a signed approval, and reaches the core, drawn as the kermanich logo: the yellow and blue signal flag for the letter K. The core steers two islands: your machines and your cloud. A dashed line leads back: real state is read all the time, so drift shows up as a change to plan."></div>
 <div class="route in"><ol>
 <li><h3>Git</h3><p>A commit says what should exist. One branch can feed many installations.</p></li>
 <li><h3>Plan</h3><p>Each controller must say what it would do, without doing it.</p></li>
@@ -109,6 +109,6 @@ name: orders</pre><dl><dt>copies, ports</dt><dd>The proxy, the addresses and the
 <li><a href="https://github.com/kermanich/postgres">postgres</a><span>Databases on your own machines.</span></li>
 <li><a href="https://github.com/kermanich/bucket">bucket</a> and <a href="https://github.com/kermanich/registry">registry</a><span>Planned. Only specs so far.</span></li></ul></div></section>
 </main>
-<footer><div class="in"><span><strong>kermanich</strong> is Ukrainian for helmsman.</span><span>Written in Rust. <a href="https://github.com/kermanich/core/blob/main/LICENSE">Apache 2.0</a>.</span></div></footer>
+<footer><div class="in"><span class="sig"><img src="icon.svg" width="44" height="44" alt=""><span><strong>kermanich</strong> is Ukrainian for helmsman.<br>The logo is the signal flag for the letter K.</span></span><span>Written in Rust. <a href="https://github.com/kermanich/core/blob/main/LICENSE">Apache 2.0</a>.</span></div></footer>
 <div class="edge"></div>
 </body></html>
