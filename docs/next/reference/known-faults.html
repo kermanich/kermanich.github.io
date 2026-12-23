@@ -20,6 +20,49 @@
 <article><h1 id="known-faults">Known faults</h1>
 <p class="lead">What is wrong in this release, how often it happens, and what you can do until it is repaired. What does not exist yet is another list: <a href="../operate/go-live.html#what-does-not-exist-yet">Before real users come</a>.</p>
 <p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;name&gt;</var></code>, with your own.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines">A backup of the installation may lack the newest secrets, or fail, on several machines</a></li><li><a href="#a-program-that-writes-a-lot-is-ended-when-its-volumegroup-lies-on-a-file">A program that writes a lot is ended when its volumeGroup lies on a file</a></li><li><a href="#after-a-dead-disk-create-empty-does-nothing">After a dead disk, create-empty does nothing</a></li><li><a href="#a-leader-without-a-vote-after-two-of-five-members-were-taken-out">A leader without a vote, after two of five members were taken out</a></li><li><a href="#a-volume-with-class-aws-waits-for-ever-on-the-first-machines">A Volume with class: aws waits for ever on the first machines</a></li><li><a href="#after-create-empty-a-second-loss-without-a-question-with-ceph-or-ebs">After create-empty, a second loss without a question, with Ceph or EBS</a></li></ul></nav><h2 id="a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines">A backup of the installation may lack the newest secrets, or fail, on several machines<a class="here" href="#a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines" aria-label="Link to: A backup of the installation may lack the newest secrets, or fail, on several machines">#</a></h2>
+<p><strong>When it happens.</strong> Only with several members, when the core leads on one of them and OpenBao is active on another. That is normal after an upgrade or a restart. The backup takes the secrets from the OpenBao on its own machine, and that one is not the active one then.</p>
+<p><strong>What you see.</strong></p>
+<ul>
+<li><strong>Secrets are missing:</strong> you see nothing. The backup counts as good and stands in the list. It happens when that OpenBao does not get what the others write, for example because a firewall lets the core through and not OpenBao. Then everything since that moment is missing: secrets, and the keys of new encrypted volumes too.</li>
+<li><strong>It fails:</strong> <code>kermanich backup setup</code> or <code>kermanich backup now</code> ends with <code>sys/storage/raft/snapshot: no reason given (307)</code>. The next try comes by itself after 15 minutes.</li>
+</ul>
+<p><strong>What you can do.</strong> Make a backup on a member where both are together, above all before an upgrade, and after you stored something that you cannot replace. These steps are for an installation <strong>with three members</strong>. Do them when nobody else works on the machines.</p>
+<ol>
+<li><p>See on which member the core leads. All three have to say <code>up to date</code>. If one does not, stop here and repair that first:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich member list</code></pre><p class="skip">Not tested: only for an installation with several members in this state</p></div>
+</li>
+<li><p>Find the member where OpenBao is active. Look at the line <code>OpenBao</code> on each of them. The one that says only <code>unlocked</code> is it. The others say <code>unlocked, and another member leads</code>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich doctor</code></pre><p class="skip">Not tested: only for an installation with several members in this state</p></div>
+<p>Do not rely on <code>doctor</code> to tell you that an OpenBao is cut off from the others.</p>
+</li>
+<li><p>If both are the same member, go on with step 4. If not, bring the lead of the core to the member where OpenBao is active. The <strong>third</strong> member is the one where neither of them leads. Stop only the core there, and wait 10 seconds:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo systemctl stop kermanich-core
+sleep 10</code></pre><p class="skip">Not tested: only for an installation with several members in this state</p></div>
+<p>Then on the member <strong>where the core leads</strong>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich member hand-over</code></pre><p class="skip">Not tested: only for an installation with several members in this state</p></div>
+<p>Then on the third member again, <strong>also if something went wrong before</strong>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo systemctl start kermanich-core</code></pre><p class="skip">Not tested: only for an installation with several members in this state</p></div>
+<p><code>kermanich member list</code> has to say <code>leads</code> at the member where OpenBao is active. While the third core is stopped, both others are needed. If one of them fails in these seconds, your programs go on, but nothing is deployed or moved until one is back. Never stop two of the three cores.</p>
+</li>
+<li><p>Make the backup on the member where both lead now, and look that the new one stands in the list:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich backup now
+kermanich backup list</code></pre><p class="skip">Not tested: only for an installation with several members in this state</p></div>
+</li>
+</ol>
+<p>Do not simply start the leading core anew until it fits. The lead can go to and fro between the same two members and never reach the third.</p>
+<p><strong>If you cannot bring them together,</strong> for example with five members, where nobody has tried this: the backups go on every 15 minutes if something changed, and in our tests nothing was missing while the OpenBao got what the others wrote. But you cannot be sure of it. So keep a copy of every value that you stored yourself with <code>kermanich secret set</code> in another safe place, such as the password manager of your company, until this is repaired. Secrets that kermanich generated, and the keys of encrypted volumes, cannot be kept that way.</p>
+<p>Do not delete older backups because of this. The list also shows how old the last one is, and <a href="../alerts/backup.html">an alert</a> tells you when it gets too old, if you have alerts set up. Neither of them notices that secrets are missing.</p>
+<p><strong>How sure this is.</strong></p>
+<ul>
+<li><strong>Missing secrets:</strong> shown with three real OpenBao and the same way of taking their content, not with <code>kermanich backup now</code> on machines. One was cut off, 50 secrets were stored, and what it gave had none of them and came without a fault. One that only stood still for up to 30 seconds lacked nothing, in two tries.</li>
+<li><strong>The fault with (307):</strong> on virtual machines, with the connection in place. The first backup, the one that <code>backup setup</code> makes, failed in two of two new installations. Five later ones were made and read back. Nobody counted whether they had all secrets.</li>
+<li><strong>The way out:</strong> done by hand on three virtual machines, 6 of 6 times, in every direction, 11 to 12 seconds each. Starting the leading core anew instead: 14 times in a row, and the lead never came to the third member.</li>
+</ul>
+<h2 id="a-program-that-writes-a-lot-is-ended-when-its-volumegroup-lies-on-a-file">A program that writes a lot is ended when its <code>volumeGroup</code> lies on a file<a class="here" href="#a-program-that-writes-a-lot-is-ended-when-its-volumegroup-lies-on-a-file" aria-label="Link to: A program that writes a lot is ended when its volumeGroup lies on a file">#</a></h2>
+<p><strong>What you see.</strong> <code>OutOfMemory</code>, although the program itself needs little memory. The copy starts again, or the file that it wrote is not complete.</p>
+<p><strong>When it happens.</strong> The <code>volumeGroup</code> of the machine lies on a file and not on a disk, as in a practice installation (<code>losetup</code>), and the program writes much more at once than its memory limit. In our guide a program with <code>64Mi</code> that wrote 1.6 GB did not get through in 2 of 2 runs. In the second one the log of the kernel shows that it was ended after 5 seconds; of the first one there is no such log. The cause is being looked at. With a disk of its own this did not happen in our <a href="changes.html#programs-that-write-a-lot-to-a-volume">tests on virtual machines</a>.</p>
+<p><strong>What you can do.</strong> Use a disk or a partition of its own for <code>volumeGroup</code>. For practice, give the program more memory: with <code>256Mi</code> the same guide ran to its end.</p>
 <h2 id="after-a-dead-disk-create-empty-does-nothing">After a dead disk, <code>create-empty</code> does nothing<a class="here" href="#after-a-dead-disk-create-empty-does-nothing" aria-label="Link to: After a dead disk, create-empty does nothing">#</a></h2>
 <p><strong>What you see.</strong> The disk for volumes of a machine has died, the machine itself lives, and a new disk is in. You answer the question about a <code>Volume</code> with <code>create-empty</code>. The answer is noted, and at once the same question is there again. The program goes on waiting with <code>VolumeMissing</code>.</p>
 <p><strong>When it happens.</strong> Only if the machine is the same as before. If the whole machine is dead and the volume begins elsewhere, the answer works.</p>
@@ -50,6 +93,22 @@ systemctl start kermanich-node</code></pre></div>
 <li><p>The volume is made now, and the program starts. In our run no second answer was needed. If the question is still there after some minutes, answer <code>create-empty</code> once more. Then bring your data back.</p>
 </li>
 </ol>
+<h2 id="a-leader-without-a-vote-after-two-of-five-members-were-taken-out">A leader without a vote, after two of five members were taken out<a class="here" href="#a-leader-without-a-vote-after-two-of-five-members-were-taken-out" aria-label="Link to: A leader without a vote, after two of five members were taken out">#</a></h2>
+<p><strong>What you see.</strong> <code>kermanich member list</code> shows a member that leads and was taken out before, and another one that stays at <code>catches up</code> and never ends.</p>
+<p><strong>When it happens.</strong> Two of five members are taken out, and the lead of the core goes to one of them in the middle of it. It then leads on without a vote, and only three members vote. Orders and answers go on, and nothing is lost. But only <strong>one</strong> more member may fail, and not two.</p>
+<p><strong>What you can do.</strong> Give the lead away, on the member that leads. After that all five get their votes by themselves:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich member hand-over
+kermanich member list</code></pre><p class="skip">Not tested: only for an installation that has this fault</p></div>
+<p><strong>How sure this is.</strong> Shown with simulated machines, on the code of this release. In 10 of 10 runs the leader still had no vote after two minutes, and <code>member hand-over</code> ended it in 10 of 10. The test took the two votes away directly. That it comes about when two members are taken out was seen with simulated machines too, with a later state of the code. Nobody has seen it on real machines, and nobody has tried the way out there.</p>
+<h2 id="a-volume-with-class-aws-waits-for-ever-on-the-first-machines">A <code>Volume</code> with <code>class: aws</code> waits for ever on the first machines<a class="here" href="#a-volume-with-class-aws-waits-for-ever-on-the-first-machines" aria-label="Link to: A Volume with class: aws waits for ever on the first machines">#</a></h2>
+<p><strong>What you see.</strong> The volume is not ready, and <code>kermanich why</code> says of each machine that it <code>has no label ec2-instance</code>.</p>
+<p><strong>When it happens.</strong> Every machine that is there also has a core, such as the three first machines of an installation in AWS. AWS does not let kermanich give disks to these machines, on purpose.</p>
+<p><strong>What you can do.</strong> <strong>Do not set that label on them.</strong> It does not help: AWS then refuses with <code>not authorized to perform: ec2:AttachVolume</code>. Instead, one of these:</p>
+<ul>
+<li>Add a <a href="kinds/NodeGroup.html">NodeGroup</a>. Its machines can have such disks. For a program that shall go on elsewhere with its disk, it needs two machines in one zone.</li>
+<li>Leave <code>class: aws</code> out. Then the disk is on the machine of its program, and stays there.</li>
+</ul>
+<p><strong>How sure this is.</strong> Seen with a simulated AWS, not in a real account. That it waits for ever was read in the code of this release, and not shown. Nobody has tried the ways out in a real account.</p>
 <h2 id="after-create-empty-a-second-loss-without-a-question-with-ceph-or-ebs">After <code>create-empty</code>, a second loss without a question, with Ceph or EBS<a class="here" href="#after-create-empty-a-second-loss-without-a-question-with-ceph-or-ebs" aria-label="Link to: After create-empty, a second loss without a question, with Ceph or EBS">#</a></h2>
 <p><strong>Read in the code. Nobody has seen it happen.</strong> It concerns a <code>Volume</code> of the class <code>ceph</code> or <code>aws</code>, and only after a person answered <code>create-empty</code>. Volumes on the disks of the machine itself are not affected, and neither is a volume that was just created for the first time.</p>
 <p><strong>What can happen.</strong> The program loses what it has written since that answer, and starts on an empty volume again, although a person should have been asked a second time. kermanich deletes nothing by it: the content was gone before.</p>
