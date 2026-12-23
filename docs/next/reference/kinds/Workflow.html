@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Workflow · kermanich next</title>
+<meta name="description" content="Steps that take time and survive everything.">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../docs.js" defer data-up="../../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../../index.html"><img src="../../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../../develop/laptop.html">Try</a></li><li><a href="../../concepts/parts.html">How it works</a></li><li><a href="../../develop/check.html">Develop</a></li><li><a href="../../operate/get.html">Operate</a></li><li><a href="../../security/model.html">Security</a></li><li><a href="../../aws/from-empty.html">AWS</a></li><li><a href="../../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../../all.html">All pages</a> <a href="../../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../../reference/commands.html">Commands</a></li><li><a href="../../reference/exit-codes.html">Exit codes</a></li><li><a href="../../reference/faults.html">Faults by name</a></li><li><a href="../../reference/known-faults.html">Known faults</a></li><li><a href="../../reference/settings.html">Setting files</a></li><li><a href="../../reference/ports.html">Ports and addresses</a></li><li><a href="../../reference/roles.html">Roles and rights</a></li><li><a href="../../reference/audit.html">History and audit log</a></li><li><a href="../../reference/numbers.html">Numbers</a></li><li><a href="../../reference/limits.html">Limits</a></li><li><a href="../../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../../reference/changes.html">What changes when you apply again</a></li><li><a href="../../reference/aws-types.html">Types of AWS</a></li><li><a href="../../reference/engines.html">The protocol for engines</a></li><li><a href="../../reference/kinds/index.html">Kinds</a><ul><li><a href="../../reference/kinds/Alert.html">Alert</a></li><li><a href="../../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../../reference/kinds/Config.html">Config</a></li><li><a href="../../reference/kinds/Domain.html">Domain</a></li><li><a href="../../reference/kinds/Entry.html">Entry</a></li><li><a href="../../reference/kinds/Identity.html">Identity</a></li><li><a href="../../reference/kinds/Job.html">Job</a></li><li><a href="../../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../../reference/kinds/Route.html">Route</a></li><li><a href="../../reference/kinds/Secret.html">Secret</a></li><li><a href="../../reference/kinds/Service.html">Service</a></li><li><a href="../../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../../reference/kinds/Volume.html">Volume</a></li><li><a href="../../reference/kinds/Workflow.html" aria-current="page">Workflow</a></li><li><a href="../../reference/kinds/Check.html">Check</a></li><li><a href="../../reference/kinds/Pod.html">Pod</a></li><li><a href="../../reference/kinds/Step.html">Step</a></li><li><a href="../../reference/kinds/Uses.html">Uses</a></li><li><a href="../../reference/kinds/End.html">End</a></li><li><a href="../../reference/kinds/Target.html">Target</a></li><li><a href="../../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="workflow">Workflow</h1>
+<p class="lead">Steps that take time and survive everything.</p>
+<h2 id="example">Example<a class="here" href="#example" aria-label="Link to: Example">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Workflow
+name: new-login
+spec:
+  steps:
+    - id: ask
+      deadline: 1d
+      ask: Rotate the login of the database now?
+    - id: rotate
+      after: [ask]
+      deadline: 10m
+      operation: {on: Postgres/orders, name: rotate}
+    - id: healthy
+      after: [rotate]
+      deadline: 30m
+      check: {health: Service/shop, for: 5m}</code></pre></div>
+<h2 id="fields">Fields<a class="here" href="#fields" aria-label="Link to: Fields">#</a></h2>
+<p>All of them stand below <code>spec</code>. How to read the table: <a href="index.html#how-to-read-a-page">Kinds</a>.</p>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">A change</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>inputs</code></div></td><td data-of="Type"><div>by name: fields below</div></td><td data-of="Default"><div></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>What a start has to give, by name.</div></td></tr>
+<tr><td data-of="Field"><div><code>inputs.*.type</code></div></td><td data-of="Type"><div><code>commit</code>, <code>text</code>, <code>int</code>, <code>bool</code>, <code>duration</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>What may be given. commit: 40 letters and digits of Git.</div></td></tr>
+<tr><td data-of="Field"><div><code>inputs.*.default</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>Without it every start has to give the value.</div></td></tr>
+<tr><td data-of="Field"><div><code>steps</code></div></td><td data-of="Type"><div>list: <a href="Step.html">Step</a></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>Each has an <code>id</code>, a <code>deadline</code>, <code>after</code>, and one of raisePin, operation, check, wait, ask, run, call.</div></td></tr>
+</tbody></table>
+<p>On the command line: <code>kermanich explain Workflow</code>. Version of this kind: 1.0.0.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../../reference/kinds/Volume.html"><span>Before</span> Volume</a><a href="../../reference/kinds/Check.html"><span>Next</span> Check</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/kinds/Workflow.md">Source of this page</a></span></div></footer>
+</body></html>

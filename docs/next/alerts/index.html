@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Alerts · kermanich next</title>
+<meta name="description" content="An alert means that a person is needed. There are few of them, and each has a page: what it means, what to do, and when it is over.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html" aria-current="page">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="alerts">Alerts</h1>
+<p class="lead">An alert means that a person is needed. There are few of them, and each has a page: what it means, what to do, and when it is over.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<p><code>kermanich alert</code> lists what is wrong now, with the address of the page. The console and <code>kermanich status</code> show the same. The built-in alerts are always on.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#machines">Machines</a></li><li><a href="#your-objects">Your objects</a></li><li><a href="#room">Room</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#addresses">Addresses</a></li><li><a href="#updates-of-the-system">Updates of the system</a></li><li><a href="#power">Power</a></li><li><a href="#safety-net">Safety net</a></li><li><a href="#how-you-are-told">How you are told</a></li><li><a href="#not-now">Not now</a></li></ul></nav><h2 id="machines">Machines<a class="here" href="#machines" aria-label="Link to: Machines">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="machine-lost.html">A machine does not answer</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>machine:<var>&lt;machine&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="machine-core.html">The core on one machine does not answer</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>machine:<var>&lt;machine&gt;</var>/core</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="machine-keys.html">The keys of a machine do not open</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>machine:<var>&lt;machine&gt;</var>/keys</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="machine-power.html">The core cannot switch a machine off</a></div></td><td data-of="Urgent"><div>no</div></td><td data-of="Name"><div><code>machine:<var>&lt;machine&gt;</var>/power</code></div></td></tr>
+</tbody></table>
+<h2 id="your-objects">Your objects<a class="here" href="#your-objects" aria-label="Link to: Your objects">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="question.html">Something waits for a person</a></div></td><td data-of="Urgent"><div>no, except for a machine that shall be switched off</div></td><td data-of="Name"><div><code>question:<var>&lt;namespace&gt;</var>/<var>&lt;object&gt;</var>#<var>&lt;operation&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="not-ready.html">Something is not ready</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>ready:<var>&lt;namespace&gt;</var>/<var>&lt;object&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="renewal.html">A certificate or token is not renewed</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>renewal:<var>&lt;namespace&gt;</var>/<var>&lt;object&gt;</var>/<var>&lt;what&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="own-rule.html">A rule of yours is broken</a></div></td><td data-of="Urgent"><div>as <code>urgent</code> in the rule says, or else yes</div></td><td data-of="Name"><div><code>alert:<var>&lt;namespace&gt;</var>/Alert/<var>&lt;name&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="own-rule-blind.html">A rule of yours has no numbers</a></div></td><td data-of="Urgent"><div>as <code>urgent</code> in the rule says, or else yes</div></td><td data-of="Name"><div><code>alert:<var>&lt;namespace&gt;</var>/Alert/<var>&lt;name&gt;</var>/blind</code></div></td></tr>
+</tbody></table>
+<h2 id="room">Room<a class="here" href="#room" aria-label="Link to: Room">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="disk-full.html">The disk of a machine is nearly full</a></div></td><td data-of="Urgent"><div>no, from 95 % yes</div></td><td data-of="Name"><div><code>full:<var>&lt;machine&gt;</var>/disk</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="volumes-full.html">The disk for volumes is nearly full</a></div></td><td data-of="Urgent"><div>no, from 95 % yes</div></td><td data-of="Name"><div><code>full:<var>&lt;machine&gt;</var>/volumes</code></div></td></tr>
+</tbody></table>
+<h2 id="hardware">Hardware<a class="here" href="#hardware" aria-label="Link to: Hardware">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="memory.html">The memory of a machine has errors</a></div></td><td data-of="Urgent"><div>for <code>uncorrected</code> yes, for <code>corrected</code> no</div></td><td data-of="Name"><div><code>hardware:<var>&lt;machine&gt;</var>/memory/<var>&lt;what&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="disk-failing.html">A disk fails or is worn</a></div></td><td data-of="Urgent"><div>for <code>failing</code> yes, for the others no</div></td><td data-of="Name"><div><code>hardware:<var>&lt;machine&gt;</var>/disk-<var>&lt;disk&gt;</var>/<var>&lt;what&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="disk-silent.html">A disk does not answer any more</a></div></td><td data-of="Urgent"><div>no</div></td><td data-of="Name"><div><code>hardware:<var>&lt;machine&gt;</var>/disk-<var>&lt;disk&gt;</var>/silent</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="heat.html">A machine is too hot</a></div></td><td data-of="Urgent"><div>for <code>limit</code> yes, for <code>slowed</code> no</div></td><td data-of="Name"><div><code>hardware:<var>&lt;machine&gt;</var>/heat/<var>&lt;what&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="port-down.html">A network port has no link</a></div></td><td data-of="Urgent"><div>no</div></td><td data-of="Name"><div><code>hardware:<var>&lt;machine&gt;</var>/port-<var>&lt;port&gt;</var>/down</code></div></td></tr>
+</tbody></table>
+<h2 id="addresses">Addresses<a class="here" href="#addresses" aria-label="Link to: Addresses">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="address-nowhere.html">An address is on no machine</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>address:<var>&lt;address&gt;</var></code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="address-twice.html">Two machines have the same address</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>address:<var>&lt;address&gt;</var>/twice</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="address-mute.html">A machine cannot tell the others that it has an address</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>address:<var>&lt;address&gt;</var>/mute</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="address-stranger.html">Somebody else uses an address</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>address:<var>&lt;address&gt;</var>/stranger</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="address-router.html">Not all is well with the routers</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>address:<var>&lt;address&gt;</var>/router</code></div></td></tr>
+</tbody></table>
+<h2 id="updates-of-the-system">Updates of the system<a class="here" href="#updates-of-the-system" aria-label="Link to: Updates of the system">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="updates-stopped.html">The updates have stopped</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>updates:stopped</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="updates-skipped.html">A machine was not updated</a></div></td><td data-of="Urgent"><div>no</div></td><td data-of="Name"><div><code>updates:<var>&lt;machine&gt;</var>/skipped</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="updates-old.html">A machine does not reach its package servers</a></div></td><td data-of="Urgent"><div>no</div></td><td data-of="Name"><div><code>updates:<var>&lt;machine&gt;</var>/old</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="updates-alone.html">A machine may start again by itself</a></div></td><td data-of="Urgent"><div>no</div></td><td data-of="Name"><div><code>updates:<var>&lt;machine&gt;</var>/alone</code></div></td></tr>
+</tbody></table>
+<h2 id="power">Power<a class="here" href="#power" aria-label="Link to: Power">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="ups-battery.html">Machines run on battery</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>ups:<var>&lt;ups&gt;</var>/battery</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="ups-silent.html">Nobody knows how the UPS is</a></div></td><td data-of="Urgent"><div>no, while the machines were on battery yes</div></td><td data-of="Name"><div><code>ups:<var>&lt;ups&gt;</var>/silent</code></div></td></tr>
+</tbody></table>
+<h2 id="safety-net">Safety net<a class="here" href="#safety-net" aria-label="Link to: Safety net">#</a></h2>
+<table>
+<thead><tr><th scope="col">Alert</th><th scope="col">Urgent</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td data-of="Alert"><div><a href="backup.html">The last backup is too old</a></div></td><td data-of="Urgent"><div>no</div></td><td data-of="Name"><div><code>backup:store</code></div></td></tr>
+<tr><td data-of="Alert"><div><a href="receiver.html">Alerts do not reach somebody</a></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Name"><div><code>receiver:<var>&lt;name&gt;</var></code></div></td></tr>
+</tbody></table>
+<h2 id="how-you-are-told">How you are told<a class="here" href="#how-you-are-told" aria-label="Link to: How you are told">#</a></h2>
+<p><code>kermanich alert</code> works at once. So that somebody is told, write it into the <a href="../reference/kinds/Telemetry.html">Telemetry</a> of the installation, and try it with <code>kermanich alert test</code>.</p>
+<ul>
+<li><strong>Few messages.</strong> What happens together comes in one message, and between two there are 5 minutes. What goes on is told again after a day.</li>
+<li><strong>One reason, one alert.</strong> If a machine is lost, you do not hear of every program on it.</li>
+<li><strong>The end is told too.</strong> An alert is over when it was not seen for 5 minutes. So something that falls and stands up again is told once.</li>
+<li><strong>At night</strong> only what is urgent, if you set <code>quiet</code>.</li>
+<li><strong>When the whole installation is gone, it cannot tell you.</strong> Set <code>alive</code>: it calls an address outside every minute, and a service there tells you when the calls stop.</li>
+</ul>
+<h2 id="not-now">Not now<a class="here" href="#not-now" aria-label="Link to: Not now">#</a></h2>
+<p>Before you work on something, make its alert quiet. That ends by itself:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich alert quiet <var>&lt;alert&gt;</var> --for 2h --why &quot;we move the rack&quot;</code></pre><p class="skip">Not tested: nothing is wrong here</p></div>
+<p>Without a name all alerts are quiet, also new ones. <code>kermanich alert loud</code> ends it. To switch a built-in alert off for good, name it in <code>off</code>. Better make it rare than switch it off.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/restore.html"><span>Before</span> Everything is gone</a><a href="../alerts/machine-lost.html"><span>Next</span> A machine does not answer</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/alerts/index.md">Source of this page</a></span></div></footer>
+</body></html>

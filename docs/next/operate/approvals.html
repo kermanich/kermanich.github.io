@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Approve a loss · kermanich next</title>
+<meta name="description" content="A change that destroys data waits until a person signs it with a key. This page shows how you become that person, and how you sign.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html" aria-current="page">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="approve-a-loss">Approve a loss</h1>
+<p class="lead">A change that destroys data waits until a person signs it with a key. This page shows how you become that person, and how you sign.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;operation&gt;</var></code>, with your own.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#who-may-sign">Who may sign</a></li><li><a href="#sign">Sign</a></li><li><a href="#many-at-once">Many at once</a></li><li><a href="#if-you-do-not-want-it">If you do not want it</a></li></ul></nav><h2 id="who-may-sign">Who may sign<a class="here" href="#who-may-sign" aria-label="Link to: Who may sign">#</a></h2>
+<p>Root on a member adds the first one. After that, each new one needs a signature of those who are there.</p>
+<p>The best key is one that nobody can copy, on a security key such as a YubiKey or in a phone. Make it on your computer:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>ssh-keygen -t ed25519-sk</code></pre><p class="skip">Not tested: needs a finger on a security key</p></div>
+<p>Copy the file that ends in <code>.pub</code> to a member and add it:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich approver add ann /root/ann.pub</code></pre><p class="skip">Not tested: needs a security key</p></div>
+<p>For a test, an ordinary key works too. Whoever copies that file can sign, so you have to say that you accept that:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>ssh-keygen -q -t ed25519 -N '' -f /root/approver
+kermanich approver add root /root/approver.pub --software</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich approver list</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>root  software key  /
+  ssh-ed25519 …</code></pre></div>
+<p>With <code>--namespace /shop</code> somebody may sign for that namespace and everything below it only.</p>
+<h2 id="sign">Sign<a class="here" href="#sign" aria-label="Link to: Sign">#</a></h2>
+<p><code>kermanich status</code> shows what waits, what would be lost, and the command:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich approve <var>&lt;operation&gt;</var> --key /root/approver</code></pre><p class="skip">Not tested: nothing waits here</p></div>
+<p>It shows once more what is lost, and asks. What you see is made from the very bytes that you sign, so a wrong display cannot trick you.</p>
+<p><strong>If your key is on another computer</strong>, print what has to be signed, sign it there, and bring the signature back:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich approve <var>&lt;operation&gt;</var> --print
+kermanich sign <var>&lt;content&gt;</var>
+kermanich approve <var>&lt;operation&gt;</var> --content <var>&lt;content&gt;</var> &lt; signature</code></pre><p class="skip">Not tested: needs a second computer with the key</p></div>
+<p>The first and the last command run on a member, the one in the middle where the key is.</p>
+<h2 id="many-at-once">Many at once<a class="here" href="#many-at-once" aria-label="Link to: Many at once">#</a></h2>
+<p>A commit that takes away more than 10 objects, or more than a fifth of a target, looks like an accident: an empty checkout, a wrong folder. So <strong>each</strong> of these objects waits for a yes, also one that holds no data. What waits counts for as long as it waits. A question about data counts too, and so does what the next commit takes away. It does not go by itself after an hour, or ever.</p>
+<p>Here twelve of fourteen settings go:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/words
+rm targets/home/word-1*.yaml targets/home/word-[2-7].yaml
+kermanich apply targets/home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+…waits for: kermanich approve …
+…</code></pre></div>
+<p>Read first what waits. This is the moment in which a mistake is still free:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich status</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+Config/word-1 in /words: … waits for a person
+…
+  kermanich approve …
+…</code></pre></div>
+<p>If all of it is meant, give all the numbers at once. They are all shown once more. <code>--yes</code> leaves out the last question, which you would answer with <code>12 losses</code>:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich approve --yes --key /root/approver \
+  $(kermanich status | sed -n 's/^ *kermanich approve //p')</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…</code></pre></div>
+<ul>
+<li><strong>There may be a second round.</strong> First goes what uses something, and only then what it used. So look at <code>kermanich status</code> again after a minute.</li>
+<li><strong>A yes counts for one hour.</strong> What has not had its turn by then asks again.</li>
+<li><strong>Each one is signed by itself.</strong> With a security key you touch it once for each object.</li>
+</ul>
+<h2 id="if-you-do-not-want-it">If you do not want it<a class="here" href="#if-you-do-not-want-it" aria-label="Link to: If you do not want it">#</a></h2>
+<p>Do not sign. Until somebody does, the object works as before, however long that takes. Put it back into the files, and the question is gone.</p>
+<p><code>kermanich cancel <var>&lt;operation&gt;</var></code> says no at once. The object stays, together with what it needs. But as long as your files do not name it, the next plan asks again.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/uninstall.html"><span>Before</span> Take kermanich off a machine</a><a href="../operate/dead-machine.html"><span>Next</span> A machine is dead</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/approvals.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Pod · kermanich next</title>
+<meta name="description" content="The containers of one copy. They share an address, are started together and end together.">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../docs.js" defer data-up="../../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../../index.html"><img src="../../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../../develop/laptop.html">Try</a></li><li><a href="../../concepts/parts.html">How it works</a></li><li><a href="../../develop/check.html">Develop</a></li><li><a href="../../operate/get.html">Operate</a></li><li><a href="../../security/model.html">Security</a></li><li><a href="../../aws/from-empty.html">AWS</a></li><li><a href="../../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../../all.html">All pages</a> <a href="../../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../../reference/commands.html">Commands</a></li><li><a href="../../reference/exit-codes.html">Exit codes</a></li><li><a href="../../reference/faults.html">Faults by name</a></li><li><a href="../../reference/known-faults.html">Known faults</a></li><li><a href="../../reference/settings.html">Setting files</a></li><li><a href="../../reference/ports.html">Ports and addresses</a></li><li><a href="../../reference/roles.html">Roles and rights</a></li><li><a href="../../reference/audit.html">History and audit log</a></li><li><a href="../../reference/numbers.html">Numbers</a></li><li><a href="../../reference/limits.html">Limits</a></li><li><a href="../../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../../reference/changes.html">What changes when you apply again</a></li><li><a href="../../reference/aws-types.html">Types of AWS</a></li><li><a href="../../reference/engines.html">The protocol for engines</a></li><li><a href="../../reference/kinds/index.html">Kinds</a><ul><li><a href="../../reference/kinds/Alert.html">Alert</a></li><li><a href="../../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../../reference/kinds/Config.html">Config</a></li><li><a href="../../reference/kinds/Domain.html">Domain</a></li><li><a href="../../reference/kinds/Entry.html">Entry</a></li><li><a href="../../reference/kinds/Identity.html">Identity</a></li><li><a href="../../reference/kinds/Job.html">Job</a></li><li><a href="../../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../../reference/kinds/Route.html">Route</a></li><li><a href="../../reference/kinds/Secret.html">Secret</a></li><li><a href="../../reference/kinds/Service.html">Service</a></li><li><a href="../../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../../reference/kinds/Volume.html">Volume</a></li><li><a href="../../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../../reference/kinds/Check.html">Check</a></li><li><a href="../../reference/kinds/Pod.html" aria-current="page">Pod</a></li><li><a href="../../reference/kinds/Step.html">Step</a></li><li><a href="../../reference/kinds/Uses.html">Uses</a></li><li><a href="../../reference/kinds/End.html">End</a></li><li><a href="../../reference/kinds/Target.html">Target</a></li><li><a href="../../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="pod">Pod</h1>
+<p class="lead">The containers of one copy. They share an address, are started together and end together.</p>
+<h2 id="example">Example<a class="here" href="#example" aria-label="Link to: Example">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Service
+name: shop
+spec:
+  ports: [{port: 80, to: http, protocol: http}]
+  pod:
+    containers:
+      main:
+        image: registry.example.com/shop@sha256:…
+        env:
+          LOG_LEVEL: info
+          MACHINE: {self: node}
+        files:
+          /etc/shop/settings.yaml: {data: {currency: EUR}}
+        ports: {http: 8080}
+        scratch:
+          /var/cache/shop: {size: 1Gi}
+        resources: {cpu: 250m, memory: 256Mi}
+        checks:
+          started: {http: /ready, within: 1m}
+          ready: {http: /ready}
+        stop: {grace: 20s}</code></pre></div>
+<h2 id="fields">Fields<a class="here" href="#fields" aria-label="Link to: Fields">#</a></h2>
+<p>How to read the table: <a href="index.html#how-to-read-a-page">Kinds</a>.</p>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>containers</code></div></td><td data-of="Type"><div>by name: fields below</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>By name, at most 20, and exactly one of them is the main container.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.image</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>With its digest: registry.example/shop@sha256:… A tag alone is refused, because it can change.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.role</code></div></td><td data-of="Type"><div><code>main</code>, <code>sidecar</code>, <code>setup</code></div></td><td data-of="Default"><div><code>main</code></div></td><td data-of="Meaning"><div>setup: runs to its end before the others start. sidecar: runs beside the main container.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.after</code></div></td><td data-of="Type"><div>list: text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Setup and sidecar containers that must be there first.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.command</code></div></td><td data-of="Type"><div>list: text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>In place of the one in the image (<code>ENTRYPOINT</code>).</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.args</code></div></td><td data-of="Type"><div>list: text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>In place of those in the image (<code>CMD</code>).</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.workdir</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Default: the one of the image.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.user</code></div></td><td data-of="Type"><div>number from 0 or text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>A number, or &quot;user:group&quot; as numbers. Default: the one of the image. Root is refused without <code>relax</code>.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.env</code></div></td><td data-of="Type"><div>by name: text or true or false or number or fields below or {self: …}</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Variables. A value is text, a number, true or false, <code>{from: Postgres/orders, key: host}</code>, or <code>{self: name}</code>. With <code>self</code>: name, address, node, cpu, memory.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.files</code></div></td><td data-of="Type"><div>by name: fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Files by their full path. Each has either <code>data</code> or <code>text</code>.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.files.*.data</code></div></td><td data-of="Type"><div>any data</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Written as YAML or JSON, by the ending of the name.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.files.*.text</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Written exactly so.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.ports</code></div></td><td data-of="Type"><div>by name: number, 1 to 65535 or fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>By name, such as <code>{http: 8080}</code>. For UDP <code>{dns: {port: 53, udp: true}}</code>.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.scratch</code></div></td><td data-of="Type"><div>by name: fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Folders to write into, by full path. They are empty at the start and gone with the copy.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.scratch.*.name</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Containers that give the same name share the folder.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.scratch.*.size</code></div></td><td data-of="Type"><div>size, such as <code>512Mi</code></div></td><td data-of="Default"><div><code>1Gi</code></div></td><td data-of="Meaning"><div>In memory no more fits in. On the disk the copy has one limit for all its folders: these sizes together, and 1Gi more for /tmp and the rest. Beyond it a write fails, as on a full disk.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.scratch.*.memory</code></div></td><td data-of="Type"><div>true or false</div></td><td data-of="Default"><div><code>false</code></div></td><td data-of="Meaning"><div>In memory and not on the disk.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.resources</code></div></td><td data-of="Type"><div>fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>What one copy of this container gets.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.resources.cpu</code></div></td><td data-of="Type"><div>CPUs, such as <code>500m</code></div></td><td data-of="Default"><div><code>100m</code></div></td><td data-of="Meaning"><div>Reserved. More is used when the machine has it to spare.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.resources.memory</code></div></td><td data-of="Type"><div>size, such as <code>512Mi</code></div></td><td data-of="Default"><div><code>128Mi</code></div></td><td data-of="Meaning"><div>Reserved, and also the limit. At least 4Mi.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.resources.cpuMax</code></div></td><td data-of="Type"><div>CPUs, such as <code>500m</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Never more than this. Default: no limit.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.resources.processes</code></div></td><td data-of="Type"><div>number from 1</div></td><td data-of="Default"><div><code>1024</code></div></td><td data-of="Meaning"><div>The most processes and threads.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.checks</code></div></td><td data-of="Type"><div>fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>How the machine sees whether the program works.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.checks.started</code></div></td><td data-of="Type"><div><a href="Check.html">Check</a></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Until it is good, the other two wait. See <code>explain Check</code>.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.checks.ready</code></div></td><td data-of="Type"><div><a href="Check.html">Check</a></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Only copies with a good answer get requests. See <code>explain Check</code>.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.checks.stuck</code></div></td><td data-of="Type"><div><a href="Check.html">Check</a></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>After so many bad answers the container is started again. See <code>explain Check</code>.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.stop</code></div></td><td data-of="Type"><div>fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>How it is asked to end.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.stop.grace</code></div></td><td data-of="Type"><div>time, such as <code>30s</code></div></td><td data-of="Default"><div><code>30s</code></div></td><td data-of="Meaning"><div>Between the signal and the end by force, at most 1h. That of the main container counts.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.stop.signal</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Default: the one of the image, or SIGTERM.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.relax</code></div></td><td data-of="Type"><div>list: fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Rules that this container cannot keep.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.relax[].allow</code></div></td><td data-of="Type"><div><code>root-user</code>, <code>writable-root</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>root-user: runs as root, inside of its own range of users. writable-root: may write everywhere in its own copy of the image.</div></td></tr>
+<tr><td data-of="Field"><div><code>containers.*.relax[].reason</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>Why. It stands in the plan and in the history.</div></td></tr>
+<tr><td data-of="Field"><div><code>identity</code></div></td><td data-of="Type"><div>fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Who the copies are for others.</div></td></tr>
+<tr><td data-of="Field"><div><code>identity.as</code></div></td><td data-of="Type"><div><code>Identity/name</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Default: the workload itself.</div></td></tr>
+<tr><td data-of="Field"><div><code>identity.certificate</code></div></td><td data-of="Type"><div>true or false</div></td><td data-of="Default"><div><code>false</code></div></td><td data-of="Meaning"><div>tls.crt, tls.key and ca.crt in /run/identity, renewed there.</div></td></tr>
+<tr><td data-of="Field"><div><code>identity.tokens</code></div></td><td data-of="Type"><div>list: fields below</div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Signed statements who it is, for others such as a cloud. At most 10, renewed in their files.</div></td></tr>
+<tr><td data-of="Field"><div><code>identity.tokens[].audience</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>Whoever checks it, such as sts.amazonaws.com.</div></td></tr>
+<tr><td data-of="Field"><div><code>identity.tokens[].file</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>A name in /run/identity.</div></td></tr>
+<tr><td data-of="Field"><div><code>logins</code></div></td><td data-of="Type"><div>list: <code>Secret/name</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Logins for private registries, such as Secret/ghcr.</div></td></tr>
+</tbody></table>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../../reference/kinds/Check.html"><span>Before</span> Check</a><a href="../../reference/kinds/Step.html"><span>Next</span> Step</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/kinds/Pod.md">Source of this page</a></span></div></footer>
+</body></html>

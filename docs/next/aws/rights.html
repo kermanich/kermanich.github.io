@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Rights in the account · kermanich next</title>
+<meta name="description" content="kermanich gets a role that reads and, if you want it, a second one that writes. No key is stored anywhere.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html" aria-current="true">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>AWS: all pages</summary><nav aria-label="AWS"><ul><li><a href="../aws/from-empty.html">The first machines</a></li><li><a href="../aws/rights.html" aria-current="page">Rights in the account</a></li><li><a href="../aws/public.html">The way in for your users</a></li><li><a href="../aws/costs.html">What it costs</a></li><li><a href="../aws/trouble.html">When something is wrong</a></li><li><a href="../aws/leave.html">Take everything away</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="rights-in-the-account">Rights in the account</h1>
+<p class="lead">kermanich gets a role that reads and, if you want it, a second one that writes. No key is stored anywhere.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="note">
+<p><strong>This has only met a simulated AWS</strong>, and nothing of this page was carried out in a real account. Take an empty account for it, and look at what it costs each day.</p>
+</div>
+<p>Who needs what later:</p>
+<table>
+<thead><tr><th scope="col">Who</th><th scope="col">May</th><th scope="col">Where the login is</th></tr></thead><tbody>
+<tr><td data-of="Who"><div>You, as administrator</div></td><td data-of="May"><div>everything</div></td><td data-of="Where the login is"><div>with you only</div></td></tr>
+<tr><td data-of="Who"><div>The role of the machines</div></td><td data-of="May"><div>take on the two roles below, nothing else</div></td><td data-of="Where the login is"><div>in AWS. No key exists</div></td></tr>
+<tr><td data-of="Who"><div>The role that reads</div></td><td data-of="May"><div>read settings, change nothing</div></td><td data-of="Where the login is"><div>lent for an hour each time</div></td></tr>
+<tr><td data-of="Who"><div>The role that writes</div></td><td data-of="May"><div>change what the types in your files need, never its own rights</div></td><td data-of="Where the login is"><div>lent for an hour each time. It exists only when you want it</div></td></tr>
+</tbody></table>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-let-it-read">1. Let it read</a></li><li><a href="#2-let-it-change-things">2. Let it change things</a></li><li><a href="#somebody-has-broken-in">Somebody has broken in</a></li></ul></nav><h2 id="1-let-it-read">1. Let it read<a class="here" href="#1-let-it-read" aria-label="Link to: 1. Let it read">#</a></h2>
+<p>On one member. Take the number of your account:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>cd /root
+sudo kermanich cloud connect aws --account 123456789012 --region eu-central-1</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<p>It writes a second file for CloudFormation, with the role that reads, and tells all members about the account. For that it reaches the other members over SSH, as <code>kermanich upgrade</code> does. Then it prints the command for you. Copy the file to your computer, look at the rights in it, and run the command there with your login.</p>
+<p>After that, on the member:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich doctor aws --account 123456789012 --region eu-central-1
+kermanich doctor</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<p>The first asks AWS which rights are there and names those that are missing. The writer is &quot;not allowed&quot;, which is right for now.</p>
+<p>You can stay here as long as you like: kermanich reads and compares, and changes nothing. If things exist in the account already, <a href="../try/from-terraform.html">take them over</a> now.</p>
+<h2 id="2-let-it-change-things">2. Let it change things<a class="here" href="#2-let-it-change-things" aria-label="Link to: 2. Let it change things">#</a></h2>
+<p>First write down what you want, because the rights follow from it. The folder of a target:</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0c6
+installation: prod
+namespace: /shop
+aws: {account: &quot;123456789012&quot;, region: eu-central-1, manage: true}</code></pre></div>
+<p>And an object in it, such as a queue. Its kind and its fields are those of CloudFormation:</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: AWS::SQS::Queue
+name: orders
+spec: {VisibilityTimeout: 60}</code></pre></div>
+<p><code>--write</code> adds the second role, and <code>--from</code> names the folders whose kinds need rights:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich cloud connect aws --account 123456789012 --region eu-central-1 \
+  --write --from targets/prod</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<p>It prints a command again, for you and your login. Then look at the price, plan and apply:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich doctor aws --account 123456789012 --region eu-central-1
+kermanich cloud price targets/prod
+kermanich plan targets/prod
+kermanich apply targets/prod</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<ul>
+<li><strong><code>cloud price</code></strong> takes the public prices for a whole month, without tax and traffic. What it does not know is called <code>unknown</code> and is not in the sum. For things that cost only what is used, it gives no number.</li>
+<li><strong>A new kind needs new rights.</strong> <code>doctor aws</code> names what is missing. Run the command above again, with the folder of the new kind behind <code>--from</code>, and apply the new file. The rights for kinds that are in use already stay in it by themselves.</li>
+<li><strong>To take writing away</strong>, run it without <code>--write</code> and apply that file.</li>
+<li><strong>What holds data</strong> is never deleted without a <a href="../operate/approvals.html">signature</a>, whatever the rights allow.</li>
+</ul>
+<h2 id="somebody-has-broken-in">Somebody has broken in<a class="here" href="#somebody-has-broken-in" aria-label="Link to: Somebody has broken in">#</a></h2>
+<p>The rights end in the account, not on the machines. Delete the stack with the two roles, with your own login:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>aws cloudformation delete-stack --region eu-central-1 --stack-name kermanich-prod-access</code></pre><p class="skip">Not tested: needs the account</p></div>
+<p>Logins that were lent before that still count for up to an hour. If the stack cannot be deleted, roles that kermanich made are still there. <code>aws iam list-roles --path-prefix /kermanich/prod/</code> names them. Delete those first.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../aws/from-empty.html"><span>Before</span> The first machines</a><a href="../aws/public.html"><span>Next</span> The way in for your users</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/aws/rights.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Storage · kermanich next</title>
+<meta name="description" content="A copy of a program has no memory of its own: what it writes is gone with it. What has to stay goes into a Volume. This page helps you to choose one.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html" aria-current="page">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="storage">Storage</h1>
+<p class="lead">A copy of a program has no memory of its own: what it writes is gone with it. What has to stay goes into a <a href="../reference/kinds/Volume.html">Volume</a>. This page helps you to choose one.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-survives-what">What survives what</a></li><li><a href="#which-one">Which one</a></li><li><a href="#one-writer">One writer</a></li><li><a href="#encryption">Encryption</a></li><li><a href="#growing-and-room">Growing and room</a></li></ul></nav><h2 id="what-survives-what">What survives what<a class="here" href="#what-survives-what" aria-label="Link to: What survives what">#</a></h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">The program starts again</th><th scope="col">Its machine dies</th><th scope="col">You delete a file</th><th scope="col">You delete the volume</th></tr></thead><tbody>
+<tr><td data-of=""><div>Written into the container</div></td><td data-of="The program starts again"><div>gone</div></td><td data-of="Its machine dies"><div>gone</div></td><td data-of="You delete a file"><div>gone</div></td><td data-of="You delete the volume"><div>–</div></td></tr>
+<tr><td data-of=""><div><code>scratch</code></div></td><td data-of="The program starts again"><div>Stays. Gone with the copy</div></td><td data-of="Its machine dies"><div>gone</div></td><td data-of="You delete a file"><div>gone</div></td><td data-of="You delete the volume"><div>–</div></td></tr>
+<tr><td data-of=""><div>Volume on the machine</div></td><td data-of="The program starts again"><div>stays</div></td><td data-of="Its machine dies"><div><strong>Waits for the machine.</strong> If it is dead for good, the data is too</div></td><td data-of="You delete a file"><div>In a snapshot, if you make some</div></td><td data-of="You delete the volume"><div>7 days</div></td></tr>
+<tr><td data-of=""><div><code>mode: shared</code>, NFS</div></td><td data-of="The program starts again"><div>stays</div></td><td data-of="Its machine dies"><div>stays, goes on elsewhere</div></td><td data-of="You delete a file"><div>What your server offers</div></td><td data-of="You delete the volume"><div>Files stay on your server</div></td></tr>
+<tr><td data-of=""><div><code>class: ceph</code></div></td><td data-of="The program starts again"><div>stays</div></td><td data-of="Its machine dies"><div>stays, goes on elsewhere</div></td><td data-of="You delete a file"><div>In a snapshot</div></td><td data-of="You delete the volume"><div>7 days</div></td></tr>
+<tr><td data-of=""><div><code>class: aws</code></div></td><td data-of="The program starts again"><div>stays</div></td><td data-of="Its machine dies"><div>stays, goes on elsewhere in the same zone</div></td><td data-of="You delete a file"><div>In a snapshot</div></td><td data-of="You delete the volume"><div>7 days</div></td></tr>
+</tbody></table>
+<p><strong>None of them is a backup.</strong> A program can always destroy its own data, and a fire destroys them all.</p>
+<h2 id="which-one">Which one<a class="here" href="#which-one" aria-label="Link to: Which one">#</a></h2>
+<ol>
+<li><strong>Can the program do without?</strong> Put the state into a database. Then you can have as many copies as you like, on any machine.</li>
+<li><strong>Many copies read and write the same files:</strong> <code>mode: shared</code>, with an NFS server of yours.</li>
+<li><strong>One copy, and an hour without it is no harm:</strong> the volume on the machine. It is the fastest, and needs nothing else.</li>
+<li><strong>One copy, and it has to go on by itself:</strong> Ceph, or EBS in AWS.</li>
+<li><strong>The program copies its data itself,</strong> such as a database with replicas: a <a href="../reference/kinds/StatefulService.html">StatefulService</a> with a volume on the machine for each copy. When one machine dies, the others have the data.</li>
+</ol>
+<h2 id="one-writer">One writer<a class="here" href="#one-writer" aria-label="Link to: One writer">#</a></h2>
+<p>A volume that is a disk has one program that writes. A second copy waits until the first one has ended for certain. <strong>&quot;Does not answer&quot; is not &quot;has ended&quot;.</strong> With Ceph and EBS the storage itself shuts out the old machine first. For a volume on the machine only a person can say that it is dead, or a <a href="../reference/commands.html#kermanich-node-power">controller that takes its power</a>.</p>
+<h2 id="encryption">Encryption<a class="here" href="#encryption" aria-label="Link to: Encryption">#</a></h2>
+<p>Volumes on machines, on Ceph and on EBS are encrypted. The key is a secret in OpenBao, and the machine has a copy that its TPM protects, if it has one. Files on an NFS server are as they are.</p>
+<h2 id="growing-and-room">Growing and room<a class="here" href="#growing-and-room" aria-label="Link to: Growing and room">#</a></h2>
+<p>A volume grows while the program runs, and never gets smaller. All volumes of a machine share one pool. New ones go only to a machine where they fit. When the pool gets full, snapshots go first: <a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a>.</p>
+<p>How to set each one up: <a href="../operate/storage.html">Storage</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/network.html"><span>Before</span> Network and addresses</a><a href="../concepts/secrets.html"><span>Next</span> Secrets</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/storage.md">Source of this page</a></span></div></footer>
+</body></html>

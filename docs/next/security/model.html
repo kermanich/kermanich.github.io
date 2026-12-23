@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>What protects you, and what does not · kermanich next</title>
+<meta name="description" content="Who can do what, where the walls are, and which walls are missing. Read the second half before you decide.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html" aria-current="true">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Security: all pages</summary><nav aria-label="Security"><ul><li><a href="../security/model.html" aria-current="page">What protects you, and what does not</a></li><li><a href="../security/hardening.html">Make it harder</a></li><li><a href="../security/report.html">Report a hole</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="what-protects-you-and-what-does-not">What protects you, and what does not</h1>
+<p class="lead">Who can do what, where the walls are, and which walls are missing. Read the second half before you decide.</p>
+<div class="note">
+<p>Nobody outside has checked the security of kermanich yet.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-walls">The walls</a></li><li><a href="#who-holds-everything">Who holds everything</a></li><li><a href="#what-is-not-protected">What is not protected</a></li></ul></nav><h2 id="the-walls">The walls<a class="here" href="#the-walls" aria-label="Link to: The walls">#</a></h2>
+<table>
+<thead><tr><th scope="col">Between</th><th scope="col">What stands there</th><th scope="col">Details</th></tr></thead><tbody>
+<tr><td data-of="Between"><div>The internet and your programs</div></td><td data-of="What stands there"><div>Only what a <code>Route</code> names is reachable, through the proxy</div></td><td data-of="Details"><div><a href="../reference/ports.html">Ports</a></div></td></tr>
+<tr><td data-of="Between"><div>One program and another</div></td><td data-of="What stands there"><div>Closed. <code>uses</code> or a <a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a> opens a way, in one direction and for one port</div></td><td data-of="Details"><div><a href="../concepts/network.html">Network</a></div></td></tr>
+<tr><td data-of="Between"><div>A program and its machine</div></td><td data-of="What stands there"><div>It does not run as root, cannot get more rights, cannot write into its image, has none of the special rights of Linux, and a list of allowed system calls</div></td><td data-of="Details"><div><a href="../reference/kinds/Pod.html">Pod</a></div></td></tr>
+<tr><td data-of="Between"><div>One machine and another</div></td><td data-of="What stands there"><div>Everything between programs goes through an encrypted tunnel. The members check each other's certificates</div></td><td data-of="Details"><div><a href="../reference/ports.html">Ports</a></div></td></tr>
+<tr><td data-of="Between"><div>A program and the passwords of others</div></td><td data-of="What stands there"><div>Only who stands in <code>access</code> gets a value, and only the machine that it runs on</div></td><td data-of="Details"><div><a href="../concepts/secrets.html">Secrets</a></div></td></tr>
+<tr><td data-of="Between"><div>A person and your installation</div></td><td data-of="What stands there"><div>A role in a namespace. Every change is written down</div></td><td data-of="Details"><div><a href="../concepts/people.html">People and roles</a></div></td></tr>
+<tr><td data-of="Between"><div>Anybody and your data</div></td><td data-of="What stands there"><div>The signature of an approver, for exactly this loss. No role replaces it</div></td><td data-of="Details"><div><a href="../concepts/data.html">Data and signatures</a></div></td></tr>
+<tr><td data-of="Between"><div>A thief with a disk and your volumes</div></td><td data-of="What stands there"><div>New volumes are encrypted, each with a key of its own</div></td><td data-of="Details"><div>below</div></td></tr>
+</tbody></table>
+<p>A program that cannot live with a rule says so with <code>relax</code> and a reason. That stands in the plan and in the history.</p>
+<h2 id="who-holds-everything">Who holds everything<a class="here" href="#who-holds-everything" aria-label="Link to: Who holds everything">#</a></h2>
+<ul>
+<li><strong>Root on a member, together with its keys.</strong> Such a person can read every secret, and change what the history says. Three members help against a broken machine, and not against a stolen login.</li>
+<li><strong>Whoever has the recovery keys and a backup.</strong> Keep both, and never in the same place.</li>
+<li><strong>An <code>owner</code> of <code>/</code></strong> can change every program, and so reach whatever a program can reach. Give a role in a namespace instead.</li>
+<li><strong>Whoever may merge into your repository.</strong> What is merged is applied. A deleted volume still waits for a signature. A changed program does not.</li>
+</ul>
+<h2 id="what-is-not-protected">What is not protected<a class="here" href="#what-is-not-protected" aria-label="Link to: What is not protected">#</a></h2>
+<ul>
+<li><strong>The kernel is shared.</strong> All programs of a machine use the same Linux kernel. A fault in it can let a program out. If you run programs of people whom you do not trust, give them an installation of their own.</li>
+<li><strong>A whole machine that is stolen.</strong> Encryption helps when a disk leaves without its machine. A member has what it needs to start by itself, and so has a thief of the whole member.</li>
+<li><strong>What a program does with its own password.</strong> It can print it or send it away, if it has a way out.</li>
+<li><strong>What people see in the console.</strong> A narrow role limits what somebody can change there, and does not hide the rest from them.</li>
+<li><strong>The release itself.</strong> Until there are signed releases (planned), you build the programs yourself and compare checksums.</li>
+<li><strong>A flood of requests.</strong> One machine takes what it can, and then it is slow. Put something in front if you expect that.</li>
+<li><strong>Faults in your images.</strong> kermanich runs the image that you name, and does not look for known holes in it.</li>
+</ul>
+<p>Then: <a href="hardening.html">Make it harder</a>, and <a href="report.html">Report a hole</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../alerts/receiver.html"><span>Before</span> Alerts do not reach somebody</a><a href="../security/hardening.html"><span>Next</span> Make it harder</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/security/model.md">Source of this page</a></span></div></footer>
+</body></html>

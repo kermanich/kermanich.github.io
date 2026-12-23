@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Network and addresses · kermanich next</title>
+<meta name="description" content="How programs find each other, who may talk to whom, and how a request from outside gets in.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html" aria-current="page">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="network-and-addresses">Network and addresses</h1>
+<p class="lead">How programs find each other, who may talk to whom, and how a request from outside gets in.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#three-kinds-of-addresses">Three kinds of addresses</a></li><li><a href="#names">Names</a></li><li><a href="#from-program-to-program">From program to program</a></li><li><a href="#who-may-talk-to-whom">Who may talk to whom</a></li><li><a href="#from-outside">From outside</a></li><li><a href="#to-the-outside">To the outside</a></li></ul></nav><h2 id="three-kinds-of-addresses">Three kinds of addresses<a class="here" href="#three-kinds-of-addresses" aria-label="Link to: Three kinds of addresses">#</a></h2>
+<table>
+<thead><tr><th scope="col">Address</th><th scope="col">Range</th><th scope="col">Who has it</th></tr></thead><tbody>
+<tr><td data-of="Address"><div>Of a copy</div></td><td data-of="Range"><div>100.64.0.0/11</div></td><td data-of="Who has it"><div>One copy, as long as it lives. Do not write it down</div></td></tr>
+<tr><td data-of="Address"><div>Of a service</div></td><td data-of="Range"><div>100.112.0.0/14</div></td><td data-of="Who has it"><div>A <a href="../reference/kinds/Service.html">Service</a>, as long as it exists</div></td></tr>
+<tr><td data-of="Address"><div>Of a copy with a number</div></td><td data-of="Range"><div>100.104.0.0/13</div></td><td data-of="Who has it"><div>A copy of a <a href="../reference/kinds/StatefulService.html">StatefulService</a>. It keeps it, also on another machine</div></td></tr>
+</tbody></table>
+<p>All of them work only inside, on all machines. Your own network must not use 100.64.0.0/10. <a href="../reference/ports.html">Ports and addresses</a></p>
+<h2 id="names">Names<a class="here" href="#names" aria-label="Link to: Names">#</a></h2>
+<p>Use names. Each service with a port has one, from the inside to the outside:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code> web.live.shop.home.internal
+  |    |    |    |
+  |    |    |    installation &quot;home&quot;
+  |    \    /
+  |     namespace /shop/live, the innermost part first
+  Service/web</code></pre></div>
+<p>In the same namespace <code>web</code> is enough. Mostly you need no name at all: with <a href="../reference/kinds/Uses.html"><code>uses</code></a> the program gets host and port as variables.</p>
+<p>Each machine answers these names itself, also when the core is away. Other names go to the resolver of the machine.</p>
+<h2 id="from-program-to-program">From program to program<a class="here" href="#from-program-to-program" aria-label="Link to: From program to program">#</a></h2>
+<div class="block "><pre tabindex="0" aria-label="Text"><code> machine m1                                    machine m2
+ copy of shop --&gt; rules --&gt; proxy --&gt; tunnel ==&gt; rules --&gt; copy of orders
+                    |       only for   encrypted    |
+                    |       http, grpc              |
+                    may it?                         may it?</code></pre></div>
+<ul>
+<li><strong><code>tcp</code> and <code>udp</code>:</strong> each new connection goes to one of the copies that are ready.</li>
+<li><strong><code>http</code> and <code>grpc</code>:</strong> each request does, through the proxy of the machine. So requests spread evenly, also when the caller keeps its connection open.</li>
+<li><strong>Between machines everything is encrypted</strong>, with WireGuard. Inside of one machine it is not, and does not leave it.</li>
+<li>A copy that is not <code>ready</code> gets nothing. One that ends is taken out first, and ends then.</li>
+<li>If no copy is ready, the caller hears that at once and does not wait for a time to run out.</li>
+<li><strong>If a copy breaks in the middle of a request</strong>, the proxy asks another copy, but only when that is safe: for <code>GET</code>, <code>HEAD</code> and <code>OPTIONS</code>, and for any request that had not been sent yet. A <code>POST</code> or a gRPC call that was already under way fails, because nobody knows whether the program did the work. Give such calls a key that the program remembers, and send them again.</li>
+</ul>
+<h2 id="who-may-talk-to-whom">Who may talk to whom<a class="here" href="#who-may-talk-to-whom" aria-label="Link to: Who may talk to whom">#</a></h2>
+<p><strong>A new installation is closed.</strong> A connection needs a reason in your files:</p>
+<ul>
+<li><strong><code>uses</code></strong> in the program that calls. It opens exactly that way, and nothing back.</li>
+<li><strong>A <a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></strong> for everything else, such as a way to the outside. Each line has a <code>why</code>.</li>
+</ul>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: NetworkPolicy
+name: outside
+spec:
+  allow:
+    - {from: Service/shop, to: {addresses: [198.51.100.0/24]}, port: 443, why: payments}</code></pre></div>
+<p>Both machines look, that of the caller and that of the one that is called. <code>kermanich why Service/shop --to Service/orders</code> says whether the way is open, and by which line of your files.</p>
+<h2 id="from-outside">From outside<a class="here" href="#from-outside" aria-label="Link to: From outside">#</a></h2>
+<div class="block "><pre tabindex="0" aria-label="Text"><code> browser --&gt; Entry: address, 80 and 443 --&gt; proxy --&gt; Route: name, path --&gt; copy</code></pre></div>
+<ul>
+<li>An <strong><a href="../reference/kinds/Entry.html">Entry</a></strong> says where requests arrive. Without one, each machine listens on its own address. An address can <a href="../operate/addresses.html">move between machines</a>, or your routers can spread the callers.</li>
+<li>A <strong><a href="../reference/kinds/Route.html">Route</a></strong> says which name and path leads to which service.</li>
+<li>The proxy ends TLS. <a href="../operate/certificates.html">Where the certificate comes from</a></li>
+</ul>
+<h3 id="several-teams-behind-one-entry">Several teams behind one entry<a class="here" href="#several-teams-behind-one-entry" aria-label="Link to: Several teams behind one entry">#</a></h3>
+<p><strong>Several Routes may name the same host.</strong> In one namespace that needs nothing. An exact path wins over a longer prefix, and that over a shorter one, whoever wrote it. The same path twice is refused.</p>
+<p><strong>A host belongs to the namespace that had it first.</strong> So no other team can take <code>/login</code> of your shop. If another one shall serve a part of it, you say so:</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Route
+name: web
+spec:
+  hosts: [shop.example.com]
+  share: [/pay]
+  to: Service/web</code></pre></div>
+<p>Now a <code>Route</code> in <code>/pay</code> may serve paths of <code>shop.example.com</code>.</p>
+<p><strong>Who may use the entry at all</strong> stands in <code>allow</code> of the <code>Entry</code>: <code>allow: [/shop, /pay]</code> lets in these namespaces with everything below them. Without the list all may, and an empty list means nobody.</p>
+<p>A <code>Route</code> that cannot be served costs only itself. All others go on, and <code>kermanich why</code> says what is wrong with this one.</p>
+<h2 id="to-the-outside">To the outside<a class="here" href="#to-the-outside" aria-label="Link to: To the outside">#</a></h2>
+<p>A program that is allowed to leaves with the address of its machine. Nobody outside can answer to a copy directly.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/data.html"><span>Before</span> Data and signatures</a><a href="../concepts/storage.html"><span>Next</span> Storage</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/network.md">Source of this page</a></span></div></footer>
+</body></html>

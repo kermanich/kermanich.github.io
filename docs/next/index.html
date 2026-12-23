@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Docs of kermanich · kermanich next</title>
+<meta name="description" content="kermanich runs your programs on your own servers and in AWS. You describe in files what should run. It makes that true, and keeps it true.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="docs.js" defer data-up="" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="index.html"><img src="icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="develop/laptop.html">Try</a></li><li><a href="concepts/parts.html">How it works</a></li><li><a href="develop/check.html">Develop</a></li><li><a href="operate/get.html">Operate</a></li><li><a href="security/model.html">Security</a></li><li><a href="aws/from-empty.html">AWS</a></li><li><a href="reference/commands.html">Reference</a></li><li><a href="contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="all.html">All pages</a> <a href="../index.html">Version next</a></div></div></header>
+<div class="in body">
+<main id="text">
+<article><h1 id="docs-of-kermanich">Docs of kermanich</h1>
+<p class="lead">kermanich runs your programs on your own servers and in AWS. You describe in files what should run. It makes that true, and keeps it true.</p>
+<div class="note">
+<p>Early work. Do not put anything on it that you cannot lose.</p>
+</div>
+<table class="two">
+<thead><tr><th scope="col">You want to</th><th scope="col">Go to</th></tr></thead><tbody>
+<tr><td data-of="You want to"><div>see it run on your own computer, with Linux</div></td><td data-of="Go to"><div><a href="develop/laptop.html">Try it on your own computer</a></div></td></tr>
+<tr><td data-of="You want to"><div>see it run on a server, in 5 minutes</div></td><td data-of="Go to"><div><a href="try/first-service.html">First service on one server</a></div></td></tr>
+<tr><td data-of="You want to"><div>see it survive</div></td><td data-of="Go to"><div><a href="try/lose-a-server.html">Survive the loss of a server</a></div></td></tr>
+<tr><td data-of="You want to"><div>know what is different</div></td><td data-of="Go to"><div>Coming from <a href="try/from-kubernetes.html">Kubernetes</a> or <a href="try/from-terraform.html">Terraform</a></div></td></tr>
+<tr><td data-of="You want to"><div>understand how it works</div></td><td data-of="Go to"><div><a href="concepts/parts.html">The parts, and what fails without each</a></div></td></tr>
+<tr><td data-of="You want to"><div>give a program a database, files, a schedule</div></td><td data-of="Go to"><div><a href="develop/web.html">Develop</a></div></td></tr>
+<tr><td data-of="You want to"><div>write it once for test and production</div></td><td data-of="Go to"><div><a href="develop/packages.html">One package, several places</a></div></td></tr>
+<tr><td data-of="You want to"><div>find mistakes while you write</div></td><td data-of="Go to"><div><a href="develop/check.html">Write and check files on your computer</a></div></td></tr>
+<tr><td data-of="You want to"><div>see the plan in a pull request</div></td><td data-of="Go to"><div><a href="develop/ci.html">Plans in CI</a></div></td></tr>
+<tr><td data-of="You want to"><div>run it for real</div></td><td data-of="Go to"><div><a href="operate/plan.html">Plan your servers</a></div></td></tr>
+<tr><td data-of="You want to"><div>run it in AWS</div></td><td data-of="Go to"><div><a href="aws/from-empty.html">The first machines in AWS</a></div></td></tr>
+<tr><td data-of="You want to"><div>know what protects you</div></td><td data-of="Go to"><div><a href="security/model.html">What protects you, and what does not</a></div></td></tr>
+<tr><td data-of="You want to"><div>look up a field, a command or a fault</div></td><td data-of="Go to"><div><a href="reference/kinds/index.html">Kinds</a>, <a href="reference/commands.html">commands</a>, <a href="reference/faults.html">faults</a></div></td></tr>
+<tr><td data-of="You want to"><div>find out why a program does not work</div></td><td data-of="Go to"><div><a href="develop/broken.html">Why is it broken?</a></div></td></tr>
+<tr><td data-of="You want to"><div>get through a bad night</div></td><td data-of="Go to"><div><a href="operate/dead-machine.html">A machine is dead</a></div></td></tr>
+</tbody></table>
+<h2 id="how-these-pages-work">How these pages work<a class="here" href="#how-these-pages-work" aria-label="Link to: How these pages work">#</a></h2>
+<ul>
+<li><strong>A block of commands says where to run it.</strong> &quot;On m1&quot; means as root on the server that you call <code>m1</code>. The dark block is what you type. The pale block below it is what you see.</li>
+<li><strong>A yellow word like <code><var>&lt;token&gt;</var></code> stands for something of yours.</strong> An earlier step has printed it, or it is your address or name.</li>
+<li><strong><code>…</code> stands for text that differs from time to time.</strong></li>
+<li><strong>A program runs the guides.</strong> It types the commands of a page on real machines and compares what they print. Below the title you see when it did that last. A command that no test runs says &quot;Not tested&quot; and why.</li>
+<li><strong>&quot;(planned)&quot; means: not there yet.</strong> Nothing else on these pages is a promise.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="develop/laptop.html"><span>Next</span> Try it on your own computer</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/index.md">Source of this page</a></span></div></footer>
+</body></html>

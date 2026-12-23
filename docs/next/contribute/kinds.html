@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Change a kind · kermanich next</title>
+<meta name="description" content="For people who work on kermanich itself. A kind such as Service is a file in sdk/crates/types/definitions. The checks, the page in the reference and the schema for editors are made from it.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html" aria-current="true">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Work on kermanich: all pages</summary><nav aria-label="Work on kermanich"><ul><li><a href="../contribute/kinds.html" aria-current="page">Change a kind</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="change-a-kind">Change a kind</h1>
+<p class="lead">For people who work on kermanich itself. A kind such as <code>Service</code> is a file in <code>sdk/crates/types/definitions</code>. The checks, the page in the reference and the schema for editors are made from it.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<h2 id="the-rule-for-upgrades">The rule for upgrades<a class="here" href="#the-rule-for-upgrades" aria-label="Link to: The rule for upgrades">#</a></h2>
+<p><strong>A field that had no effect, or a stricter reading of one that had, comes into force with the next applied plan, never by an upgrade alone. <code>status</code> says so until then.</strong></p>
+<p>Why: people upgrade the programs at night and change their files at another time. If an upgrade changes what a file means, something stops, and nobody has changed anything.</p>
+<table class="two">
+<thead><tr><th scope="col">Part</th><th scope="col">What it does with the new meaning</th></tr></thead><tbody>
+<tr><td data-of="Part"><div><code>check</code>, <code>plan</code>, <code>apply</code></div></td><td data-of="What it does with the new meaning"><div>They are strict at once. The plan names each program, <code>Route</code> or login that loses something</div></td></tr>
+<tr><td data-of="Part"><div>The controller</div></td><td data-of="What it does with the new meaning"><div>It goes on with a stored object as before, until a plan of this object is applied</div></td></tr>
+<tr><td data-of="Part"><div><code>status</code></div></td><td data-of="What it does with the new meaning"><div>It says what will change with the next apply</div></td></tr>
+</tbody></table>
+<p>An example: a field is accepted and nobody reads it. You build what it promises. Installations out there may have it in their files, with a value that nobody ever tried. So the new core must not act on what is stored until somebody has seen the plan.</p>
+<h2 id="a-new-field-step-by-step">A new field, step by step<a class="here" href="#a-new-field-step-by-step" aria-label="Link to: A new field, step by step">#</a></h2>
+<ol>
+<li>Write it into the file of the kind, with <code>about</code>: what it does, and what happens without it. A test fails if the text is missing.</li>
+<li>Read it in the controller. Then add a line to <code>core/crates/docs/tests/fields.txt</code>: the field, the file that reads it, and the test that shows its effect. A test fails without the line, so no field can promise what nobody does.</li>
+<li>If it is not built yet, write <code>since:</code> with a later number. Files that use it are then refused, with a text that says so.</li>
+<li>If stored objects may have it already, write a test that starts the new core on such an object and shows that nothing stops.</li>
+<li>If files must change, or something changes with the next apply, add a line to <a href="../reference/changes.html">What changes when you apply again</a>.</li>
+<li>Make the reference again, in the folder <code>core</code>:</li>
+</ol>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>KERM_DOCS=write cargo test -p kermanich-docs -p kermanich-cli docs</code></pre><p class="skip">Not tested: for people who work on kermanich, with its source</p></div>
+<p>A new fault needs a row in <a href="../reference/faults.html">Faults by name</a>, and a new word of the history one in <a href="../reference/audit.html">History and audit log</a>. Tests say which one is missing.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/kinds/Package.html"><span>Before</span> Package</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/contribute/kinds.md">Source of this page</a></span></div></footer>
+</body></html>

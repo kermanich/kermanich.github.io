@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Plan your servers · kermanich next</title>
+<meta name="description" content="What to buy, how to connect it, and what to decide before the first installation. The numbers are what kermanich needs. Your own programs come on top.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html" aria-current="page">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="plan-your-servers">Plan your servers</h1>
+<p class="lead">What to buy, how to connect it, and what to decide before the first installation. The numbers are what kermanich needs. Your own programs come on top.</p>
+<div class="note">
+<p><strong>Missing for production on your own servers today:</strong> certificates that browsers trust, and copies of a Postgres database on several machines. Both are (planned). <a href="go-live.html">Before real users come</a> has the whole list.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#how-many-machines">How many machines</a></li><li><a href="#each-machine">Each machine</a></li><li><a href="#mirror-or-not">Mirror or not</a></li><li><a href="#the-network">The network</a></li><li><a href="#places">Places</a></li><li><a href="#names">Names</a></li><li><a href="#next">Next</a></li></ul></nav><h2 id="how-many-machines">How many machines<a class="here" href="#how-many-machines" aria-label="Link to: How many machines">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Machines</th><th scope="col">What it survives</th></tr></thead><tbody>
+<tr><td data-of="Machines"><div>1</div></td><td data-of="What it survives"><div>Nothing. Good for trying and for tests</div></td></tr>
+<tr><td data-of="Machines"><div>2</div></td><td data-of="What it survives"><div>Not better than one: if one is lost, nobody can tell which of the two is right, and nothing moves</div></td></tr>
+<tr><td data-of="Machines"><div><strong>3</strong></div></td><td data-of="What it survives"><div><strong>One dead machine. The smallest production</strong></div></td></tr>
+<tr><td data-of="Machines"><div>5 with 5 members</div></td><td data-of="What it survives"><div>Two dead machines</div></td></tr>
+<tr><td data-of="Machines"><div>more</div></td><td data-of="What it survives"><div>As many programs as you like. Three or five of them are members, the others only run programs</div></td></tr>
+</tbody></table>
+<p><strong>Members</strong> keep the settings and the state of everything. More than half of them have to be there, or nothing can be changed. Programs go on without them.</p>
+<p>Plan so much room that everything still fits when one machine is gone. With three machines that means: use two thirds.</p>
+<h2 id="each-machine">Each machine<a class="here" href="#each-machine" aria-label="Link to: Each machine">#</a></h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">A member</th><th scope="col">Only programs</th></tr></thead><tbody>
+<tr><td data-of=""><div>Processor</div></td><td data-of="A member"><div>x86-64 or ARM64</div></td><td data-of="Only programs"><div>the same</div></td></tr>
+<tr><td data-of=""><div>Memory for us</div></td><td data-of="A member"><div>1.3 GiB of 8, 2.4 GiB of 16</div></td><td data-of="Only programs"><div>0.5 GiB of 8, 0.8 GiB of 16</div></td></tr>
+<tr><td data-of=""><div>System</div></td><td data-of="A member"><div>Debian 13, nothing else on it</div></td><td data-of="Only programs"><div>the same</div></td></tr>
+<tr><td data-of=""><div>Disk for the system</div></td><td data-of="A member"><div>SSD, 40 GiB or more, two as a mirror</div></td><td data-of="Only programs"><div>the same</div></td></tr>
+<tr><td data-of=""><div>Disk for the store</div></td><td data-of="A member"><div><strong>one of its own</strong>, SSD, 20 GiB</div></td><td data-of="Only programs"><div>none</div></td></tr>
+<tr><td data-of=""><div>Disk for volumes</div></td><td data-of="A member"><div>SSD, as an LVM group</div></td><td data-of="Only programs"><div>the same</div></td></tr>
+</tbody></table>
+<ul>
+<li><strong>ECC memory.</strong> Only it can tell you that it is broken. Without it a bad module spoils data and nobody knows.</li>
+<li><strong>SSDs that survive a power cut</strong> (with &quot;power loss protection&quot;) for the store and for databases. The store waits for the disk at every change.</li>
+<li><strong>A disk of its own for the store.</strong> Otherwise a program that writes much makes every change slow. It must be empty.</li>
+<li><strong>A management controller</strong> (BMC with Redfish), so that a lost machine can be switched off without a walk. So far that was tested with simulated controllers only.</li>
+<li><strong>A TPM 2.0</strong>, so that the keys of a machine open nothing on another one.</li>
+<li><strong>Two power supplies</strong> on different circuits, and a UPS that Network UPS Tools knows.</li>
+</ul>
+<h2 id="mirror-or-not">Mirror or not<a class="here" href="#mirror-or-not" aria-label="Link to: Mirror or not">#</a></h2>
+<p>kermanich makes no mirror of the disks in a machine, and a <code>Volume</code> on a machine is on that machine only. So decide for each kind of data:</p>
+<table class="two">
+<thead><tr><th scope="col">Way</th><th scope="col">What it survives</th></tr></thead><tbody>
+<tr><td data-of="Way"><div>A mirror (Linux <code>md</code> or the controller) below the LVM group</div></td><td data-of="What it survives"><div>One dead disk</div></td></tr>
+<tr><td data-of="Way"><div>Copies by the program itself, as numbered copies of a <a href="../reference/kinds/StatefulService.html">StatefulService</a></div></td><td data-of="What it survives"><div>One dead machine</div></td></tr>
+<tr><td data-of="Way"><div><a href="storage.html#ceph">A Ceph cluster that you run</a></div></td><td data-of="What it survives"><div>One dead machine. The program starts elsewhere with its data</div></td></tr>
+<tr><td data-of="Way"><div>Copies outside, made by you</div></td><td data-of="What it survives"><div>A fire, and a person's mistake</div></td></tr>
+</tbody></table>
+<p>You need the last one in any case.</p>
+<h2 id="the-network">The network<a class="here" href="#the-network" aria-label="Link to: The network">#</a></h2>
+<ul>
+<li><strong>All machines reach each other</strong> directly, without NAT between them. <a href="../reference/ports.html">These ports</a> have to be open between them.</li>
+<li><strong>No address of 100.64.0.0/10</strong> in your own network. We use it inside.</li>
+<li><strong>Two ports for each machine</strong>, to two switches, as a bond that you set up in Debian.</li>
+<li><strong>An address for your users</strong> that moves when a machine fails: <a href="addresses.html">Addresses</a>. It has to be free, and outside of what DHCP gives away.</li>
+<li><strong>A network of its own for the management controllers</strong>, which only members and you can reach.</li>
+<li><strong>The right time.</strong> Debian does that by itself with <code>systemd-timesyncd</code>. Look with <code>timedatectl</code>.</li>
+</ul>
+<h2 id="places">Places<a class="here" href="#places" aria-label="Link to: Places">#</a></h2>
+<p>If machines stand in different rooms or racks, give each one a zone when it joins. Copies then go to different zones first.</p>
+<p><strong>Take three zones or one, not two.</strong> If one of two is silent, nobody can tell a dead zone from a broken cable, and nothing moves. The members have to be in three zones too.</p>
+<h2 id="names">Names<a class="here" href="#names" aria-label="Link to: Names">#</a></h2>
+<p>Give a machine a name that says nothing about its work, such as <code>m1</code>. A dead machine is replaced under a new name, so do not begin again at 1.</p>
+<h2 id="next">Next<a class="here" href="#next" aria-label="Link to: Next">#</a></h2>
+<p><a href="install.html">Install a production cluster</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/verify.html"><span>Before</span> Check a release yourself</a><a href="../operate/install.html"><span>Next</span> Install a production cluster</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/plan.md">Source of this page</a></span></div></footer>
+</body></html>

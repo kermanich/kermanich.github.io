@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>A database for your program · kermanich next</title>
+<meta name="description" content="You write that there is a database, and which program uses it. The program finds host, name, user and password in its variables. Nobody types a password.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html" aria-current="page">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="a-database-for-your-program">A database for your program</h1>
+<p class="lead">You write that there is a database, and which program uses it. The program finds host, name, user and password in its variables. Nobody types a password.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<div class="note">
+<p><strong><code>class: dev</code> is one PostgreSQL server without copies</strong>, on a disk of one machine. When that machine is away, so is the database. For data that must survive a machine, use a server that is kept for you and name it: <a href="#a-server-of-your-own">the last part</a>.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-database-table-and-program">1. Database, table and program</a></li><li><a href="#2-read-it">2. Read it</a></li><li><a href="#new-passwords">New passwords</a></li><li><a href="#a-server-of-your-own">A server of your own</a></li><li><a href="#take-it-away">Take it away</a></li></ul></nav><h2 id="1-database-table-and-program">1. Database, table and program<a class="here" href="#1-database-table-and-program" aria-label="Link to: 1. Database, table and program">#</a></h2>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/notes/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/notes/targets/home/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0d2
+installation: home
+namespace: /notes</code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/notes/targets/home/notes.yaml</code></p><pre tabindex="0" aria-label="File /root/notes/targets/home/notes.yaml"><code>kind: Postgres
+name: notes
+spec:
+  class: dev
+  access:
+    - {to: Job/tables, role: owner}
+    - {to: Job/count, role: reader}
+---
+kind: Job
+name: tables
+spec:
+  runOnce: &quot;1&quot;
+  pod:
+    containers:
+      main:
+        image: docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+        command: [sh, -c]
+        args: ['PGPASSWORD=&quot;$DB_PASSWORD&quot; psql &quot;$DB_URI&quot; -v ON_ERROR_STOP=1 -c &quot;$SQL&quot;']
+        env: {SQL: &quot;CREATE TABLE IF NOT EXISTS notes (text text); INSERT INTO notes VALUES ('milk')&quot;}
+        user: 999
+        resources: {cpu: 50m, memory: 64Mi}
+  uses:
+    - {ref: Postgres/notes, as: DB, access: owner}
+---
+kind: Job
+name: count
+spec:
+  pod:
+    containers:
+      main:
+        image: docker.io/library/postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+        command: [sh, -c]
+        args: ['PGPASSWORD=&quot;$DB_PASSWORD&quot; psql &quot;$DB_URI&quot; -At -c &quot;SELECT count(*) || chr(32) || current_user FROM notes&quot;']
+        user: 999
+        resources: {cpu: 50m, memory: 64Mi}
+  uses:
+    - {ref: Postgres/notes, as: DB, access: reader}</code></pre></div>
+<ul>
+<li><code>uses</code> with <code>as: DB</code> gives the program <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_DATABASE</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code> and <code>DB_URI</code>. The URI is without the password.</li>
+<li><code>access: owner</code> may make tables. A program without a word gets <code>app</code>, which reads and writes rows. <code>reader</code> only reads. <a href="../concepts/secrets.html#who-may-use-a-database-and-as-what">Who gets what</a></li>
+<li><code>runOnce: &quot;1&quot;</code> starts the job once. Write another word there when it shall run again, for example with new tables.</li>
+<li>What <code>uses</code> something waits for it. So the order in the file does not matter.</li>
+</ul>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/notes
+kermanich apply targets/home</code></pre></div>
+<p>The first time the image of PostgreSQL is loaded, so this can take a few minutes:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich get Postgres/notes
+kermanich logs Job/tables</code></pre><p class="until">Repeat it until it shows this. It may take 8 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Postgres/notes in /notes: ready
+…
+INSERT 0 1
+…</code></pre></div>
+<h2 id="2-read-it">2. Read it<a class="here" href="#2-read-it" aria-label="Link to: 2. Read it">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich run Job/count</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich logs Job/count</code></pre><p class="until">Repeat it until it shows this. It may take 2 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+1 notes_reader_a
+…</code></pre></div>
+<p>To look into it from your own computer, <code>kermanich connect Postgres/notes</code> opens a port that leads there.</p>
+<h2 id="new-passwords">New passwords<a class="here" href="#new-passwords" aria-label="Link to: New passwords">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich operate Postgres/notes rotate</code></pre></div>
+<p>There are two logins for each role. The new password goes into the one that is free, the programs start anew with it one after the other, and then the old one is locked. Do this also after you took a role away from a program: until then it still knows the password.</p>
+<h2 id="a-server-of-your-own">A server of your own<a class="here" href="#a-server-of-your-own" aria-label="Link to: A server of your own">#</a></h2>
+<p>If you have a PostgreSQL server, kermanich makes the database and the logins there:</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Postgres
+name: orders
+spec:
+  class: external
+  external: {host: db.example.com, database: orders, adminSecret: Secret/db-admin, create: true}</code></pre></div>
+<p><code>Secret/db-admin</code> holds <code>username</code> and <code>password</code> of a login that may make roles there. Give them with <a href="settings.html#3-a-password-that-you-have"><code>kermanich secret set</code></a>. The disk, the copies and the backup of that server stay yours.</p>
+<h2 id="take-it-away">Take it away<a class="here" href="#take-it-away" aria-label="Link to: Take it away">#</a></h2>
+<p>A database that leaves the files is not gone at once. A person signs first, because rows would be lost: <a href="../operate/approvals.html">Approve a loss</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/web.html"><span>Before</span> A web service with a name</a><a href="../develop/settings.html"><span>Next</span> Settings and passwords</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/database.md">Source of this page</a></span></div></footer>
+</body></html>

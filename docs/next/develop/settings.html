@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Settings and passwords · kermanich next</title>
+<meta name="description" content="Settings stand in your files, passwords never do. Both reach the program in the same way: as variables or as files.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html" aria-current="page">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="settings-and-passwords">Settings and passwords</h1>
+<p class="lead">Settings stand in your files, passwords never do. Both reach the program in the same way: as variables or as files.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-files">1. Files</a></li><li><a href="#2-apply">2. Apply</a></li><li><a href="#3-a-password-that-you-have">3. A password that you have</a></li><li><a href="#4-change-one">4. Change one</a></li></ul></nav><h2 id="1-files">1. Files<a class="here" href="#1-files" aria-label="Link to: 1. Files">#</a></h2>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/greet/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/greet/targets/home/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0d4
+installation: home
+namespace: /greet</code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/greet/targets/home/greet.yaml</code></p><pre tabindex="0" aria-label="File /root/greet/targets/home/greet.yaml"><code>kind: Config
+name: words
+spec:
+  values: {GREETING: Hello}
+  files:
+    colours.yaml:
+      data: {sky: blue, grass: green}
+---
+kind: Secret
+name: made-here
+spec:
+  source: {generate: {keys: {key: {password: 32}}}}
+  access:
+    - {to: Service/greet}
+---
+kind: Secret
+name: given
+spec:
+  source: {import: {keys: [token]}}
+  access:
+    - {to: Service/greet}
+---
+kind: Service
+name: greet
+spec:
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c, &quot;exec sleep 1000000&quot;]
+        user: 1000
+        resources: {cpu: 10m, memory: 16Mi}
+  uses:
+    - {ref: Config/words, as: WORDS, only: [GREETING]}
+    - {ref: Config/words, at: /etc/greet, only: [colours.yaml]}
+    - {ref: Secret/made-here, as: MADE}
+    - {ref: Secret/given, at: /run/given}
+  rollout: {firstCopyFor: 5s, watch: 30s}</code></pre></div>
+<table class="two">
+<thead><tr><th scope="col">In <code>uses</code></th><th scope="col">The program finds</th></tr></thead><tbody>
+<tr><td data-of="In uses"><div><code>as: MADE</code></div></td><td data-of="The program finds"><div>the variable <code>MADE_KEY</code></div></td></tr>
+<tr><td data-of="In uses"><div><code>at: /run/given</code></div></td><td data-of="The program finds"><div>the file <code>/run/given/token</code>, in memory and not on a disk</div></td></tr>
+<tr><td data-of="In uses"><div><code>only: [GREETING]</code></div></td><td data-of="The program finds"><div>only this one, and not all that the object has</div></td></tr>
+</tbody></table>
+<p><code>access</code> of a Secret names who may have it. Whoever does not stand there gets nothing, and the plan says so.</p>
+<h2 id="2-apply">2. Apply<a class="here" href="#2-apply" aria-label="Link to: 2. Apply">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/greet
+kermanich apply targets/home</code></pre></div>
+<p>The program does not start yet, because one value is missing:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich why Service/greet</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+…kermanich secret set Secret/given…</code></pre></div>
+<h2 id="3-a-password-that-you-have">3. A password that you have<a class="here" href="#3-a-password-that-you-have" aria-label="Link to: 3. A password that you have">#</a></h2>
+<p>It is read from the input, so it stands in no file and in no list of commands. Without a pipe you are asked for it.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>head -c 24 /dev/urandom | base64 | kermanich secret set Secret/given --key token</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich exec Service/greet -- sh -c 'echo ${#MADE_KEY}; wc -c &lt; /run/given/token; cat /etc/greet/colours.yaml'</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>32
+…
+sky: blue
+…</code></pre></div>
+<p>There is no command that shows a value. Who sees it all the same: <a href="../concepts/secrets.html#who-sees-it">Secrets</a>.</p>
+<h2 id="4-change-one">4. Change one<a class="here" href="#4-change-one" aria-label="Link to: 4. Change one">#</a></h2>
+<p>Change a setting in the file and apply, or give the password again with <code>secret set</code>. Either makes a new version of the program: one new copy starts, has to be well, and then the others follow. A program never has to notice that a file has changed under it.</p>
+<div class="note">
+<p><strong>Never write a password into <code>env</code> or a <code>Config</code>.</strong> Git keeps it for ever. What looks like a key is refused.</p>
+</div>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/database.html"><span>Before</span> A database for your program</a><a href="../develop/volumes.html"><span>Next</span> Files that stay</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/settings.md">Source of this page</a></span></div></footer>
+</body></html>

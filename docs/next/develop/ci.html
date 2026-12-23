@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Plans in CI · kermanich next</title>
+<meta name="description" content="A job in GitHub Actions or GitLab CI can check the files of a change and show what it would do. It keeps no key for that, and it can never apply anything.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html" aria-current="page">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="plans-in-ci">Plans in CI</h1>
+<p class="lead">A job in GitHub Actions or GitLab CI can check the files of a change and show what it would do. It keeps no key for that, and it can never apply anything.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="note">
+<p><strong>(planned)</strong> The commands are there. They were tested against a stand-in for GitHub and GitLab, and not with the real ones.</p>
+</div>
+<p>You do not need CI to deploy. The installation reads Git by itself and applies what is merged. If it is connected to GitHub with its App, it also writes the plan on every pull request, and you can stop reading here. Take a job if you use GitLab, if the installation must not reach GitHub, or if you want the check without any server.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#let-a-repository-in">Let a repository in</a></li><li><a href="#what-such-a-job-can-do">What such a job can do</a></li><li><a href="#how-it-signs-in">How it signs in</a></li><li><a href="#pull-requests-from-forks">Pull requests from forks</a></li><li><a href="#who-can-read-the-plan">Who can read the plan</a></li><li><a href="#a-plan-that-has-to-pass">A plan that has to pass</a></li><li><a href="#a-key-instead">A key instead</a></li><li><a href="#from-dev-to-production">From dev to production</a></li><li><a href="#results-for-other-programs">Results for other programs</a></li></ul></nav><h2 id="let-a-repository-in">Let a repository in<a class="here" href="#let-a-repository-in" aria-label="Link to: Let a repository in">#</a></h2>
+<p>An owner of the installation says which jobs may come:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich ci allow shop --github acme/shop --event pull_request --branch main --namespace /shop</code></pre><p class="skip">Not tested: needs a repository at GitHub</p></div>
+<p>It prints the file for the repository. Every condition has to be met, and at least one of <code>--event</code>, <code>--branch</code> and <code>--environment</code> is needed. <code>--branch</code> is the one that the pull request wants to go into. There is no <code>*</code>.</p>
+<p>For GitLab:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich ci allow shop --gitlab https://gitlab.com --project acme/shop --event merge_request_event --namespace /shop</code></pre><p class="skip">Not tested: needs a project at GitLab</p></div>
+<p>The repository is kept by its number, because a name can be given up and taken by somebody else. kermanich asks the forge for it. If the repository is private, find the number yourself and add <code>--number</code>.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich ci list
+kermanich ci forget shop</code></pre><p class="skip">Not tested: needs a repository at GitHub</p></div>
+<p><code>forget</code> ends it at once, also for jobs that run now.</p>
+<h2 id="what-such-a-job-can-do">What such a job can do<a class="here" href="#what-such-a-job-can-do" aria-label="Link to: What such a job can do">#</a></h2>
+<p>It sends files and gets their plan, for 15 minutes, in the namespaces of the rule. It sees no list of objects, no logs and no values of secrets, and it cannot apply, answer or approve. In the audit log it is called <code>shop (ci)</code>.</p>
+<p>The names in a plan are what the job may see. <strong>Whoever can push a branch to the repository can ask for a plan</strong> of files that they write, and so find out what is in the namespaces of the rule. Give a rule the namespaces of the repository and no more.</p>
+<h2 id="how-it-signs-in">How it signs in<a class="here" href="#how-it-signs-in" aria-label="Link to: How it signs in">#</a></h2>
+<p>GitHub or GitLab gives the job a token that says which repository, branch and event it runs for. The job makes a key, and shows the token with the key to a core. The core checks who signed the token, that it was made for this installation, how old it is, and that nobody has used it before. From then on only the key counts.</p>
+<ul>
+<li><strong>GitHub:</strong> the token is made for the key of this one job. Whoever steals it cannot use it.</li>
+<li><strong>GitLab:</strong> the token cannot name the key. The first job that shows it gets in, and nobody after it.</li>
+</ul>
+<p>The job has to reach a core on port 14610. If your cores are not on the internet, take a runner in your own network.</p>
+<h2 id="pull-requests-from-forks">Pull requests from forks<a class="here" href="#pull-requests-from-forks" aria-label="Link to: Pull requests from forks">#</a></h2>
+<p>They are checked and never planned. GitHub gives them no token, and the installation refuses another repository even if somebody has one. If you trust the change, push its commit to a branch of your repository.</p>
+<p>Never run a plan from <code>pull_request_target</code>, <code>workflow_run</code> or <code>issue_comment</code>. Such jobs have rights and may have the files of a stranger. The action stops there, and the installation refuses them too.</p>
+<p>In a private repository, leave &quot;Send write tokens to workflows from pull requests&quot; switched off, in the settings under Actions. With it, a fork gets the same token as you, and kermanich cannot see the difference.</p>
+<h2 id="who-can-read-the-plan">Who can read the plan<a class="here" href="#who-can-read-the-plan" aria-label="Link to: Who can read the plan">#</a></h2>
+<p>Whoever may read the repository. In a public one the plan shows kinds and numbers, and no names. In the action, <code>names: always</code> shows them there too.</p>
+<h2 id="a-plan-that-has-to-pass">A plan that has to pass<a class="here" href="#a-plan-that-has-to-pass" aria-label="Link to: A plan that has to pass">#</a></h2>
+<ul>
+<li><strong>GitHub:</strong> in the rules of the branch, require the job by its name.</li>
+<li><strong>GitLab:</strong> in the settings for merge requests, choose &quot;Pipelines must succeed&quot;.</li>
+</ul>
+<p>The job fails if a target cannot be planned. With <code>strict: true</code> the action also fails if something would be lost or a person has to approve a step.</p>
+<h2 id="a-key-instead">A key instead<a class="here" href="#a-key-instead" aria-label="Link to: A key instead">#</a></h2>
+<p>For another CI system, make a key and give it the role <code>planner</code>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich key add jenkins <var>&lt;key&gt;</var>
+kermanich role grant jenkins planner --namespace /shop</code></pre><p class="skip">Not tested: shown as an example</p></div>
+<p>This key is a secret that you keep, and it works until you remove it. The first role that you give ends the rule that every member of the group <code>kermanich</code> may do everything.</p>
+<h2 id="from-dev-to-production">From dev to production<a class="here" href="#from-dev-to-production" aria-label="Link to: From dev to production">#</a></h2>
+<p>Describe the program once as a package, and list its targets in groups in a <code>TargetSet</code>: first dev, then production. A <code>Promotion</code> takes each new commit of the package from group to group, as long as it stays healthy. The installation does that itself, without a job of CI.</p>
+<h2 id="results-for-other-programs">Results for other programs<a class="here" href="#results-for-other-programs" aria-label="Link to: Results for other programs">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich plan targets/dev targets/production --format junit --output plan.xml</code></pre><p class="skip">Not tested: needs a running installation</p></div>
+<table class="two">
+<thead><tr><th scope="col"><code>--format</code></th><th scope="col">For</th></tr></thead><tbody>
+<tr><td data-of="--format"><div><code>text</code></div></td><td data-of="For"><div>people</div></td></tr>
+<tr><td data-of="--format"><div><code>json</code></div></td><td data-of="For"><div>programs</div></td></tr>
+<tr><td data-of="--format"><div><code>markdown</code></div></td><td data-of="For"><div>a comment. <code>--counts</code> leaves out all names</div></td></tr>
+<tr><td data-of="--format"><div><code>junit</code></div></td><td data-of="For"><div>reports of tests: one case for each target</div></td></tr>
+</tbody></table>
+<p>Exit code: 0 nothing changes, 2 changes, 3 a person has to approve something, 1 there is no plan. With several folders the worst one counts.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/packages.html"><span>Before</span> One package, several places</a><a href="../operate/get.html"><span>Next</span> Get the programs</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/ci.md">Source of this page</a></span></div></footer>
+</body></html>

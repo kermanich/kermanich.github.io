@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>The first machines in AWS · kermanich next</title>
+<meta name="description" content="Three machines in three zones of an empty account, with kermanich on them.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html" aria-current="true">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>AWS: all pages</summary><nav aria-label="AWS"><ul><li><a href="../aws/from-empty.html" aria-current="page">The first machines</a></li><li><a href="../aws/rights.html">Rights in the account</a></li><li><a href="../aws/public.html">The way in for your users</a></li><li><a href="../aws/costs.html">What it costs</a></li><li><a href="../aws/trouble.html">When something is wrong</a></li><li><a href="../aws/leave.html">Take everything away</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="the-first-machines-in-aws">The first machines in AWS</h1>
+<p class="lead">Three machines in three zones of an empty account, with kermanich on them.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;address&gt;</var></code>, with your own.</p>
+<div class="note">
+<p><strong>This has only met a simulated AWS</strong>, and nothing of this page was carried out in a real account. Take an empty account for it, and look at what it costs each day.</p>
+</div>
+<p>The way as a whole:</p>
+<ol>
+<li>The machines, on this page.</li>
+<li><a href="rights.html">Rights in the account</a>: first only to read, later to change.</li>
+<li><a href="public.html">The way in for your users</a>: a balancer, a name, a certificate.</li>
+<li><a href="costs.html">What it costs</a>, before and after. Set a budget with an alarm in the account before you begin.</li>
+<li><a href="trouble.html">When something is wrong</a>, and <a href="leave.html">how all of it goes away again</a>.</li>
+</ol>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#1-the-first-machines">1. The first machines</a></li><li><a href="#2-kermanich-on-them">2. kermanich on them</a></li><li><a href="#more-room-later">More room later</a></li></ul></nav><h2 id="what-you-need">What you need<a class="here" href="#what-you-need" aria-label="Link to: What you need">#</a></h2>
+<ul>
+<li><strong>An AWS account with nothing else in it.</strong> kermanich can change and delete what the types in your files reach, also things that it did not make. AWS cannot limit that to &quot;ours&quot; for every service. An own account is the wall.</li>
+<li><strong>A login with administrator rights there</strong>, on your own computer, with the <code>aws</code> command. kermanich never asks for this login and never sees it. It is needed three times: for the machines, for the rights, and at the end.</li>
+<li><strong>The programs of kermanich</strong> on your computer, as in <a href="../try/first-service.html#what-you-need">First service on one server</a>.</li>
+<li><strong>A key for SSH.</strong> <code>ssh-keygen -t ed25519</code> makes one.</li>
+</ul>
+<h2 id="1-the-first-machines">1. The first machines<a class="here" href="#1-the-first-machines" aria-label="Link to: 1. The first machines">#</a></h2>
+<p>On your computer. <code>192.0.2.7</code> stands for your own address: SSH is allowed from there and from nowhere else.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root
+kermanich cloud start aws --installation prod --region eu-central-1 \
+  --ssh-key ~/.ssh/id_ed25519.pub --ssh-from 192.0.2.7/32</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>kermanich-prod-start.yaml has a network, three machines in three zones, bare with Debian 13, and a role for them that may do nothing yet.
+…
+  aws cloudformation deploy --region eu-central-1 --stack-name kermanich-prod-start …
+…
+  aws cloudformation describe-stacks --region eu-central-1 --stack-name kermanich-prod-start …
+…</code></pre></div>
+<p>This only writes a file for CloudFormation, a service of AWS that makes everything in such a file and can delete it all again. Look at it. Then run the two commands that were printed. The first one makes the machines, and <strong>from then on it costs money</strong>. The second one shows the addresses of each machine, first the one inside the network and then the public one. Below stand <code>Network</code>, <code>Subnets</code> and <code>SecurityGroup</code>: keep them for <a href="public.html">the way in</a>.</p>
+<ul>
+<li><code>--members 1</code> makes one machine to begin with. The same command with <code>--members 3</code> makes three of it later, and the first one stays.</li>
+<li><code>--trial</code> takes cheap machines that AWS can stop at any time. For trying it out only.</li>
+<li><code>--machine</code> and <code>--processor</code> choose another type. They have to fit each other.</li>
+</ul>
+<p>CloudFormation stays the owner of these machines. kermanich can neither change nor delete them.</p>
+<h2 id="2-kermanich-on-them">2. kermanich on them<a class="here" href="#2-kermanich-on-them" aria-label="Link to: 2. kermanich on them">#</a></h2>
+<p>From here on it is the same as on servers of your own: <a href="../operate/install.html">Install a production cluster</a>, from step 3 on. What is different in AWS:</p>
+<ul>
+<li>The user for SSH is <code>admin</code>, and <code>sudo</code> makes you root.</li>
+<li><code><var>&lt;address&gt;</var></code> is the one inside the network. It begins with <code>10.80.</code></li>
+<li><code>--store-disk</code> is the smaller disk in <code>lsblk</code>, the empty one of 10 GiB.</li>
+<li>The machines may already reach each other on the ports that they need. Nobody else can.</li>
+</ul>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>lsblk
+sudo /home/admin/kermanich/kermanich setup --from /home/admin/kermanich \
+  --installation prod --address <var>&lt;address&gt;</var> --store-disk /dev/<var>&lt;disk&gt;</var></code></pre><p class="skip">Not tested: needs the machines in AWS</p></div>
+<p>Take the <a href="../operate/install.html#4-take-the-recovery-keys-away">recovery keys</a> away, and add the other two machines. The disks of a machine go with the machine, so set up the <a href="../operate/backup.html">backup</a> before anything else runs here. Let it write into a bucket of <strong>another</strong> account.</p>
+<h2 id="more-room-later">More room later<a class="here" href="#more-room-later" aria-label="Link to: More room later">#</a></h2>
+<ul>
+<li><strong>A stronger or a fourth member</strong> comes from you and not from kermanich, because it must never be able to delete one.</li>
+<li><strong>Machines that only run programs</strong> can come from a <a href="../reference/kinds/NodeGroup.html">NodeGroup</a>. You need an image with the programs of kermanich in it, and make it yourself: a guide for that is (planned). A change of the group counts for new machines only. With <code>aws.role</code> in the group its machines join by themselves. That has run only with a simulated AWS. Without it a person has to accept each one.</li>
+<li><strong>A machine of a group that vanishes from the account</strong> is not replaced by itself. Its programs start on other machines as after any loss. kermanich finds within a day that the instance is gone, and then asks whether to make a new, empty one (<code>kermanich status</code>).</li>
+<li><strong>Disks that follow a program</strong> to another machine of the same zone: <a href="../reference/kinds/Volume.html">Volume</a> with <code>class: aws</code>.</li>
+</ul>
+<p>Then go through <a href="../operate/go-live.html">Before real users come</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../security/report.html"><span>Before</span> Report a hole</a><a href="../aws/rights.html"><span>Next</span> Rights in the account</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/aws/from-empty.md">Source of this page</a></span></div></footer>
+</body></html>

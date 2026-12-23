@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>A web service with a name · kermanich next</title>
+<meta name="description" content="Two programs behind one name: shop.example.com shows the shop, and everything below /api/ goes to another program. Callers with plain HTTP are sent to HTTPS.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html" aria-current="page">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="a-web-service-with-a-name">A web service with a name</h1>
+<p class="lead">Two programs behind one name: <code>shop.example.com</code> shows the shop, and everything below <code>/api/</code> goes to another program. Callers with plain HTTP are sent to HTTPS.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-two-programs-and-the-way-in">1. Two programs and the way in</a></li><li><a href="#2-call-it">2. Call it</a></li><li><a href="#3-let-others-in">3. Let others in</a></li><li><a href="#when-it-does-not-answer">When it does not answer</a></li></ul></nav><h2 id="1-two-programs-and-the-way-in">1. Two programs and the way in<a class="here" href="#1-two-programs-and-the-way-in" aria-label="Link to: 1. Two programs and the way in">#</a></h2>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/shop/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/shop/targets/home/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0c8
+installation: home
+namespace: /shop</code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/shop/targets/home/shop.yaml</code></p><pre tabindex="0" aria-label="File /root/shop/targets/home/shop.yaml"><code>kind: Service
+name: shop
+spec:
+  copies: 2
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c]
+        args: ['mkdir -p /tmp/www; echo the shop &gt; /tmp/www/index.html; exec httpd -f -p 8080 -h /tmp/www']
+        user: 1000
+        ports: {http: 8080}
+        resources: {cpu: 20m, memory: 16Mi}
+        checks:
+          ready: {http: /, every: 1s}
+  rollout: {firstCopyFor: 5s, watch: 30s}
+---
+kind: Service
+name: api
+spec:
+  copies: 2
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c]
+        args: ['mkdir -p /tmp/www/api/orders; echo no orders &gt; /tmp/www/api/orders/index.html; exec httpd -f -p 8080 -h /tmp/www']
+        user: 1000
+        ports: {http: 8080}
+        resources: {cpu: 20m, memory: 16Mi}
+        checks:
+          ready: {http: /api/orders/, every: 1s}
+  rollout: {firstCopyFor: 5s, watch: 30s}
+---
+kind: Route
+name: shop
+spec:
+  hosts: [shop.example.com]
+  rules:
+    - {match: {path: /api/}, to: Service/api}
+    - {to: Service/shop}</code></pre></div>
+<ul>
+<li>A path that ends in <code>/</code> means everything below it. Without the <code>/</code> at its end it means exactly this one. The longest that fits wins, in whatever order you write them.</li>
+<li>The program gets the path as the caller wrote it, with <code>/api/</code> in front.</li>
+<li>A copy that is not <code>ready</code> gets no requests. If no copy is ready, the caller hears that at once.</li>
+</ul>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/shop
+kermanich apply targets/home</code></pre></div>
+<h2 id="2-call-it">2. Call it<a class="here" href="#2-call-it" aria-label="Link to: 2. Call it">#</a></h2>
+<p>Your DNS does not know the name yet, so <code>curl</code> is told where it leads. <code>--cacert</code> is needed, because on your own servers each machine signs its certificate itself: <a href="../operate/certificates.html">Names and certificates</a>.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>call() { curl -sS --fail --cacert /var/lib/kermanich-node/edge-ca.pem --resolve shop.example.com:443:127.0.0.1 &quot;$1&quot;; }
+call https://shop.example.com/
+call https://shop.example.com/api/orders/</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>the shop
+no orders</code></pre></div>
+<p>Plain HTTP is sent on to HTTPS:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' \
+  --resolve shop.example.com:80:127.0.0.1 http://shop.example.com/</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>301 https://shop.example.com/</code></pre></div>
+<p><code>http: serve</code> in the <code>Route</code> answers there too, for a proxy of yours in front. <code>http: off</code> answers nothing.</p>
+<h2 id="3-let-others-in">3. Let others in<a class="here" href="#3-let-others-in" aria-label="Link to: 3. Let others in">#</a></h2>
+<ol>
+<li><strong>The name.</strong> In your DNS it points to the <a href="../operate/addresses.html">addresses for your users</a>.</li>
+<li><strong>The certificate.</strong> On your own servers browsers do not trust it yet (planned). Until then, <a href="../operate/certificates.html#the-certificate">put a proxy with your certificate in front</a>. In AWS the load balancer has a real one: <a href="../aws/public.html">The way in for your users</a>.</li>
+</ol>
+<h2 id="when-it-does-not-answer">When it does not answer<a class="here" href="#when-it-does-not-answer" aria-label="Link to: When it does not answer">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich why Route/shop</code></pre><p class="skip">Not tested: here nothing is wrong</p></div>
+<table class="two">
+<thead><tr><th scope="col">The caller sees</th><th scope="col">Mostly</th></tr></thead><tbody>
+<tr><td data-of="The caller sees"><div>404</div></td><td data-of="Mostly"><div>No <code>Route</code> has this name and path. Compare it letter by letter</div></td></tr>
+<tr><td data-of="The caller sees"><div>503</div></td><td data-of="Mostly"><div>No copy is ready: <code>kermanich why Service/shop</code></div></td></tr>
+<tr><td data-of="The caller sees"><div>504</div></td><td data-of="Mostly"><div>The program needed longer than <code>timeout</code> in the rule, 60 seconds if you say nothing</div></td></tr>
+</tbody></table>
+<p>Several teams with paths of one name: <a href="../concepts/network.html#several-teams-behind-one-entry">Network</a>. Every field: <a href="../reference/kinds/Route.html">Route</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/check.html"><span>Before</span> Write and check files on your computer</a><a href="../develop/database.html"><span>Next</span> A database for your program</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/web.md">Source of this page</a></span></div></footer>
+</body></html>

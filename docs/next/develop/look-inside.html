@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Look inside a program · kermanich next</title>
+<meta name="description" content="See what a program prints, run a command in it, and reach a port of it from your computer. None of this opens anything to the network.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html" aria-current="page">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="look-inside-a-program">Look inside a program</h1>
+<p class="lead">See what a program prints, run a command in it, and reach a port of it from your computer. None of this opens anything to the network.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<p>This page needs a running installation, such as the one from <a href="../try/first-service.html">First service on one server</a>.</p>
+<table class="two">
+<thead><tr><th scope="col">You know from Kubernetes</th><th scope="col">Here</th></tr></thead><tbody>
+<tr><td data-of="You know from Kubernetes"><div><code>kubectl logs -l app=shop --prefix</code></div></td><td data-of="Here"><div><code>kermanich logs Service/shop</code></div></td></tr>
+<tr><td data-of="You know from Kubernetes"><div><code>kubectl exec -it pod -- sh</code></div></td><td data-of="Here"><div><code>kermanich exec -it Service/shop -- sh</code></div></td></tr>
+<tr><td data-of="You know from Kubernetes"><div><code>kubectl port-forward</code></div></td><td data-of="Here"><div><code>kermanich connect Service/shop</code></div></td></tr>
+<tr><td data-of="You know from Kubernetes"><div><code>kubectl describe</code>, events</div></td><td data-of="Here"><div><code>kermanich why Service/shop</code></div></td></tr>
+</tbody></table>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-program-to-look-at">A program to look at</a></li><li><a href="#what-it-prints">What it prints</a></li><li><a href="#run-a-command-in-it">Run a command in it</a></li><li><a href="#reach-a-port-of-it">Reach a port of it</a></li><li><a href="#if-it-does-not-run-at-all">If it does not run at all</a></li><li><a href="#clean-up">Clean up</a></li></ul></nav><h2 id="a-program-to-look-at">A program to look at<a class="here" href="#a-program-to-look-at" aria-label="Link to: A program to look at">#</a></h2>
+<p>It prints a line every second and answers requests. There are two copies of it.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich id</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code><var>&lt;clock&gt;</var></code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/clock/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/clock/targets/home/target.yaml"><code>target: <var>&lt;clock&gt;</var>
+installation: home
+namespace: /clock</code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/clock/targets/home/clock.yaml</code></p><pre tabindex="0" aria-label="File /root/clock/targets/home/clock.yaml"><code>kind: Service
+name: clock
+spec:
+  copies: 2
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c]
+        args:
+          - |
+            mkdir /tmp/www; echo &quot;a clock&quot; &gt; /tmp/www/index.html
+            httpd -p 8080 -h /tmp/www
+            while true; do echo &quot;tick $(date +%T)&quot;; sleep 1; done
+        user: 1000
+        ports: {http: 8080}
+        resources: {cpu: 50m, memory: 16Mi}
+        checks:
+          ready: {http: /, every: 1s}
+  rollout: {firstCopyFor: 5s, watch: 1m}</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich apply /root/clock/targets/home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+…Applied…</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich get Service/clock</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Service/clock in /clock: ready
+…</code></pre></div>
+<h2 id="what-it-prints">What it prints<a class="here" href="#what-it-prints" aria-label="Link to: What it prints">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich logs Service/clock --tail 3</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…  tick …
+…
+…  tick …</code></pre></div>
+<p>You see all copies together, in the order of the time. Each line begins with the end of the ID of its copy. With a single copy that is left out.</p>
+<table class="two">
+<thead><tr><th scope="col">Option</th><th scope="col">What for</th></tr></thead><tbody>
+<tr><td data-of="Option"><div><code>--follow</code></div></td><td data-of="What for"><div>go on with new lines, also of copies that start later. Ctrl-C ends it</div></td></tr>
+<tr><td data-of="Option"><div><code>--times</code></div></td><td data-of="What for"><div>with the time of each line</div></td></tr>
+<tr><td data-of="Option"><div><code>--copy <var>&lt;id&gt;</var></code></div></td><td data-of="What for"><div>one copy. The IDs are in <code>kermanich get Service/clock</code></div></td></tr>
+<tr><td data-of="Option"><div><code>--one</code></div></td><td data-of="What for"><div>the copy that has a problem, or the newest</div></td></tr>
+</tbody></table>
+<p>For a Job you see its newest run.</p>
+<h2 id="run-a-command-in-it">Run a command in it<a class="here" href="#run-a-command-in-it" aria-label="Link to: Run a command in it">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich exec Service/clock -- cat /tmp/www/index.html</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>a clock</code></pre></div>
+<p>For a shell, add a terminal:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich exec -it Service/clock -- sh</code></pre><p class="skip">Not tested: needs somebody at the keyboard</p></div>
+<p>It runs in one copy, with the rights of the program. What you change there is gone when the copy ends. This needs the role <code>owner</code>, because whoever is in a program sees its secrets.</p>
+<h2 id="reach-a-port-of-it">Reach a port of it<a class="here" href="#reach-a-port-of-it" aria-label="Link to: Reach a port of it">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich connect Service/clock --local 18080 --for 1m &amp;
+sleep 2
+curl -sS --fail --retry 10 --retry-connrefused http://127.0.0.1:18080/
+kill $!</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+a clock
+…</code></pre></div>
+<p>Without the <code>&amp;</code> it stays open until you press Ctrl-C, and you use a second window. It also works from your own computer if you have <a href="../operate/people.html">a key</a> to the installation, and with a database: <code>kermanich connect Postgres/shop</code>.</p>
+<ul>
+<li><strong>Every new connection goes to a copy that works.</strong> If one goes away, only its open connections end.</li>
+<li><strong>It ends by itself</strong>, after 8 hours or what <code>--for</code> says, at most 12 hours.</li>
+<li><strong>Every user of your computer can use the port.</strong> With <code>--socket <var>&lt;file&gt;</var></code> only you can.</li>
+<li><strong>It needs the role <code>operator</code>.</strong> The program still asks for its password, if it has one.</li>
+</ul>
+<p>The history of the object says who was connected:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich history Service/clock</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+…connected from outside…
+…</code></pre></div>
+<h2 id="if-it-does-not-run-at-all">If it does not run at all<a class="here" href="#if-it-does-not-run-at-all" aria-label="Link to: If it does not run at all">#</a></h2>
+<p>A program that never started has printed nothing, and there is nowhere to run a command. Ask why:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich why Service/clock</code></pre><p class="skip">Not tested: here nothing is wrong</p></div>
+<p>The answer names the cause and what to do next.</p>
+<h2 id="clean-up">Clean up<a class="here" href="#clean-up" aria-label="Link to: Clean up">#</a></h2>
+<p>An empty folder never means &quot;delete everything&quot;, because it may be a mistake. Say that this target has had its time.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>echo 'retire: true' &gt;&gt; /root/clock/targets/home/target.yaml
+kermanich apply /root/clock/targets/home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+…waits for: kermanich approve …
+…</code></pre></div>
+<p>There is no data in it, but everything of a target at once looks like an accident, so it waits for a signature. <a href="../operate/approvals.html">Approve a loss</a> shows how to make a key and how to sign. Until then the clock goes on.</p>
+<p>Every option: <a href="../reference/commands.html#kermanich-logs"><code>logs</code></a>, <a href="../reference/commands.html#kermanich-exec"><code>exec</code></a>, <a href="../reference/commands.html#kermanich-connect"><code>connect</code></a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/images.html"><span>Before</span> Private images</a><a href="../develop/broken.html"><span>Next</span> Why is it broken?</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/look-inside.md">Source of this page</a></span></div></footer>
+</body></html>

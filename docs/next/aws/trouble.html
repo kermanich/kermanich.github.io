@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>When something is wrong in AWS · kermanich next</title>
+<meta name="description" content="What an object lacks: kermanich why &lt;object&gt;. Every fault by its name: Faults. A type that does not work: Types of AWS.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html" aria-current="true">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>AWS: all pages</summary><nav aria-label="AWS"><ul><li><a href="../aws/from-empty.html">The first machines</a></li><li><a href="../aws/rights.html">Rights in the account</a></li><li><a href="../aws/public.html">The way in for your users</a></li><li><a href="../aws/costs.html">What it costs</a></li><li><a href="../aws/trouble.html" aria-current="page">When something is wrong</a></li><li><a href="../aws/leave.html">Take everything away</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="when-something-is-wrong-in-aws">When something is wrong in AWS</h1>
+<div class="note">
+<p><strong>This has only met a simulated AWS</strong>, and nothing of this page was carried out in a real account. Take an empty account for it, and look at what it costs each day.</p>
+</div>
+<table class="two">
+<thead><tr><th scope="col">You see</th><th scope="col">Do this</th></tr></thead><tbody>
+<tr><td data-of="You see"><div><code>AccessDenied</code> or <code>UnauthorizedOperation</code>, in <code>kermanich status aws</code> or at an object in <code>kermanich status</code></div></td><td data-of="Do this"><div><code>kermanich doctor aws</code> names it. Run <code>cloud connect</code> again with <code>--from</code> and that folder, and apply the new file</div></td></tr>
+<tr><td data-of="You see"><div><code>the members have different roles in AWS</code></div></td><td data-of="Do this"><div>One machine was made in another way. Give all of them the same instance profile</div></td></tr>
+<tr><td data-of="You see"><div><code>… no part for AWS</code></div></td><td data-of="Do this"><div>The programs were built without it. <a href="../operate/upgrade.html">Upgrade</a> with a complete release</div></td></tr>
+<tr><td data-of="You see"><div>A member was not told about the account</div></td><td data-of="Do this"><div>Correct what the message says, and run the same command again. Doing it twice does no harm</div></td></tr>
+<tr><td data-of="You see"><div>CloudFormation says <code>ROLLBACK_COMPLETE</code></div></td><td data-of="Do this"><div>Nothing was made. <code>aws cloudformation describe-stack-events</code> says why. Delete the stack and apply the file again</div></td></tr>
+<tr><td data-of="You see"><div>CloudFormation says <code>ROLLBACK_FAILED</code></div></td><td data-of="Do this"><div>Something is left and may cost money. The same command names it</div></td></tr>
+</tbody></table>
+<p class="lead">What an object lacks: <code>kermanich why <var>&lt;object&gt;</var></code>. Every fault by its name: <a href="../reference/faults.html">Faults</a>. A type that does not work: <a href="../reference/aws-types.html">Types of AWS</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../aws/costs.html"><span>Before</span> What it costs</a><a href="../aws/leave.html"><span>Next</span> Take everything away</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/aws/trouble.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Coming from Kubernetes · kermanich next</title>
+<meta name="description" content="Where the things that you know are here, what works differently, and what is missing. kermanich does not have the Kubernetes API. Your YAML files, Helm charts and operators do not run on it.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html" aria-current="true">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Try: all pages</summary><nav aria-label="Try"><ul><li><a href="../develop/laptop.html">Try it on your own computer</a></li><li><a href="../try/first-service.html">First service on one server</a></li><li><a href="../try/lose-a-server.html">Survive the loss of a server</a></li><li><a href="../try/from-kubernetes.html" aria-current="page">Coming from Kubernetes</a></li><li><a href="../try/from-terraform.html">Coming from Terraform</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="coming-from-kubernetes">Coming from Kubernetes</h1>
+<p class="lead">Where the things that you know are here, what works differently, and what is missing. kermanich does not have the Kubernetes API. Your YAML files, Helm charts and operators do not run on it.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-is-what">What is what</a></li><li><a href="#the-same-program">The same program</a></li><li><a href="#what-will-surprise-you">What will surprise you</a></li><li><a href="#what-is-missing">What is missing</a></li><li><a href="#one-program-in-many-places">One program in many places</a></li><li><a href="#how-to-move">How to move</a></li></ul></nav><h2 id="what-is-what">What is what<a class="here" href="#what-is-what" aria-label="Link to: What is what">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Kubernetes</th><th scope="col">Here</th></tr></thead><tbody>
+<tr><td data-of="Kubernetes"><div><code>Deployment</code> with its <code>Service</code></div></td><td data-of="Here"><div><a href="../reference/kinds/Service.html">Service</a>: copies, address and rollout in one object</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>StatefulSet</code></div></td><td data-of="Here"><div><a href="../reference/kinds/StatefulService.html">StatefulService</a></div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>DaemonSet</code></div></td><td data-of="Here"><div><a href="../reference/kinds/NodeService.html">NodeService</a></div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>Job</code>, <code>CronJob</code></div></td><td data-of="Here"><div><a href="../reference/kinds/Job.html">Job</a>, with or without a <code>schedule</code></div></td></tr>
+<tr><td data-of="Kubernetes"><div>Pod</div></td><td data-of="Here"><div>A copy. It is described <a href="../reference/kinds/Pod.html">below <code>pod</code></a> and never alone</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>Ingress</code>, Gateway API, ingress controller</div></td><td data-of="Here"><div><a href="../reference/kinds/Route.html">Route</a> and <a href="../reference/kinds/Entry.html">Entry</a>. The proxy is part of every machine</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>Service</code> of the type <code>LoadBalancer</code>, MetalLB</div></td><td data-of="Here"><div><a href="../reference/kinds/Entry.html">Entry</a> with an address that moves, or with BGP</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>ConfigMap</code></div></td><td data-of="Here"><div><a href="../reference/kinds/Config.html">Config</a>. A change rolls out to the programs by itself</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>Secret</code>, External Secrets</div></td><td data-of="Here"><div><a href="../reference/kinds/Secret.html">Secret</a>. The value is never in Git, and lies in OpenBao</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>PersistentVolumeClaim</code>, StorageClass, CSI</div></td><td data-of="Here"><div><a href="../reference/kinds/Volume.html">Volume</a>, with <code>class: ceph</code> or <code>aws</code> if it should not lie on the machine</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>NetworkPolicy</code></div></td><td data-of="Here"><div><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a>. A new installation is closed from the start, and <code>uses</code> opens what is needed</div></td></tr>
+<tr><td data-of="Kubernetes"><div>Namespace</div></td><td data-of="Here"><div>A path such as <code>/shop/test</code>. What counts for <code>/shop</code> counts below it</div></td></tr>
+<tr><td data-of="Kubernetes"><div>RBAC</div></td><td data-of="Here"><div><a href="../operate/people.html">Four roles</a> in a namespace. Roles of your own do not exist</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>ResourceQuota</code></div></td><td data-of="Here"><div><code>kermanich limit set /shop --memory 16Gi</code></div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>HorizontalPodAutoscaler</code></div></td><td data-of="Here"><div><code>scale</code> in the Service</div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>PodDisruptionBudget</code></div></td><td data-of="Here"><div><code>maxDown</code> in the Service</div></td></tr>
+<tr><td data-of="Kubernetes"><div>Service mesh with mTLS</div></td><td data-of="Here"><div>Traffic between machines is encrypted. Proof of who calls: <code>identity</code></div></td></tr>
+<tr><td data-of="Kubernetes"><div>Kustomize: base and overlay</div></td><td data-of="Here"><div><a href="../develop/packages.html">Package and target</a></div></td></tr>
+<tr><td data-of="Kubernetes"><div>Argo CD, Flux</div></td><td data-of="Here"><div>Built in: the core reads Git by itself</div></td></tr>
+<tr><td data-of="Kubernetes"><div>Argo Rollouts</div></td><td data-of="Here"><div><code>rollout.steps</code> in the Service</div></td></tr>
+<tr><td data-of="Kubernetes"><div>cert-manager</div></td><td data-of="Here"><div>For names in AWS. <a href="../operate/certificates.html">On own servers (planned)</a></div></td></tr>
+<tr><td data-of="Kubernetes"><div>etcd, <code>kubeadm</code></div></td><td data-of="Here"><div>Members, <code>kermanich setup</code></div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>kubectl apply</code>, <code>get</code>, <code>describe</code>, <code>logs</code>, <code>exec</code></div></td><td data-of="Here"><div><code>kermanich apply</code>, <code>get</code>, <code>why</code>, <code>logs</code>, <code>exec</code></div></td></tr>
+<tr><td data-of="Kubernetes"><div><code>kubectl port-forward</code></div></td><td data-of="Here"><div><code>kermanich connect Service/shop</code>, also to a database. It ends by itself after 8 hours</div></td></tr>
+</tbody></table>
+<h2 id="the-same-program">The same program<a class="here" href="#the-same-program" aria-label="Link to: The same program">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Service
+name: shop
+spec:
+  copies: 3
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: registry.example.com/shop@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        ports: {http: 8080}
+        resources: {cpu: 100m, memory: 128Mi}
+        checks:
+          ready: {http: /ready}
+  uses:
+    - {ref: Postgres/orders, as: DB}
+---
+kind: Route
+name: shop
+spec:
+  hosts: [shop.example.com]
+  to: Service/shop</code></pre></div>
+<p>There are no labels and no selectors: an object names another one directly. A mistake in a name is found before anything is applied.</p>
+<h2 id="what-will-surprise-you">What will surprise you<a class="here" href="#what-will-surprise-you" aria-label="Link to: What will surprise you">#</a></h2>
+<ul>
+<li><strong>An image needs its digest.</strong> A tag alone is refused, because it can point to something else tomorrow.</li>
+<li><strong>Root in a container is refused</strong>, unless you allow it with a reason.</li>
+<li><strong>Memory has one number</strong>, which is reserved and is also the limit. So a machine is never overbooked, and nothing is evicted.</li>
+<li><strong>Losing data needs a <a href="../operate/approvals.html">signature</a>.</strong> Removing a <code>Volume</code> from a file deletes nothing by itself.</li>
+<li><strong>A removed folder deletes nothing.</strong> Its objects go on and are only no longer looked after.</li>
+<li><strong>A dead machine:</strong> a program with a disk there waits for a person. It is never started a second time on a guess.</li>
+<li><strong><code>plan</code> before <code>apply</code></strong>, as with Terraform. It says what happens to running copies.</li>
+<li><strong>No CNI, CSI or ingress controller to choose.</strong> Network, disks and proxy are built in, and cannot be exchanged.</li>
+</ul>
+<h2 id="what-is-missing">What is missing<a class="here" href="#what-is-missing" aria-label="Link to: What is missing">#</a></h2>
+<ul>
+<li><strong>Objects of your own (CRD) and operators.</strong> There is no way to add a kind. What an operator did for you, such as a database cluster, you run yourself.</li>
+<li><strong>Ready-made packages of other people's programs.</strong> There is no Helm and no list to choose from. A package here is a folder in your own repository.</li>
+<li><strong>Other clouds than AWS</strong>, and what we do there has mostly met a simulated AWS so far.</li>
+<li><strong>GPUs</strong> and other devices (planned).</li>
+<li><strong>Routes</strong> by method, header or query, rewriting, limits for callers and sticky sessions (planned).</li>
+<li><strong>Access to the machine</strong> from a container, such as its network or its folders (planned for <code>NodeService</code>). So many agents for monitoring do not run.</li>
+<li><strong>Many years of use by others.</strong> Kubernetes has that, and this has not.</li>
+</ul>
+<h2 id="one-program-in-many-places">One program in many places<a class="here" href="#one-program-in-many-places" aria-label="Link to: One program in many places">#</a></h2>
+<p>What you do with a Kustomize overlay, a target does here: it takes a package, and writes only what is different in this place. Same kind, same name, and the fields are put together. <a href="../develop/packages.html">One package, several places</a> has an example with a test and a production.</p>
+<p>Unlike in Kustomize, lists are always replaced whole, and there are no patches by path. The values of a Helm chart are <a href="../develop/packages.html#rules-for-parameters">parameters</a> here: declared with a type, set once per target, and put in as values and not as text. There are no conditions and no loops.</p>
+<h2 id="how-to-move">How to move<a class="here" href="#how-to-move" aria-label="Link to: How to move">#</a></h2>
+<ol>
+<li>Set up kermanich on <a href="../operate/plan.html">machines of its own</a>, beside the old cluster. Not on the same machines: both want the ports, the firewall and the disks.</li>
+<li>Begin with one service without data. Write its files by hand, look at <code>kermanich plan</code>, and apply.</li>
+<li>Let the old cluster and the new one run it at the same time, and move the callers over by DNS or in your load balancer.</li>
+<li>Databases last, with a dump or a replica that you set up yourself.</li>
+<li>Keep the old cluster until you have seen a bad day here. <a href="lose-a-server.html">Pull a plug</a>.</li>
+</ol>
+<p>There is no program that translates Kubernetes files.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../try/lose-a-server.html"><span>Before</span> Survive the loss of a server</a><a href="../try/from-terraform.html"><span>Next</span> Coming from Terraform</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/try/from-kubernetes.md">Source of this page</a></span></div></footer>
+</body></html>

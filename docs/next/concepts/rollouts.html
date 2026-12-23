@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Rollouts · kermanich next</title>
+<meta name="description" content="How a new version of a Service takes the place of the old one, and how it goes back.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html" aria-current="page">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="rollouts">Rollouts</h1>
+<p class="lead">How a new version of a <a href="../reference/kinds/Service.html">Service</a> takes the place of the old one, and how it goes back.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-is-a-new-version">What is a new version</a></li><li><a href="#the-course">The course</a></li><li><a href="#when-it-goes-back">When it goes back</a></li><li><a href="#programs-that-cannot-run-twice">Programs that cannot run twice</a></li><li><a href="#by-hand">By hand</a></li></ul></nav><h2 id="what-is-a-new-version">What is a new version<a class="here" href="#what-is-a-new-version" aria-label="Link to: What is a new version">#</a></h2>
+<p>A change that a running program would notice: another image, variable, file, port or check, or a new value in a <a href="../reference/kinds/Config.html">Config</a> that it uses. <strong>The number of copies is not one</strong>, so more copies never start a rollout. In the <a href="../reference/kinds/Service.html#fields">reference</a> the column &quot;A change&quot; says it for each field, and the plan says <code>restarts</code>.</p>
+<h2 id="the-course">The course<a class="here" href="#the-course" aria-label="Link to: The course">#</a></h2>
+<div class="block "><pre tabindex="0" aria-label="Text"><code> before    first copy     steps, if you set them    the rest     watch      stable
+ jobs      alone for      5 % ... 25 % ...          in batches   30 min
+           1 minute       each at least 5 min
+   |          |              |                         |            |
+   +----------+--------------+-------------------------+------------+--&gt; worse?
+                                                                        back to the
+                                                                        last stable one</code></pre></div>
+<ol>
+<li><strong><code>before</code>:</strong> jobs that have to succeed first, such as a change of the tables of a database.</li>
+<li><strong>One new copy.</strong> It has to be healthy for a minute, alone, before anything else is touched.</li>
+<li><strong><code>steps</code>,</strong> such as <code>[5%, 25%]</code>: so much of the traffic goes to the new version, for at least <code>hold</code>. Without steps this part is left out.</li>
+<li><strong>The rest in batches.</strong> <code>maxExtra</code> says how many copies may be too many meanwhile, <code>maxDown</code> how many too few. By default none is too few.</li>
+<li><strong>Watch.</strong> The version is <code>stable</code> only after 30 minutes with all of the traffic.</li>
+<li><strong><code>after</code>:</strong> jobs that run once it is stable.</li>
+</ol>
+<h2 id="when-it-goes-back">When it goes back<a class="here" href="#when-it-goes-back" aria-label="Link to: When it goes back">#</a></h2>
+<ul>
+<li>A copy does not get ready, or ends again and again.</li>
+<li>More than 1 % of the requests fail. You can set other limits in <code>checks</code>, also for the time of an answer.</li>
+<li>Nothing gets on for 10 minutes (<code>deadline</code>).</li>
+</ul>
+<p>It goes back to the last version that was <code>stable</code>, not simply to the one before. <strong>The version that failed is remembered and not tried again by itself.</strong> Change something, or say <code>kermanich rollout retry</code>.</p>
+<p><strong>No numbers are no good news.</strong> If the numbers are missing, the rollout waits, then asks you, and goes back after an hour without an answer. If hardly anybody calls the service, it waits three times as long, and then goes on if the copies stay healthy.</p>
+<p><strong>If both versions get worse at the same time,</strong> the new one is probably not to blame. Then the rollout pauses and asks.</p>
+<h2 id="programs-that-cannot-run-twice">Programs that cannot run twice<a class="here" href="#programs-that-cannot-run-twice" aria-label="Link to: Programs that cannot run twice">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">You have</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td data-of="You have"><div><code>oneVersionOnly: true</code></div></td><td data-of="What happens"><div>All old copies stop before a new one starts. There is a gap</div></td></tr>
+<tr><td data-of="You have"><div>A <a href="../reference/kinds/Volume.html">Volume</a> on the machine</div></td><td data-of="What happens"><div>The disk has one writer. The old copy ends first</div></td></tr>
+<tr><td data-of="You have"><div>A <a href="../reference/kinds/StatefulService.html">StatefulService</a></div></td><td data-of="What happens"><div>One number after the other, and never two with the same number</div></td></tr>
+<tr><td data-of="You have"><div>A <a href="../reference/kinds/NodeService.html">NodeService</a></div></td><td data-of="What happens"><div>One machine first, then a tenth of them at a time</div></td></tr>
+</tbody></table>
+<p>A program that writes to a volume does not go back by itself after a fault: the old version may not understand what the new one wrote. The rollout pauses, and you decide.</p>
+<h2 id="by-hand">By hand<a class="here" href="#by-hand" aria-label="Link to: By hand">#</a></h2>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich why Service/shop        where it is, and what it waits for
+kermanich history Service/shop    all versions, with who and when</code></pre></div>
+<p>What else you can order stands under <a href="../reference/commands.html#kermanich-rollout"><code>kermanich rollout</code></a>. <strong>The best way back for good is a commit</strong> that takes the change back. Otherwise your files say one thing and the programs do another.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/packages.html"><span>Before</span> Packages, and what a target sets</a><a href="../concepts/data.html"><span>Next</span> Data and signatures</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/rollouts.md">Source of this page</a></span></div></footer>
+</body></html>

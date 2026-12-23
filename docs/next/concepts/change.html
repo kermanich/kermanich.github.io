@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>The way of a change · kermanich next</title>
+<meta name="description" content="You change a file. Some seconds later a program runs differently. This page follows the change, and says at each step what can stop it and where you see that.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html" aria-current="page">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="the-way-of-a-change">The way of a change</h1>
+<p class="lead">You change a file. Some seconds later a program runs differently. This page follows the change, and says at each step what can stop it and where you see that.</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code> commit --&gt; read --&gt; check --&gt; plan --&gt; gate --&gt; store --&gt; orders --&gt; ready
+                       |         |        |                   |          |
+                    refused:  shown to  waits for         waits for   goes back
+                    nothing   you       a signature       room, an    by itself
+                    changes                               object ...</code></pre></div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-steps">The steps</a></li><li><a href="#when-it-does-not-get-on">When it does not get on</a></li><li><a href="#what-never-happens">What never happens</a></li></ul></nav><h2 id="the-steps">The steps<a class="here" href="#the-steps" aria-label="Link to: The steps">#</a></h2>
+<p><strong>1. Read.</strong> The core looks at your Git server every 30 seconds, or at once after <code>kermanich sync</code>. <code>kermanich apply</code> sends files from your computer instead. Only a commit that follows the last one counts. If somebody rewrote the history, nothing happens until a person says that it is right.</p>
+<p><strong>2. Check.</strong> All files of the target are read together. <strong>One mistake stops all of it</strong>, and the last good state stays. You see the same mistakes on your computer with <a href="../develop/check.html"><code>kermanich check</code></a>.</p>
+<p><strong>3. Plan.</strong> The core compares three things: your files, what it wrote down before, and what is really there. The result is a list of lines. <code>kermanich plan</code> shows it and changes nothing. Each line says how sure it is:</p>
+<table class="two">
+<thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Word"><div><code>exact</code></div></td><td data-of="Meaning"><div>This will happen</div></td></tr>
+<tr><td data-of="Word"><div><code>estimated</code></div></td><td data-of="Meaning"><div>Probably. The rest shows itself while it runs</div></td></tr>
+<tr><td data-of="Word"><div><code>unknown until …</code></div></td><td data-of="Meaning"><div>It depends on something that does not exist yet</div></td></tr>
+<tr><td data-of="Word"><div><code>cannot be checked</code></div></td><td data-of="Meaning"><div>Nobody can read the present state, such as a password in a cloud</div></td></tr>
+</tbody></table>
+<p><strong>4. The gate.</strong> Every delete goes through one place in the code. It lets nothing pass that may <a href="data.html">lose data</a>, and no more than 10 deletes, or a fifth of a target, within an hour. Those wait for a signature. Everything else goes on.</p>
+<p><strong>5. The store.</strong> The new wish is written down, with who, when, the commit, the file and the line. Now it is safe from the loss of a machine.</p>
+<p><strong>6. Orders.</strong> Each object has a controller. It looks, does one step, and looks again, until wish and reality agree. An object waits for those that it uses: a program for its database, for example. For programs the core picks machines with room and sends them their part.</p>
+<p><strong>7. Ready.</strong> For a program, that is when its checks say so. A new version takes over <a href="rollouts.html">step by step</a>, and goes back by itself if it is worse.</p>
+<p>After that the core goes on looking. What somebody changes by hand comes back, or is reported.</p>
+<h2 id="when-it-does-not-get-on">When it does not get on<a class="here" href="#when-it-does-not-get-on" aria-label="Link to: When it does not get on">#</a></h2>
+<p><code>kermanich why Service/shop</code> names the cause and what to do next. <code>kermanich status</code> shows everything that waits. The states:</p>
+<table class="two">
+<thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead><tbody>
+<tr><td data-of="You see"><div>ready</div></td><td data-of="It means"><div>Wish and reality agree</div></td></tr>
+<tr><td data-of="You see"><div>waiting for …</div></td><td data-of="It means"><div>Something else has to come first. It names what</div></td></tr>
+<tr><td data-of="You see"><div>a question, or an operation that waits</div></td><td data-of="It means"><div>A person decides. See <a href="data.html">Data and signatures</a></div></td></tr>
+<tr><td data-of="You see"><div>the same fault again and again</div></td><td data-of="It means"><div>It is tried again after 1 second, then after longer, at most 5 minutes</div></td></tr>
+</tbody></table>
+<h2 id="what-never-happens">What never happens<a class="here" href="#what-never-happens" aria-label="Link to: What never happens">#</a></h2>
+<ul>
+<li><strong>A file that is missing or cannot be read deletes nothing.</strong> If a whole folder is gone, its objects go on and are only no longer looked after.</li>
+<li><strong>A connection that breaks changes nothing.</strong> &quot;No answer&quot; means &quot;unknown&quot;, and not &quot;gone&quot;.</li>
+<li><strong>The core that stops in the middle does not start again from the beginning.</strong> It writes down what it is about to do before it does it, and looks afterwards what became of it.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/parts.html"><span>Before</span> The parts, and what fails without each</a><a href="../concepts/targets.html"><span>Next</span> Targets, namespaces and IDs</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/change.md">Source of this page</a></span></div></footer>
+</body></html>

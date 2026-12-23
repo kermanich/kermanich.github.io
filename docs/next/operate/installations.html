@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Several installations · kermanich next</title>
+<meta name="description" content="One installation for tests, one in Berlin, one in Oslo: each works on its own, also without the others. Together they can let a new version go from one to the next, as long as it stays healthy.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html" aria-current="page">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="several-installations">Several installations</h1>
+<p class="lead">One installation for tests, one in Berlin, one in Oslo: each works on its own, also without the others. Together they can let a new version go from one to the next, as long as it stays healthy.</p>
+<div class="note">
+<p>Tested with three installations on three virtual machines. GitHub was only simulated.</p>
+</div>
+<h2 id="what-they-need">What they need<a class="here" href="#what-they-need" aria-label="Link to: What they need">#</a></h2>
+<p>A Git repository where they tell each other how things go, and <code>/etc/kermanich/state.yaml</code>. It has the same list in each installation, and is the same file on every member of one:</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>repository: ssh://git@git.example.com/state.git
+key: /etc/kermanich/git/key
+installations:
+  test: &quot;ssh-ed25519 AAAA…&quot;
+  berlin: &quot;ssh-ed25519 AAAA…&quot;
+commits:
+  - repository: &quot;ssh://git@git.example.com/shop.git&quot;
+    branch: main
+    key: /etc/kermanich/git/key</code></pre></div>
+<ul>
+<li><code>key</code> may push to that repository.</li>
+<li><code>installations</code> has the content of <code>/var/lib/kermanich/state.key.pub</code> from each of them.</li>
+<li><code>commits</code> names the repositories in which a new version may be written down. With <code>pullRequest: true</code> that happens only by pull request.</li>
+<li>Write the address of a repository in the same way everywhere.</li>
+</ul>
+<div class="note">
+<p><strong>List only installations that you trust.</strong> If the one that began a run is silent for 10 minutes, any other may go on with it.</p>
+</div>
+<p>All fields: <a href="../reference/settings.html#etc-kermanich-state-yaml">state.yaml</a>.</p>
+<h2 id="from-one-to-the-next">From one to the next<a class="here" href="#from-one-to-the-next" aria-label="Link to: From one to the next">#</a></h2>
+<p>A <a href="../reference/kinds/TargetSet.html">TargetSet</a> names the places in groups, and a <a href="../reference/kinds/Promotion.html">Promotion</a> takes each new commit through them. <a href="https://github.com/kermanich/core/tree/main/e2e/build2/repo">An example that a test uses</a>.</p>
+<p><code>kermanich workflow</code> shows how far it is.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/tokens.html"><span>Before</span> Tokens for others</a><a href="../operate/upgrade.html"><span>Next</span> Upgrade, and back</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/installations.md">Source of this page</a></span></div></footer>
+</body></html>

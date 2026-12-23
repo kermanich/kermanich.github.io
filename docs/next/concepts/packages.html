@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Packages, and what a target sets · kermanich next</title>
+<meta name="description" content="The same programs run in several places, and a few things differ. A package is a folder with what is the same. A target is one place, and says what differs there.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html" aria-current="page">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="packages-and-what-a-target-sets">Packages, and what a target sets</h1>
+<p class="lead">The same programs run in several places, and a few things differ. A <strong>package</strong> is a folder with what is the same. A <a href="targets.html">target</a> is one place, and says what differs there.</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code> packages/shop            targets/test            targets/live
+ --------------           ------------            ------------
+ Service/shop       --&gt;   packages: shop    and   packages: shop
+ Route/shop               domain = test...        domain = shop...
+ &quot;{domain}&quot;                                       Service/shop: 5 copies</code></pre></div>
+<p>A package alone makes nothing run. The same one may be in many targets, and each makes objects of its own out of it, with IDs, disks and secrets of their own.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-counts-in-the-end">What counts in the end</a></li><li><a href="#which-state-of-a-package">Which state of a package</a></li><li><a href="#what-stays-safe">What stays safe</a></li></ul></nav><h2 id="what-counts-in-the-end">What counts in the end<a class="here" href="#what-counts-in-the-end" aria-label="Link to: What counts in the end">#</a></h2>
+<p>Three things are put together, always in this order:</p>
+<ol>
+<li>The files of the package.</li>
+<li>The values of its parameters, for each <code>&quot;{name}&quot;</code> in them.</li>
+<li>Objects of the target with the same kind and name. <strong>They have the last word.</strong></li>
+</ol>
+<p>Fields are put together one by one. A list is replaced as a whole. <code>null</code> takes a field away, and <code>remove: true</code> a whole object.</p>
+<p>There are no conditions, no loops and no functions. So the result can be said in one sentence, and <code>kermanich plan</code> can name the file and line of every value, and for a parameter also the place where it was set.</p>
+<h2 id="which-state-of-a-package">Which state of a package<a class="here" href="#which-state-of-a-package" aria-label="Link to: Which state of a package">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Written in the target</th><th scope="col">What it gets</th></tr></thead><tbody>
+<tr><td data-of="Written in the target"><div>Only the folder</div></td><td data-of="What it gets"><div>The package as it is in the same commit. A change reaches all targets at once</div></td></tr>
+<tr><td data-of="Written in the target"><div>The folder with <code>commit</code></div></td><td data-of="What it gets"><div>The package as it was at that commit. A change reaches this target when somebody raises the number</div></td></tr>
+</tbody></table>
+<p>With the second one you try a change in one place first. A <a href="../reference/kinds/Workflow.html">Workflow</a> with a <a href="../reference/kinds/Promotion.html">Promotion</a> can do that for you, target by target.</p>
+<h2 id="what-stays-safe">What stays safe<a class="here" href="#what-stays-safe" aria-label="Link to: What stays safe">#</a></h2>
+<ul>
+<li><strong>An object that disappears from a package</strong> disappears from every target that takes it from this commit. If it has data, each of these deletes waits for a <a href="data.html">signature</a> of its own.</li>
+<li><strong>A package that cannot be read</strong> is a mistake, and nothing changes in the target.</li>
+<li><strong>Another name is another object.</strong> So names cannot contain parameters.</li>
+</ul>
+<p>Step by step: <a href="../develop/packages.html">One package, several places</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/targets.html"><span>Before</span> Targets, namespaces and IDs</a><a href="../concepts/rollouts.html"><span>Next</span> Rollouts</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/packages.md">Source of this page</a></span></div></footer>
+</body></html>

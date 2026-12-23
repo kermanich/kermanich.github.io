@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Room on a machine · kermanich next</title>
+<meta name="description" content="How much fits on a machine, which one a copy goes to, and what happens when memory runs out.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html" aria-current="page">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="room-on-a-machine">Room on a machine</h1>
+<p class="lead">How much fits on a machine, which one a copy goes to, and what happens when memory runs out.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-a-program-asks-for">What a program asks for</a></li><li><a href="#what-the-machine-keeps">What the machine keeps</a></li><li><a href="#which-machine-a-copy-goes-to">Which machine a copy goes to</a></li><li><a href="#when-memory-runs-out-in-a-program">When memory runs out in a program</a></li><li><a href="#disks">Disks</a></li><li><a href="#for-a-whole-team">For a whole team</a></li></ul></nav><h2 id="what-a-program-asks-for">What a program asks for<a class="here" href="#what-a-program-asks-for" aria-label="Link to: What a program asks for">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>resources: {cpu: 100m, memory: 128Mi}</code></pre></div>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Reserved</th><th scope="col">Limit</th></tr></thead><tbody>
+<tr><td data-of=""><div><code>memory</code></div></td><td data-of="Reserved"><div>yes</div></td><td data-of="Limit"><div><strong>The same number.</strong> A program that wants more is ended and started again</div></td></tr>
+<tr><td data-of=""><div><code>cpu</code></div></td><td data-of="Reserved"><div>yes</div></td><td data-of="Limit"><div>None. What nobody needs goes to whoever wants it. <code>cpuMax</code> sets a limit</div></td></tr>
+</tbody></table>
+<p>If you say nothing, it is 100m and 128Mi for each container. <code>100m</code> is a tenth of a processor.</p>
+<p><strong>A machine never promises more memory than it has.</strong> So nothing is thrown out when it gets tight, and one program cannot take the memory of another. The price: memory that is reserved and not used lies idle. Write what the program needs at its peak, and look now and then in <a href="../operate/console.html">the console</a> what it really takes.</p>
+<h2 id="what-the-machine-keeps">What the machine keeps<a class="here" href="#what-the-machine-keeps" aria-label="Link to: What the machine keeps">#</a></h2>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Machine without a core</th><th scope="col">Member</th></tr></thead><tbody>
+<tr><td data-of=""><div>Memory</div></td><td data-of="Machine without a core"><div>5 %, from 512 MiB to 4 GiB, at most a quarter</div></td><td data-of="Member"><div>in addition 10 %, from 768 MiB to 8 GiB, together at most half</div></td></tr>
+<tr><td data-of=""><div>CPU</div></td><td data-of="Machine without a core"><div>100m, at most a tenth</div></td><td data-of="Member"><div>500m, at most an eighth</div></td></tr>
+</tbody></table>
+<p>And 192 MiB for the proxy and the holders. <code>reserve</code> in <a href="../reference/settings.html#etc-kermanich-node-yaml">node.yaml</a> changes it. <code>kermanich node list</code> shows what is left.</p>
+<p>An example: a member with 8 GiB keeps 512 MiB and 819 MiB. With the 192 MiB, about 6.5 GiB are left for programs.</p>
+<p>The programs of kermanich are protected from yours: they have memory that nobody takes from them, and come first at the processor and the disk.</p>
+<h2 id="which-machine-a-copy-goes-to">Which machine a copy goes to<a class="here" href="#which-machine-a-copy-goes-to" aria-label="Link to: Which machine a copy goes to">#</a></h2>
+<ol>
+<li><strong>Where it fits:</strong> enough CPU and memory, the kind of processor of the image, the volume that it needs, a machine that is neither closed nor being emptied.</li>
+<li><strong>Apart from the others:</strong> first another zone, then another machine. Without room it gives way, unless <code>requires: {survives: machine}</code> says that it must not.</li>
+<li><strong>Of these, the emptier one.</strong></li>
+</ol>
+<p>If no machine fits, the copy waits, and <code>kermanich why</code> says what is missing. Nothing that runs is stopped for it.</p>
+<h2 id="when-memory-runs-out-in-a-program">When memory runs out in a program<a class="here" href="#when-memory-runs-out-in-a-program" aria-label="Link to: When memory runs out in a program">#</a></h2>
+<p>The container is ended by the kernel, and started again: after 1 second, then 2, 4, up to a minute. <code>kermanich why</code> says <code>OutOfMemory</code>. Raise <code>memory</code>, or find out why the program grows.</p>
+<h2 id="disks">Disks<a class="here" href="#disks" aria-label="Link to: Disks">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col"></th><th scope="col">Limit</th></tr></thead><tbody>
+<tr><td data-of=""><div><a href="storage.html">Volumes</a></div></td><td data-of="Limit"><div>A machine promises only what its pool has</div></td></tr>
+<tr><td data-of=""><div><code>scratch</code>, and what a program writes beside it</div></td><td data-of="Limit"><div>Its size, and 1 GiB more. Then its writes fail, and nobody else notices</div></td></tr>
+<tr><td data-of=""><div>Images</div></td><td data-of="Limit"><div>Unused ones go when the disk is 80 % full</div></td></tr>
+<tr><td data-of=""><div>Logs</div></td><td data-of="Limit"><div>64 MiB for each container, then the oldest go</div></td></tr>
+</tbody></table>
+<h2 id="for-a-whole-team">For a whole team<a class="here" href="#for-a-whole-team" aria-label="Link to: For a whole team">#</a></h2>
+<p><code>kermanich limit set /shop --memory 16Gi</code> limits a namespace and all below it: <a href="../operate/limits.html">Limits and zones</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/people.html"><span>Before</span> People and roles</a><a href="../concepts/glossary.html"><span>Next</span> Glossary</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/room.md">Source of this page</a></span></div></footer>
+</body></html>

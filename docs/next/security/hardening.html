@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Make it harder · kermanich next</title>
+<meta name="description" content="What you can do beyond what is set already, the most useful first.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html" aria-current="true">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Security: all pages</summary><nav aria-label="Security"><ul><li><a href="../security/model.html">What protects you, and what does not</a></li><li><a href="../security/hardening.html" aria-current="page">Make it harder</a></li><li><a href="../security/report.html">Report a hole</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="make-it-harder">Make it harder</h1>
+<p class="lead">What you can do beyond what is set already, the most useful first.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#keys-and-people">Keys and people</a></li><li><a href="#the-way-of-a-change">The way of a change</a></li><li><a href="#machines">Machines</a></li><li><a href="#programs">Programs</a></li><li><a href="#look-after-it">Look after it</a></li></ul></nav><h2 id="keys-and-people">Keys and people<a class="here" href="#keys-and-people" aria-label="Link to: Keys and people">#</a></h2>
+<ul>
+<li><strong>Approvers with a key that nobody can copy</strong>, on a security key or in a phone, and at least two of them. <a href="../operate/approvals.html">Approve a loss</a></li>
+<li><strong>The recovery keys on paper, in two places outside.</strong> Delete the file on the machine when you have checked them with <code>kermanich backup check</code>.</li>
+<li><strong>A role in a namespace, not in <code>/</code>.</strong> <code>kermanich role list</code> shows who has what. Go through it when somebody leaves, and through the keys too: a key has no end of its own.</li>
+<li><strong>Robots and AI agents get <code>planner</code> or <code>developer</code></strong>, never more.</li>
+</ul>
+<h2 id="the-way-of-a-change">The way of a change<a class="here" href="#the-way-of-a-change" aria-label="Link to: The way of a change">#</a></h2>
+<ul>
+<li><strong>Protect the branch</strong> that is applied: a second person has to agree, also for administrators.</li>
+<li><strong>Let CI only plan.</strong> <a href="../develop/ci.html">Plans in CI</a></li>
+<li><strong>Images by their digest from your own registry.</strong> The digest is required anyway. Your own registry also helps when the other one is away.</li>
+</ul>
+<h2 id="machines">Machines<a class="here" href="#machines" aria-label="Link to: Machines">#</a></h2>
+<ul>
+<li><strong>A firewall in front.</strong> From the internet only 80 and 443, on the machines of an <code>Entry</code>. <a href="../reference/ports.html">Ports</a></li>
+<li><strong>SSH only from where you are</strong>, and with keys.</li>
+<li><strong>Updates every week</strong>, one machine after the other: <a href="../operate/care.html">Updates, hardware and power</a>.</li>
+<li><strong>The members do nothing else.</strong> Close them for programs when you have enough other machines, so that a program that breaks out is not on a member: <code>kermanich node close</code>.</li>
+<li><strong>The members in different places</strong>, if you can lock those places.</li>
+</ul>
+<h2 id="programs">Programs<a class="here" href="#programs" aria-label="Link to: Programs">#</a></h2>
+<ul>
+<li><strong>No <code>relax</code></strong>, or with a reason that you still believe in a year.</li>
+<li><strong><code>access: reader</code></strong> for whoever only reads the database.</li>
+<li><strong>A <code>NetworkPolicy</code> only as wide as needed.</strong> A way out to the whole internet is a way out for a password too.</li>
+<li><strong>Memory and processes</strong> have limits already. For a namespace of another team set some more: <a href="../operate/limits.html">Limits and zones</a>.</li>
+</ul>
+<h2 id="look-after-it">Look after it<a class="here" href="#look-after-it" aria-label="Link to: Look after it">#</a></h2>
+<ul>
+<li><strong>Send the history somewhere else</strong>, where nobody of this installation can change it. <a href="../reference/audit.html">History and audit log</a></li>
+<li><strong>Alerts reach two people.</strong> <a href="../alerts/index.html">Alerts</a></li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../security/model.html"><span>Before</span> What protects you, and what does not</a><a href="../security/report.html"><span>Next</span> Report a hole</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/security/hardening.md">Source of this page</a></span></div></footer>
+</body></html>

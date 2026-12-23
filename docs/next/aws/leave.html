@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Take everything away in AWS · kermanich next</title>
+<meta name="description" content="Do it in this order, or something stays behind and goes on costing money.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html" aria-current="true">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>AWS: all pages</summary><nav aria-label="AWS"><ul><li><a href="../aws/from-empty.html">The first machines</a></li><li><a href="../aws/rights.html">Rights in the account</a></li><li><a href="../aws/public.html">The way in for your users</a></li><li><a href="../aws/costs.html">What it costs</a></li><li><a href="../aws/trouble.html">When something is wrong</a></li><li><a href="../aws/leave.html" aria-current="page">Take everything away</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="take-everything-away-in-aws">Take everything away in AWS</h1>
+<div class="note">
+<p><strong>This has only met a simulated AWS</strong>, and nothing of this page was carried out in a real account. Take an empty account for it, and look at what it costs each day.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+</div>
+<p class="lead">Do it in this order, or something stays behind and goes on costing money.</p>
+<ol>
+<li><p><strong>What kermanich has made.</strong> Write <code>retire: true</code> into the <code>target.yaml</code> of each target with <code>aws:</code> and apply it. It waits for your signature, because it is everything at once. <code>kermanich status</code> shows what waits. Then ask AWS what is still there:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich cloud left aws --account 123456789012 --region eu-central-1</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<p>It names everything that carries our mark. When nothing is left, it prints the next steps. Databases leave a last snapshot on purpose, which costs money until you delete it. The command that shows them is printed too.</p>
+</li>
+<li><p><strong>The rights:</strong></p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich cloud disconnect aws --account 123456789012 --region eu-central-1</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<p>That deletes nothing in AWS. It prints the commands for you that do. If the stack cannot be deleted, something from step 1 is still there.</p>
+</li>
+<li><p><strong>The machines</strong>, with everything on them. They are protected against deleting, except with <code>--trial</code>. Take the protection off each one, and delete the stack:</p>
+<div class="note">
+<p>After this command the machines, the store and all volumes on them are gone. Only a backup in another place is left.</p>
+</div>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>aws ec2 modify-instance-attribute --region eu-central-1 \
+  --instance-id <var>&lt;instance&gt;</var> --no-disable-api-termination
+aws cloudformation delete-stack --region eu-central-1 \
+  --stack-name kermanich-prod-start</code></pre><p class="skip">Not tested: needs the machines in AWS</p></div>
+</li>
+<li><p><strong>Look the next day</strong> at the costs in the account. One command for all of this is (planned).</p>
+</li>
+</ol>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../aws/trouble.html"><span>Before</span> When something is wrong</a><a href="../reference/commands.html"><span>Next</span> Commands</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/aws/leave.md">Source of this page</a></span></div></footer>
+</body></html>

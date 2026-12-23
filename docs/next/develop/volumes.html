@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Files that stay · kermanich next</title>
+<meta name="description" content="A copy of a program ends, and what it wrote is gone with it. What shall stay belongs on a Volume.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html" aria-current="page">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="files-that-stay">Files that stay</h1>
+<p class="lead">A copy of a program ends, and what it wrote is gone with it. What shall stay belongs on a <code>Volume</code>.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-a-disk-for-one-copy">1. A disk for one copy</a></li><li><a href="#2-it-is-still-there-after-a-change">2. It is still there after a change</a></li><li><a href="#3-before-something-risky">3. Before something risky</a></li><li><a href="#which-kind-of-storage">Which kind of storage</a></li><li><a href="#take-it-away">Take it away</a></li></ul></nav><h2 id="1-a-disk-for-one-copy">1. A disk for one copy<a class="here" href="#1-a-disk-for-one-copy" aria-label="Link to: 1. A disk for one copy">#</a></h2>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/diary/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/diary/targets/home/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0d6
+installation: home
+namespace: /diary</code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/diary/targets/home/diary.yaml</code></p><pre tabindex="0" aria-label="File /root/diary/targets/home/diary.yaml"><code>kind: Volume
+name: pages
+spec:
+  size: 1Gi
+  snapshots: {every: 1h, keep: 2d}
+---
+kind: Service
+name: diary
+spec:
+  oneVersionOnly: true
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c, &quot;echo started &gt;&gt; /pages/diary; exec sleep 1000000&quot;]
+        user: 1000
+        env: {NOTE: one}
+        resources: {cpu: 10m, memory: 16Mi}
+  uses:
+    - {ref: Volume/pages, at: /pages}
+  rollout: {firstCopyFor: 5s, watch: 30s}</code></pre></div>
+<p>A disk has one copy that writes. So a change stops the old copy first and then starts the new one, and the program is away for some seconds. <code>oneVersionOnly</code> says that this is meant.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/diary
+kermanich apply targets/home</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich exec Service/diary -- cat /pages/diary</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>started</code></pre></div>
+<h2 id="2-it-is-still-there-after-a-change">2. It is still there after a change<a class="here" href="#2-it-is-still-there-after-a-change" aria-label="Link to: 2. It is still there after a change">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/NOTE: one/NOTE: two/' targets/home/diary.yaml
+kermanich apply targets/home</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich exec Service/diary -- cat /pages/diary</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>started
+started</code></pre></div>
+<h2 id="3-before-something-risky">3. Before something risky<a class="here" href="#3-before-something-risky" aria-label="Link to: 3. Before something risky">#</a></h2>
+<p>A snapshot is the state of now, on the same disk:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich operate Volume/pages snapshot</code></pre></div>
+<p>To go back, make a second Volume with <code>from:</code> and the name and time of the snapshot, and let the program use that one. The first stays as it is. <a href="../reference/kinds/Volume.html">Volume</a></p>
+<div class="note">
+<p><strong>A snapshot is no backup.</strong> When the disk dies, it dies too.</p>
+</div>
+<h2 id="which-kind-of-storage">Which kind of storage<a class="here" href="#which-kind-of-storage" aria-label="Link to: Which kind of storage">#</a></h2>
+<table>
+<thead><tr><th scope="col">You need</th><th scope="col">Write</th><th scope="col">When the machine is dead</th></tr></thead><tbody>
+<tr><td data-of="You need"><div>The fastest, and it may wait for its machine</div></td><td data-of="Write"><div>nothing more: the disk of the machine</div></td><td data-of="When the machine is dead"><div>The data are where the machine is</div></td></tr>
+<tr><td data-of="You need"><div>It goes on elsewhere</div></td><td data-of="Write"><div><code>class: ceph</code>, or <code>class: aws</code> in AWS</div></td><td data-of="When the machine is dead"><div>Another machine takes the disk over</div></td></tr>
+<tr><td data-of="You need"><div>Many copies write at once</div></td><td data-of="Write"><div><code>mode: shared</code> with your NFS server</div></td><td data-of="When the machine is dead"><div>The files are on your server</div></td></tr>
+<tr><td data-of="You need"><div>Several copies, each with a disk of its own</div></td><td data-of="Write"><div>a <a href="../reference/kinds/StatefulService.html">StatefulService</a></div></td><td data-of="When the machine is dead"><div>The others go on</div></td></tr>
+</tbody></table>
+<p>More about it: <a href="../concepts/storage.html">Storage</a>.</p>
+<h2 id="take-it-away">Take it away<a class="here" href="#take-it-away" aria-label="Link to: Take it away">#</a></h2>
+<p>If you delete the Volume from the files, the disk stays for <code>keepAfterDelete</code>, seven days if you say nothing. Until then <code>kermanich undelete Volume/pages</code> brings it back. Destroying it for good needs a signature: <a href="../operate/approvals.html">Approve a loss</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/settings.html"><span>Before</span> Settings and passwords</a><a href="../develop/jobs.html"><span>Next</span> Jobs and schedules</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/volumes.md">Source of this page</a></span></div></footer>
+</body></html>

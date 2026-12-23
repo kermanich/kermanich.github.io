@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>First service on one server · kermanich next</title>
+<meta name="description" content="One server and one small web service on it. You describe it in a file, look at what would happen, apply it, call it and change it. That takes about 5 minutes.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html" aria-current="true">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Try: all pages</summary><nav aria-label="Try"><ul><li><a href="../develop/laptop.html">Try it on your own computer</a></li><li><a href="../try/first-service.html" aria-current="page">First service on one server</a></li><li><a href="../try/lose-a-server.html">Survive the loss of a server</a></li><li><a href="../try/from-kubernetes.html">Coming from Kubernetes</a></li><li><a href="../try/from-terraform.html">Coming from Terraform</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="first-service-on-one-server">First service on one server</h1>
+<p class="lead">One server and one small web service on it. You describe it in a file, look at what would happen, apply it, call it and change it. That takes about 5 minutes.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#1-set-it-up">1. Set it up</a></li><li><a href="#2-describe-a-service">2. Describe a service</a></li><li><a href="#3-look-then-apply">3. Look, then apply</a></li><li><a href="#4-call-it">4. Call it</a></li><li><a href="#5-change-it">5. Change it</a></li><li><a href="#what-next">What next</a></li></ul></nav><h2 id="what-you-need">What you need<a class="here" href="#what-you-need" aria-label="Link to: What you need">#</a></h2>
+<ul>
+<li><strong>A server with a fresh Debian 13</strong>, real or virtual, that you can throw away. Setup takes the whole machine. 2 CPUs, 2 GiB of memory and 20 GiB of disk are enough. This page calls it <code>m1</code>.</li>
+<li><strong>A way to the internet</strong>, for Debian packages and images.</li>
+<li><strong>The programs of kermanich</strong> in the folder <code>/root/kermanich</code> there. There is no download yet, so you <a href="https://github.com/kermanich/core#build-it-from-source">build them</a> first, with one command. Later you will <a href="../operate/get.html">get them</a> with one command.</li>
+</ul>
+<h2 id="1-set-it-up">1. Set it up<a class="here" href="#1-set-it-up" aria-label="Link to: 1. Set it up">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>/root/kermanich/kermanich setup --from /root/kermanich --installation home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+Looking at this machine
+…
+Ready
+…</code></pre></div>
+<p><code>home</code> is the name of your installation. If something goes wrong, repair it and run the same command again. It goes on where it stopped.</p>
+<div class="note">
+<p>If other servers shall join later, write <code>--address</code> and the address of this one behind the command now.</p>
+</div>
+<div class="note">
+<p>If you keep this server, take the file <code>/etc/kermanich/recovery/recovery.txt</code> away from it, onto paper or into a password manager. Without these keys no backup can ever be opened. To try things out you can skip that.</p>
+</div>
+<h2 id="2-describe-a-service">2. Describe a service<a class="here" href="#2-describe-a-service" aria-label="Link to: 2. Describe a service">#</a></h2>
+<p>A folder below <code>targets/</code> holds everything that shall run in one place. Its <code>target.yaml</code> says where that is. The ID is any new one, and it never changes.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich id</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code><var>&lt;id&gt;</var></code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/web/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/web/targets/home/target.yaml"><code>target: <var>&lt;id&gt;</var>
+installation: home
+namespace: /web</code></pre></div>
+<p>Now the service. It uses a small public image, so that you do not have to build one.</p>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/web/targets/home/hello.yaml</code></p><pre tabindex="0" aria-label="File /root/web/targets/home/hello.yaml"><code>kind: Service
+name: hello
+spec:
+  copies: 3
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c]
+        args: ['mkdir /tmp/www; echo &quot;$TEXT from $NODE&quot; &gt; /tmp/www/index.html; exec httpd -f -p 8080 -h /tmp/www']
+        env: {TEXT: Hello, NODE: {self: node}}
+        user: 1000
+        ports: {http: 8080}
+        resources: {cpu: 50m, memory: 16Mi}
+        checks:
+          ready: {http: /, every: 1s}
+  rollout: {firstCopyFor: 5s, watch: 1m}
+---
+kind: Route
+name: hello
+spec:
+  hosts: [hello.example.com]
+  to: Service/hello
+  http: serve</code></pre></div>
+<ul>
+<li><code>copies: 3</code>: three copies of the same program share the requests.</li>
+<li><code>image</code>: with its checksum. The same file always runs the same program.</li>
+<li><code>ready</code>: a copy gets requests only while this answers.</li>
+<li><code>rollout</code>: after a change, one new copy has to be well for 5 seconds before the others follow, and all of them are watched for one more minute. Without this line both take longer, which is better for a real service.</li>
+<li><code>Route</code>: requests from outside for <code>hello.example.com</code> go to this service. <code>http: serve</code> answers without TLS, which is enough to try it.</li>
+</ul>
+<p>Every field: <a href="../reference/kinds/Service.html">Service</a>, <a href="../reference/kinds/Route.html">Route</a>.</p>
+<h2 id="3-look-then-apply">3. Look, then apply<a class="here" href="#3-look-then-apply" aria-label="Link to: 3. Look, then apply">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/web
+kermanich plan targets/home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>+ Namespace/web …
++ Route/hello  targets/home/hello.yaml:21 …
+…
++ Service/hello  targets/home/hello.yaml:1 …
+3 changes. Nothing was changed…</code></pre></div>
+<p>The namespace <code>/web</code> is new too, so there are three. Each line names the file and the line that ask for it. <code>plan</code> never changes anything. It ends with the code 2 if there is something to do.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich apply targets/home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+3 changes. Applied…</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich get Service/hello</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Service/hello in /web: ready
+…</code></pre></div>
+<p>If it does not become ready, ask why. The answer says what to do next:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich why Service/hello</code></pre><p class="skip">Not tested: here nothing is wrong</p></div>
+<h2 id="4-call-it">4. Call it<a class="here" href="#4-call-it" aria-label="Link to: 4. Call it">#</a></h2>
+<p>The name <code>hello.example.com</code> leads nowhere, so tell <code>curl</code> where to go:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>curl -sS --fail --resolve hello.example.com:80:127.0.0.1 \
+  http://hello.example.com/</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Hello from m1</code></pre></div>
+<h2 id="5-change-it">5. Change it<a class="here" href="#5-change-it" aria-label="Link to: 5. Change it">#</a></h2>
+<p>Change the word in the file, and look first:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/TEXT: Hello/TEXT: Good evening/' targets/home/hello.yaml
+kermanich plan targets/home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>~ Service/hello
+    ~ pod.containers.main.env.TEXT  Hello -&gt; Good evening, restarts, targets/home/hello.yaml:13 …
+1 change… Nothing was changed…</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich apply targets/home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+1 change… Applied…</code></pre></div>
+<p>One new copy starts and is watched. Then the others follow. The old ones answer until then, so no request is lost:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>curl -sS --fail --resolve hello.example.com:80:127.0.0.1 \
+  http://hello.example.com/</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Good evening from m1</code></pre></div>
+<p>Who changed what, and when:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich history Service/hello</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…</code></pre></div>
+<h2 id="what-next">What next<a class="here" href="#what-next" aria-label="Link to: What next">#</a></h2>
+<ul>
+<li>With one server, everything ends when it ends. <a href="lose-a-server.html">Survive the loss of a server</a> adds two more.</li>
+<li>To take everything away: <a href="../operate/uninstall.html">Take kermanich off a machine</a>.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/laptop.html"><span>Before</span> Try it on your own computer</a><a href="../try/lose-a-server.html"><span>Next</span> Survive the loss of a server</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/try/first-service.md">Source of this page</a></span></div></footer>
+</body></html>

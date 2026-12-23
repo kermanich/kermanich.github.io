@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Write and check files on your computer · kermanich next</title>
+<meta name="description" content="The command kermanich needs no installation to begin a project, to find mistakes and to help you while you type.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html" aria-current="page">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="write-and-check-files-on-your-computer">Write and check files on your computer</h1>
+<p class="lead">The command <code>kermanich</code> needs no installation to begin a project, to find mistakes and to help you while you type.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<p>You need only this one program, on Linux or macOS: <a href="../operate/get.html">Get the programs</a>.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#begin">Begin</a></li><li><a href="#check">Check</a></li><li><a href="#help-while-you-type">Help while you type</a></li><li><a href="#try-it-on-your-computer">Try it on your computer</a></li></ul></nav><h2 id="begin">Begin<a class="here" href="#begin" aria-label="Link to: Begin">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root
+kermanich init shop --starter service --name shop --host shop.example.com --installation home</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Written:
+  shop/targets/home/route.yaml
+  shop/targets/home/shop.yaml
+  shop/targets/home/target.yaml
+…</code></pre></div>
+<p>There are three starters: <code>service</code>, <code>database</code> and <code>aws</code>. Without options it asks you what it needs to know. It never writes over a file that is there.</p>
+<h2 id="check">Check<a class="here" href="#check" aria-label="Link to: Check">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/shop
+kermanich check</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>No mistakes in 2 objects of 1 folder.
+…</code></pre></div>
+<p>Below that it lists what only an installation can say, such as whether a name is taken. <code>kermanich plan</code> tells you that later.</p>
+<p>A mistake is named with its file and line, and with what you probably meant:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/copies:/copeis:/' targets/home/shop.yaml
+kermanich check</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>targets/home/shop.yaml:5: error: Service/shop: `copeis` is not known. Did you mean `copies`?
+1 mistake in 2 objects of 1 folder.</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/copeis:/copies:/' targets/home/shop.yaml
+kermanich check --strict</code></pre></div>
+<ul>
+<li><strong>A warning</strong> is about something that is accepted, but does not do what you would expect. With <code>--strict</code> it counts as a mistake.</li>
+<li><strong>In CI</strong> the same command needs no server and no login: <a href="ci.html">Plans in CI</a>.</li>
+<li><strong><code>kermanich fmt</code></strong> puts files into one form, so that a change shows only what is different.</li>
+</ul>
+<h2 id="help-while-you-type">Help while you type<a class="here" href="#help-while-you-type" aria-label="Link to: Help while you type">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich schema</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Written:
+  .kermanich/schema/targets.json
+  .kermanich/schema/packages.json
+  .vscode/settings.json
+…</code></pre></div>
+<p>After that VS Code completes the names of fields and marks mistakes. It needs the extension &quot;YAML&quot; of Red Hat. For JetBrains the command prints what to enter in the settings. That way was not tried yet.</p>
+<p>Keep these files in Git, so that everybody has them. After an update of kermanich write them again. <code>kermanich schema --check</code> ends with 1 when they are too old.</p>
+<p>What a field means, without a browser:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich explain Service.rollout</code></pre></div>
+<p>And for your shell:</p>
+<table class="two">
+<thead><tr><th scope="col">Shell</th><th scope="col">Line for its settings</th></tr></thead><tbody>
+<tr><td data-of="Shell"><div>bash</div></td><td data-of="Line for its settings"><div><code>source &lt;(kermanich completion bash)</code></div></td></tr>
+<tr><td data-of="Shell"><div>zsh</div></td><td data-of="Line for its settings"><div><code>source &lt;(kermanich completion zsh)</code></div></td></tr>
+</tbody></table>
+<p>fish and PowerShell are there too, but were never tried.</p>
+<h2 id="try-it-on-your-computer">Try it on your computer<a class="here" href="#try-it-on-your-computer" aria-label="Link to: Try it on your computer">#</a></h2>
+<p><code>kermanich dev up targets/home</code> starts a small virtual machine on your computer with an installation of your own, and applies that folder there. It runs on Linux with KVM. On a Mac it is (planned). <a href="laptop.html">Try it on your own computer</a></p>
+<p>Without it, take a virtual machine with Debian 13 and go through <a href="../try/first-service.html">First service on one server</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/glossary.html"><span>Before</span> Glossary</a><a href="../develop/web.html"><span>Next</span> A web service with a name</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/check.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Move to new machines · kermanich next</title>
+<meta name="description" content="New servers take the place of the old ones, while everything runs. First the new ones come, then the old ones go.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html" aria-current="page">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="move-to-new-machines">Move to new machines</h1>
+<p class="lead">New servers take the place of the old ones, while everything runs. First the new ones come, then the old ones go.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-bring-the-new-machines-in">1. Bring the new machines in</a></li><li><a href="#2-move-what-has-no-disk">2. Move what has no disk</a></li><li><a href="#3-move-the-disks">3. Move the disks</a></li><li><a href="#4-take-the-old-machines-away">4. Take the old machines away</a></li><li><a href="#5-what-else-knows-the-old-machines">5. What else knows the old machines</a></li><li><a href="#or-everything-at-once">Or everything at once</a></li></ul></nav><h2 id="1-bring-the-new-machines-in">1. Bring the new machines in<a class="here" href="#1-bring-the-new-machines-in" aria-label="Link to: 1. Bring the new machines in">#</a></h2>
+<ul>
+<li><strong>As many members as before</strong>, one at a time. Each new one takes the place of an old one: <a href="dead-machine.html#5-put-a-new-machine-in-its-place">add first, then retire</a>. Wait until <code>kermanich member list</code> says <code>up to date</code> for all before you go on to the next.</li>
+<li><strong>The others</strong> as <a href="add-machine.html">machines for programs</a>.</li>
+</ul>
+<p>All of them under new names. After each member look at <code>kermanich doctor</code> on it: the <a href="backup.html">backup</a> has to work there too.</p>
+<h2 id="2-move-what-has-no-disk">2. Move what has no disk<a class="here" href="#2-move-what-has-no-disk" aria-label="Link to: 2. Move what has no disk">#</a></h2>
+<p>For each old machine:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich node drain <var>&lt;machine&gt;</var> --why &quot;it is replaced&quot; --wait</code></pre><p class="skip">Not tested: runs in the guide for one more machine</p></div>
+<p>It takes nothing new, and copies of a <code>Service</code> start elsewhere before they stop here.</p>
+<h2 id="3-move-the-disks">3. Move the disks<a class="here" href="#3-move-the-disks" aria-label="Link to: 3. Move the disks">#</a></h2>
+<p>A disk on a machine cannot move with its program. So decide for each:</p>
+<table class="two">
+<thead><tr><th scope="col">What</th><th scope="col">How</th></tr></thead><tbody>
+<tr><td data-of="What"><div><code>Volume</code> with <code>class: ceph</code>, or on NFS</div></td><td data-of="How"><div>It moves by itself</div></td></tr>
+<tr><td data-of="What"><div>Numbered copies of a <a href="../reference/kinds/StatefulService.html">StatefulService</a> that copy their data from each other</div></td><td data-of="How"><div>One number after the other: <code>kermanich operate StatefulService/<var>&lt;name&gt;</var> replace</code> gives a number up and makes a new one with an empty disk elsewhere. Go on only when your program says that the new copy has everything</div></td></tr>
+<tr><td data-of="What"><div><code>Volume</code> on the machine</div></td><td data-of="How"><div>Make a new <code>Volume</code> under another name on a new machine. Stop the program, copy the content with a program of yours, and let the <code>Service</code> use the new one</div></td></tr>
+<tr><td data-of="What"><div><code>Postgres</code> with <code>class: dev</code></div></td><td data-of="How"><div><code>pg_dump</code>, a new database, and load it there</div></td></tr>
+</tbody></table>
+<div class="note">
+<p><strong>Keep the old disk until you have looked at the new one.</strong> Deleting a volume needs a <a href="approvals.html">signature</a>, and for 7 days it can be taken back.</p>
+</div>
+<h2 id="4-take-the-old-machines-away">4. Take the old machines away<a class="here" href="#4-take-the-old-machines-away" aria-label="Link to: 4. Take the old machines away">#</a></h2>
+<p>When <code>kermanich node list</code> shows nothing on a machine any more:</p>
+<ol>
+<li>On it: <code>systemctl disable --now kermanich-node</code>.</li>
+<li>On a member: <code>kermanich node remove <var>&lt;machine&gt;</var></code>.</li>
+<li>Wipe its disks before they leave the building. They had your data and your keys.</li>
+</ol>
+<h2 id="5-what-else-knows-the-old-machines">5. What else knows the old machines<a class="here" href="#5-what-else-knows-the-old-machines" aria-label="Link to: 5. What else knows the old machines">#</a></h2>
+<ul>
+<li><strong>Your DNS</strong>, if it names machines and not <a href="addresses.html">an address that moves</a>.</li>
+<li><strong>Your routers</strong>, if they speak BGP with the machines.</li>
+<li><strong>Firewalls</strong>, and the list of who may reach the NFS server.</li>
+<li><strong>People:</strong> the address in their <code>kermanich key use</code> was that of an old member. Look with <code>kermanich key list</code>, and give them a new token.</li>
+</ul>
+<h2 id="or-everything-at-once">Or everything at once<a class="here" href="#or-everything-at-once" aria-label="Link to: Or everything at once">#</a></h2>
+<p>If the new place is far away, or nothing old may stay, stop the old installation and <a href="restore.html">restore it from the backup</a> on the new machines. That takes a break, and you copy the content of all disks yourself.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/upgrade.html"><span>Before</span> Upgrade, and back</a><a href="../operate/uninstall.html"><span>Next</span> Take kermanich off a machine</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/move.md">Source of this page</a></span></div></footer>
+</body></html>

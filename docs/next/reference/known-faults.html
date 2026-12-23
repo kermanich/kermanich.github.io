@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Known faults · kermanich next</title>
+<meta name="description" content="What is wrong in this release, how often it happens, and what you can do until it is repaired. What does not exist yet is another list: Before real users come.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html" aria-current="page">Known faults</a></li><li><a href="../reference/settings.html">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html">History and audit log</a></li><li><a href="../reference/numbers.html">Numbers</a></li><li><a href="../reference/limits.html">Limits</a></li><li><a href="../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="known-faults">Known faults</h1>
+<p class="lead">What is wrong in this release, how often it happens, and what you can do until it is repaired. What does not exist yet is another list: <a href="../operate/go-live.html#what-does-not-exist-yet">Before real users come</a>.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;name&gt;</var></code>, with your own.</p>
+<h2 id="after-a-dead-disk-create-empty-does-nothing">After a dead disk, <code>create-empty</code> does nothing<a class="here" href="#after-a-dead-disk-create-empty-does-nothing" aria-label="Link to: After a dead disk, create-empty does nothing">#</a></h2>
+<p><strong>What you see.</strong> The disk for volumes of a machine has died, the machine itself lives, and a new disk is in. You answer the question about a <code>Volume</code> with <code>create-empty</code>. The answer is noted, and at once the same question is there again. The program goes on waiting with <code>VolumeMissing</code>.</p>
+<p><strong>When it happens.</strong> Only if the machine is the same as before. If the whole machine is dead and the volume begins elsewhere, the answer works.</p>
+<p><strong>Why.</strong> The agent of the machine remembers that this volume once had data, and so it makes no empty one. It does not hear that a person has decided.</p>
+<p><strong>Which versions.</strong> This one. The version published in the morning of 2026-12-22 has the same lines in its code, so it most likely has the fault too. Nobody has tried it there.</p>
+<p><strong>What you can do.</strong> Wait for the repair if you can: nothing gets worse meanwhile, the program only stands still. If you cannot wait, let the agent forget this one volume.</p>
+<div class="note">
+<p><strong>This is dangerous on the wrong volume.</strong> The note that you take away is what keeps kermanich from making an empty disk where data was. These steps were run once, from the first to the last, on virtual machines on 2026-12-22. The volume came back empty, and another program on the machine went on without a restart. While the volume was still there, the check in step 3 printed its line.</p>
+</div>
+<ol>
+<li><p><strong>Be certain that the old disk is really gone</strong>, and not only unplugged or slow. If there is a chance that it can be read, stop here. The new volume is <strong>empty</strong>. Your data comes from your own backup, or from the other copies if the program keeps some: <a href="../operate/dead-machine.html#4-decide-about-the-disks">the table</a>.</p>
+</li>
+<li><p><strong>Find the ID of exactly this volume.</strong> It is the line <code>id</code>, and not the one at <code>target</code>:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich get Volume/<var>&lt;name&gt;</var> -n <var>&lt;namespace&gt;</var> -o json</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+  &quot;id&quot;: &quot;<var>&lt;id&gt;</var>&quot;,
+…</code></pre></div>
+</li>
+<li><p><strong>On the machine with the new disk, here <code>m3</code>, look whether anything of it is there.</strong> This must print nothing. If it prints a line, stop: the disk is there, and this is another fault. It also prints one if the old disk is plugged in again beside the new one, with the same name of the group. That was tried once.</p>
+<div class="block run"><p>On <b>m3</b></p><pre tabindex="0" aria-label="Commands on m3"><code>lvs -a --noheadings -o vg_name,lv_name | grep <var>&lt;id&gt;</var></code></pre></div>
+</li>
+<li><p><strong>Take away the note of this one volume.</strong> Never the whole folder. Move it, do not delete it:</p>
+<div class="block run"><p>On <b>m3</b></p><pre tabindex="0" aria-label="Commands on m3"><code>systemctl stop kermanich-node
+mv /var/lib/kermanich-node/volumes/<var>&lt;id&gt;</var> /root/
+systemctl start kermanich-node</code></pre></div>
+<p>While the agent is stopped, the programs on the machine go on. Their health checks pause, and nothing new starts there. Do not leave it stopped: after 30 seconds the machine can count as lost (<a href="../concepts/parts.html">what happens when a part is away</a>).</p>
+</li>
+<li><p>The volume is made now, and the program starts. In our run no second answer was needed. If the question is still there after some minutes, answer <code>create-empty</code> once more. Then bring your data back.</p>
+</li>
+</ol>
+<h2 id="after-create-empty-a-second-loss-without-a-question-with-ceph-or-ebs">After <code>create-empty</code>, a second loss without a question, with Ceph or EBS<a class="here" href="#after-create-empty-a-second-loss-without-a-question-with-ceph-or-ebs" aria-label="Link to: After create-empty, a second loss without a question, with Ceph or EBS">#</a></h2>
+<p><strong>Read in the code. Nobody has seen it happen.</strong> It concerns a <code>Volume</code> of the class <code>ceph</code> or <code>aws</code>, and only after a person answered <code>create-empty</code>. Volumes on the disks of the machine itself are not affected, and neither is a volume that was just created for the first time.</p>
+<p><strong>What can happen.</strong> The program loses what it has written since that answer, and starts on an empty volume again, although a person should have been asked a second time. kermanich deletes nothing by it: the content was gone before.</p>
+<p><strong>When.</strong> All of this has to come together:</p>
+<ol>
+<li>You answered <code>create-empty</code>, and programs were waiting for the volume. They can write as soon as the machine has made it.</li>
+<li>The report of the machine that the volume is ready never arrives, for example because the machine is lost in that moment. The same if the store of kermanich is restored from a backup of just that moment.</li>
+<li>The image or the disk loses its content once more, by something outside of kermanich.</li>
+<li>After that the volume gets a new order: its <code>size</code> changes, it moves to another machine, or, with <code>ceph</code>, you answer <code>look-again</code>.</li>
+</ol>
+<p><strong>What you can do.</strong></p>
+<ul>
+<li><p>After <code>create-empty</code>, wait until the volume is ready before you bring your data back, change its size or move its program. From then on you are asked again:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich get Volume/<var>&lt;name&gt;</var> -n <var>&lt;namespace&gt;</var></code></pre><p class="skip">Not tested: only looks at a volume of yours</p></div>
+</li>
+<li><p>Never remove an image or a disk of kermanich by hand. If a volume is no longer needed, take it out of its target.</p>
+</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/faults.html"><span>Before</span> Faults by name</a><a href="../reference/settings.html"><span>Next</span> Setting files</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/known-faults.md">Source of this page</a></span></div></footer>
+</body></html>

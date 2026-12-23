@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Private images · kermanich next</title>
+<meta name="description" content="An image that not everybody may load needs a login. It goes to the machine that loads the image, and never into the program.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html" aria-current="page">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="private-images">Private images</h1>
+<p class="lead">An image that not everybody may load needs a login. It goes to the machine that loads the image, and never into the program.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="note">
+<p>Nobody has carried out this page yet: it needs a registry of yours.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-always-with-a-digest">1. Always with a digest</a></li><li><a href="#2-the-login">2. The login</a></li><li><a href="#two-hosts">Two hosts</a></li><li><a href="#a-new-password">A new password</a></li><li><a href="#if-the-registry-is-away">If the registry is away</a></li></ul></nav><h2 id="1-always-with-a-digest">1. Always with a digest<a class="here" href="#1-always-with-a-digest" aria-label="Link to: 1. Always with a digest">#</a></h2>
+<p>A tag such as <code>:latest</code> can mean another program tomorrow. So kermanich takes only images with their digest, and <code>plan</code> refuses the rest. This prints it:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>docker buildx imagetools inspect ghcr.io/acme/shop:1.4</code></pre><p class="skip">Not tested: needs Docker and a registry of yours</p></div>
+<p>In CI, take the digest from the step that pushes the image, and write it into the file.</p>
+<h2 id="2-the-login">2. The login<a class="here" href="#2-the-login" aria-label="Link to: 2. The login">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Secret
+name: images
+spec:
+  registry: ghcr.io/acme
+  source: {import: {keys: [username, password]}}
+  access:
+    - {to: Service/shop, role: pull}
+---
+kind: Service
+name: shop
+spec:
+  pod:
+    logins: [Secret/images]
+    containers:
+      main:
+        image: ghcr.io/acme/shop@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        resources: {cpu: 100m, memory: 128Mi}</code></pre></div>
+<ul>
+<li><code>registry</code> is the only place that this login is sent to. With a folder behind the name it counts only for images below that.</li>
+<li><code>role: pull</code> lets the machine use it. The program itself cannot read it.</li>
+<li><code>pod.logins</code> says that this program needs it.</li>
+</ul>
+<p>Make a login that can only read, not your own password: a token with <code>read:packages</code> at GitHub, a deploy token with <code>read_registry</code> at GitLab.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich secret set Secret/images --key username --key password</code></pre><p class="skip">Not tested: needs a login of yours</p></div>
+<p>Until then the Service waits, and <code>kermanich why Service/shop</code> says for what.</p>
+<h2 id="two-hosts">Two hosts<a class="here" href="#two-hosts" aria-label="Link to: Two hosts">#</a></h2>
+<p>Some registries let another host give out the login. For <code>registry.gitlab.com</code> that is <code>gitlab.com</code>. Name it, or the login is not sent there:</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>  registry: registry.gitlab.com/acme
+  loginAt: gitlab.com</code></pre></div>
+<h2 id="a-new-password">A new password<a class="here" href="#a-new-password" aria-label="Link to: A new password">#</a></h2>
+<p>Give it again with <code>secret set</code>. Copies that run are not touched, because they have their image already.</p>
+<h2 id="if-the-registry-is-away">If the registry is away<a class="here" href="#if-the-registry-is-away" aria-label="Link to: If the registry is away">#</a></h2>
+<p>A machine that has the image starts copies without the registry. One that never had it waits. So a machine that comes new needs the registry.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/health.html"><span>Before</span> Checks and limits</a><a href="../develop/look-inside.html"><span>Next</span> Look inside a program</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/images.md">Source of this page</a></span></div></footer>
+</body></html>

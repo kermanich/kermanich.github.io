@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Why is it broken? · kermanich next</title>
+<meta name="description" content="Begin with one command. It follows what the object needs, down to the cause, and says what to do next.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html" aria-current="page">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="why-is-it-broken">Why is it broken?</h1>
+<p class="lead">Begin with one command. It follows what the object needs, down to the cause, and says what to do next.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich why Service/shop</code></pre><p class="skip">Not tested: here nothing is broken</p></div>
+<p>If that is enough, stop here. If not, find your case below. Go from top to bottom, and take the first question that you answer with yes.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-did-your-change-arrive">1. Did your change arrive?</a></li><li><a href="#2-does-it-run">2. Does it run?</a></li><li><a href="#3-does-it-answer-itself">3. Does it answer itself?</a></li><li><a href="#4-who-cannot-reach-it">4. Who cannot reach it?</a></li><li><a href="#5-is-it-slow-or-wrong-only-sometimes">5. Is it slow, or wrong only sometimes?</a></li><li><a href="#go-back-first-search-later">Go back first, search later</a></li><li><a href="#it-is-not-your-program">It is not your program</a></li></ul></nav><h2 id="1-did-your-change-arrive">1. Did your change arrive?<a class="here" href="#1-did-your-change-arrive" aria-label="Link to: 1. Did your change arrive?">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich status</code></pre><p class="skip">Not tested: here nothing is broken</p></div>
+<p>Look at the line of your folder, and at the commit in it.</p>
+<table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What it means</th><th scope="col">Go on with</th></tr></thead><tbody>
+<tr><td data-of="What you see"><div>An older commit</div></td><td data-of="What it means"><div>It was not fetched yet, or it is refused</div></td><td data-of="Go on with"><div>The sentence beside it. <code>kermanich sync</code> looks at once</div></td></tr>
+<tr><td data-of="What you see"><div>A mistake with file and line</div></td><td data-of="What it means"><div><strong>Nothing was changed.</strong> The state before goes on</div></td><td data-of="Go on with"><div><a href="check.html"><code>kermanich check</code></a> shows all mistakes together</div></td></tr>
+<tr><td data-of="What you see"><div>It waits for a person</div></td><td data-of="What it means"><div>The plan would destroy something</div></td><td data-of="Go on with"><div><a href="../operate/approvals.html">Approve a loss</a></div></td></tr>
+<tr><td data-of="What you see"><div>Your commit</div></td><td data-of="What it means"><div>It arrived</div></td><td data-of="Go on with"><div>Question 2</div></td></tr>
+</tbody></table>
+<h2 id="2-does-it-run">2. Does it run?<a class="here" href="#2-does-it-run" aria-label="Link to: 2. Does it run?">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich get Service/shop</code></pre><p class="skip">Not tested: here nothing is broken</p></div>
+<p>You see each copy and its state.</p>
+<table>
+<thead><tr><th scope="col">What you see</th><th scope="col">Likely</th><th scope="col">Look at</th></tr></thead><tbody>
+<tr><td data-of="What you see"><div>No copies, <code>NoRoom</code></div></td><td data-of="Likely"><div>It asks for more than a machine has free</div></td><td data-of="Look at"><div><code>kermanich node list</code>, and <code>resources</code></div></td></tr>
+<tr><td data-of="What you see"><div><code>ImageUnavailable</code>, <code>ImageRefused</code></div></td><td data-of="Likely"><div>Name, digest or login of the image</div></td><td data-of="Look at"><div><a href="images.html">Private images</a></div></td></tr>
+<tr><td data-of="What you see"><div>It waits for another object</div></td><td data-of="Likely"><div>That one is the cause</div></td><td data-of="Look at"><div><code>kermanich why</code> of the other object</div></td></tr>
+<tr><td data-of="What you see"><div><code>Crashed</code>, <code>CannotStart</code></div></td><td data-of="Likely"><div>The program itself</div></td><td data-of="Look at"><div><code>kermanich logs Service/shop</code>. The last lines are mostly enough</div></td></tr>
+<tr><td data-of="What you see"><div><code>OutOfMemory</code></div></td><td data-of="Likely"><div>The limit is too low, or the program leaks</div></td><td data-of="Look at"><div><a href="health.html">Checks and limits</a></div></td></tr>
+<tr><td data-of="What you see"><div><code>CheckFailed</code></div></td><td data-of="Likely"><div>It runs, but its check gets no good answer</div></td><td data-of="Look at"><div><a href="health.html">Checks and limits</a>, then question 3</div></td></tr>
+<tr><td data-of="What you see"><div>All copies serve</div></td><td data-of="Likely"><div>It runs</div></td><td data-of="Look at"><div>Question 4</div></td></tr>
+</tbody></table>
+<p>Every other word stands in <a href="../reference/faults.html">Faults by name</a>.</p>
+<h2 id="3-does-it-answer-itself">3. Does it answer itself?<a class="here" href="#3-does-it-answer-itself" aria-label="Link to: 3. Does it answer itself?">#</a></h2>
+<p>Leave out everything between you and the program:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich connect Service/shop --local 8080</code></pre><p class="skip">Not tested: here nothing is broken</p></div>
+<p>Then call <code>http://127.0.0.1:8080</code> from a second window. <a href="look-inside.html">How this works</a></p>
+<ul>
+<li><strong>No answer:</strong> it is the program. Does it listen on the port that stands in <code>ports</code> of the container? Does it listen on all addresses, and not only on 127.0.0.1?</li>
+<li><strong>A good answer:</strong> it is on the way there. Question 4.</li>
+</ul>
+<h2 id="4-who-cannot-reach-it">4. Who cannot reach it?<a class="here" href="#4-who-cannot-reach-it" aria-label="Link to: 4. Who cannot reach it?">#</a></h2>
+<p><strong>Another program.</strong> Ask whether it may:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich why Service/shop --to Service/pay</code></pre><p class="skip">Not tested: here nothing is broken</p></div>
+<p>The answer names the <a href="../reference/kinds/NetworkPolicy.html"><code>NetworkPolicy</code></a> that says no. If it may, look at the name and the port that it calls.</p>
+<p><strong>Callers from outside.</strong></p>
+<table class="two">
+<thead><tr><th scope="col">What they get</th><th scope="col">Look at</th></tr></thead><tbody>
+<tr><td data-of="What they get"><div>The name is not found</div></td><td data-of="Look at"><div>The record at your DNS. <a href="../operate/addresses.html">Addresses</a></div></td></tr>
+<tr><td data-of="What they get"><div>No connection</div></td><td data-of="Look at"><div><code>kermanich why Entry/<var>&lt;name&gt;</var></code>: is the address on a machine? Does a firewall let ports 80 and 443 in?</div></td></tr>
+<tr><td data-of="What they get"><div>A warning about the certificate</div></td><td data-of="Look at"><div><code>kermanich why Route/shop</code>. <a href="../operate/certificates.html">Certificates</a></div></td></tr>
+<tr><td data-of="What they get"><div>404</div></td><td data-of="Look at"><div>No <code>Route</code> has this name or path, or the program itself does not know it</div></td></tr>
+<tr><td data-of="What they get"><div>503</div></td><td data-of="Look at"><div>The <code>Route</code> is right, and no copy serves, or the program says so itself. Question 2</div></td></tr>
+<tr><td data-of="What they get"><div>504</div></td><td data-of="Look at"><div>The program took longer than <code>timeout</code> of the rule</div></td></tr>
+</tbody></table>
+<h2 id="5-is-it-slow-or-wrong-only-sometimes">5. Is it slow, or wrong only sometimes?<a class="here" href="#5-is-it-slow-or-wrong-only-sometimes" aria-label="Link to: 5. Is it slow, or wrong only sometimes?">#</a></h2>
+<ul>
+<li><code>kermanich logs Service/shop --times</code> shows all copies together. Is it always the same copy? Then compare its machine with the others: <code>kermanich get Service/shop</code>.</li>
+<li>Did it begin with a change? <code>kermanich history Service/shop</code> shows when what was changed, and by whom.</li>
+<li><code>cpuMax</code> slows a program down without a message. Take it out and see. <a href="health.html">Checks and limits</a></li>
+<li>One request through several programs: <a href="../operate/tracing.html">Tracing</a></li>
+</ul>
+<h2 id="go-back-first-search-later">Go back first, search later<a class="here" href="#go-back-first-search-later" aria-label="Link to: Go back first, search later">#</a></h2>
+<p>If people are waiting and it began with a commit, take that commit back. <a href="change.html">Change a program, and go back</a> shows how.</p>
+<p><strong>The logs of a copy go when the copy goes.</strong> Of a version that was rejected you keep the reason and its last line, with <code>kermanich why</code>. So if a copy is still in trouble, read its logs before you go back:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich logs Service/shop --one</code></pre><p class="skip">Not tested: here nothing is broken</p></div>
+<h2 id="it-is-not-your-program">It is not your program<a class="here" href="#it-is-not-your-program" aria-label="Link to: It is not your program">#</a></h2>
+<p>If several things broke at the same moment, look at the machines:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich alert
+kermanich node list</code></pre><p class="skip">Not tested: here nothing is broken</p></div>
+<p><a href="../alerts/machine-lost.html">A machine does not answer</a></p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/look-inside.html"><span>Before</span> Look inside a program</a><a href="../develop/from-compose.html"><span>Next</span> Coming from Compose</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/broken.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Get the programs · kermanich next</title>
+<meta name="description" content="How to get the programs onto your computer or a server, and how to see what the installer does before it does it.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html" aria-current="page">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="get-the-programs">Get the programs</h1>
+<p class="lead">How to get the programs onto your computer or a server, and how to see what the installer does before it does it.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="note">
+<p><strong>No release is published yet (planned), so the addresses on this page do not work today.</strong> Until then <a href="https://github.com/kermanich/core#build-it-from-source">build the programs</a>.</p>
+<p>The part for a server ran on 2026-12-22 on new virtual machines with Debian 13 and a 64-bit Intel or AMD processor, with releases that we made for the test. Nobody has tried it on ARM, and nobody has tried Homebrew.</p>
+</div>
+<p>Every way checks a signature. The key is in the installer and in the programs, so the place where a file comes from need not be trusted.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#on-your-computer">On your computer</a></li><li><a href="#on-a-server">On a server</a></li><li><a href="#read-it-first">Read it first</a></li><li><a href="#another-version">Another version</a></li><li><a href="#if-it-stops">If it stops</a></li><li><a href="#take-it-away-again">Take it away again</a></li></ul></nav><h2 id="on-your-computer">On your computer<a class="here" href="#on-your-computer" aria-label="Link to: On your computer">#</a></h2>
+<p>You get one program, <code>kermanich</code>. It checks files, shows plans and approves, and it talks to your servers.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>curl -fsSL https://kermanich.github.io/get/install.sh | sh</code></pre><p class="skip">Not tested: needs a published release</p></div>
+<p>Or with Homebrew on macOS and Linux:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>brew install kermanich/tap/kermanich</code></pre><p class="skip">Not tested: needs a published release</p></div>
+<p>The script puts the program into <code>~/.local/bin</code>. If your shell does not look there, it prints the line to add.</p>
+<h2 id="on-a-server">On a server<a class="here" href="#on-a-server" aria-label="Link to: On a server">#</a></h2>
+<p>The server needs Debian 13 and root. This installs all programs and begins an installation called <code>home</code>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>curl -fsSL https://kermanich.github.io/get/install.sh | sudo sh -s -- --server --installation home</code></pre><p class="skip">Not tested: needs a published release</p></div>
+<p>Everything after <code>--server</code> goes to <code>kermanich setup</code>. If something breaks off, run the same command again.</p>
+<h2 id="read-it-first">Read it first<a class="here" href="#read-it-first" aria-label="Link to: Read it first">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>curl -fsSLO https://kermanich.github.io/get/install.sh
+less install.sh
+sh install.sh --plan</code></pre><p class="skip">Not tested: needs a published release</p></div>
+<p><code>--plan</code> says what would be done, and does nothing.</p>
+<h2 id="another-version">Another version<a class="here" href="#another-version" aria-label="Link to: Another version">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sh install.sh --version 0.3.1
+kermanich release list</code></pre><p class="skip">Not tested: needs a published release</p></div>
+<p>A release that was taken back is refused, and you are told which one to take instead.</p>
+<h2 id="if-it-stops">If it stops<a class="here" href="#if-it-stops" aria-label="Link to: If it stops">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">It says</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><td data-of="It says"><div><code>signature is wrong</code></div></td><td data-of="What to do"><div>Nothing was installed. Try once more. If it happens again, somebody may have changed the file: please tell us</div></td></tr>
+<tr><td data-of="It says"><div><code>somebody shows an old one</code></div></td><td data-of="What to do"><div>The list of releases is older than the one that this computer has seen. Try from another network</div></td></tr>
+<tr><td data-of="It says"><div><code>was good until …</code></div></td><td data-of="What to do"><div>The list of releases is out of date. Name the version with <code>--version</code></div></td></tr>
+<tr><td data-of="It says"><div><code>cannot be downloaded</code></div></td><td data-of="What to do"><div>See <a href="offline.html">Install without internet</a></div></td></tr>
+</tbody></table>
+<h2 id="take-it-away-again">Take it away again<a class="here" href="#take-it-away-again" aria-label="Link to: Take it away again">#</a></h2>
+<p>On your computer: <code>sh install.sh --remove</code>. On a server: <a href="uninstall.html">Take kermanich off a machine</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/ci.html"><span>Before</span> Plans in CI</a><a href="../operate/offline.html"><span>Next</span> Install without internet</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/get.md">Source of this page</a></span></div></footer>
+</body></html>

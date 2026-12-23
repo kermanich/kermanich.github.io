@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>What it costs · kermanich next</title>
+<meta name="description" content="In Frankfurt, before tax and traffic, also when nothing runs on it:">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html" aria-current="true">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>AWS: all pages</summary><nav aria-label="AWS"><ul><li><a href="../aws/from-empty.html">The first machines</a></li><li><a href="../aws/rights.html">Rights in the account</a></li><li><a href="../aws/public.html">The way in for your users</a></li><li><a href="../aws/costs.html" aria-current="page">What it costs</a></li><li><a href="../aws/trouble.html">When something is wrong</a></li><li><a href="../aws/leave.html">Take everything away</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="what-it-costs">What it costs</h1>
+<div class="note">
+<p><strong>This has only met a simulated AWS</strong>, and nothing of this page was carried out in a real account. Take an empty account for it, and look at what it costs each day.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-machines">The machines</a></li><li><a href="#what-your-files-would-cost">What your files would cost</a></li><li><a href="#what-the-account-has-cost">What the account has cost</a></li></ul></nav><h2 id="the-machines">The machines<a class="here" href="#the-machines" aria-label="Link to: The machines">#</a></h2>
+<p class="lead">In Frankfurt, before tax and traffic, also when nothing runs on it:</p>
+<table class="two">
+<thead><tr><th scope="col">What</th><th scope="col">Dollars a month, about</th></tr></thead><tbody>
+<tr><td data-of="What"><div>Three machines <code>t4g.medium</code></div></td><td data-of="Dollars a month, about"><div>84</div></td></tr>
+<tr><td data-of="What"><div>Their disks, 40 GiB each</div></td><td data-of="Dollars a month, about"><div>11</div></td></tr>
+<tr><td data-of="What"><div>Three public addresses</div></td><td data-of="Dollars a month, about"><div>11</div></td></tr>
+<tr><td data-of="What"><div><strong>Together</strong></div></td><td data-of="Dollars a month, about"><div><strong>107</strong></div></td></tr>
+<tr><td data-of="What"><div>Later, a balancer for your users, with its addresses</div></td><td data-of="Dollars a month, about"><div>30 more</div></td></tr>
+</tbody></table>
+<p>Set a budget with an alarm in the account before you begin.</p>
+<h2 id="what-your-files-would-cost">What your files would cost<a class="here" href="#what-your-files-would-cost" aria-label="Link to: What your files would cost">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich cloud price targets/prod</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<p>It takes the public prices for a whole month, without tax and traffic. What it does not know is called <code>unknown</code> and is not in the sum. For things that cost only what is used, it gives no number.</p>
+<h2 id="what-the-account-has-cost">What the account has cost<a class="here" href="#what-the-account-has-cost" aria-label="Link to: What the account has cost">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich cloud costs --days 7</code></pre><p class="skip">Not tested: needs the machines in AWS. A test does it with a simulated account</p></div>
+<p>That is the whole account, by day and by service, also what kermanich did not make. AWS is up to a day late, and takes 0.01 dollars for each question. So nothing asks by itself.</p>
+<p>Once before that, the owner of the account has to sign in as root and turn on &quot;IAM user and role access to Billing information&quot;. Without it the command says so.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../aws/public.html"><span>Before</span> The way in for your users</a><a href="../aws/trouble.html"><span>Next</span> When something is wrong</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/aws/costs.md">Source of this page</a></span></div></footer>
+</body></html>

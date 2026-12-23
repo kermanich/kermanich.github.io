@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Updates, hardware and power · kermanich next</title>
+<meta name="description" content="Security updates, broken parts and a power cut: what kermanich does about them, and what you have to allow first.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html" aria-current="page">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="updates-hardware-and-power">Updates, hardware and power</h1>
+<p class="lead">Security updates, broken parts and a power cut: what kermanich does about them, and what you have to allow first.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<p><strong>Without this object no machine is ever closed, updated or restarted by itself.</strong> You only get alerts. A power cut is the exception: a machine whose <code>ups</code> you have named switches off when the battery is nearly empty.</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Upkeep
+name: machines
+spec:
+  health:
+    close: [memory, disk]
+  updates:
+    window: {days: [tue, wed, thu], from: &quot;02:00&quot;, until: &quot;05:00&quot;, zone: Europe/Berlin}
+    watch: 10m</code></pre></div>
+<p>There is one for the whole installation. All fields: <a href="../reference/kinds/Upkeep.html">Upkeep</a>.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#security-updates">Security updates</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#a-power-cut">A power cut</a></li></ul></nav><h2 id="security-updates">Security updates<a class="here" href="#security-updates" aria-label="Link to: Security updates">#</a></h2>
+<p>In the window, one machine after the other: it is emptied, gets the security updates of Debian, starts again if that is needed, takes programs again, and is watched for ten minutes. Then comes the next. Members come last, and the one that leads is the very last.</p>
+<p>Look before you allow it. This changes nothing:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich updates</code></pre><p class="skip">Not tested: what it prints is different on every day. A test of its own updates five machines</p></div>
+<ul>
+<li><strong>It begins only if all is calm:</strong> all machines ready, all programs ready, more than half of the members left without this one, nothing on battery. So it never happens with one or two members.</li>
+<li><strong>What has a disk on the machine stops</strong> while the machine starts again. The list says what.</li>
+<li><strong>If something goes wrong, it stops</strong> and touches no other machine: <a href="../alerts/updates-stopped.html">The updates have stopped</a>.</li>
+<li><code>kermanich updates start</code> begins at once, <code>kermanich updates stop --why &quot;<var>&lt;why&gt;</var>&quot;</code> holds it.</li>
+<li>Switch off that Debian <a href="../alerts/updates-alone.html">starts again by itself</a>.</li>
+</ul>
+<p>New versions of kermanich are something else: <a href="upgrade.html">Upgrade, and back</a>.</p>
+<h2 id="hardware">Hardware<a class="here" href="#hardware" aria-label="Link to: Hardware">#</a></h2>
+<p>Every machine reads its memory counters, disks, temperatures and network ports. <code>kermanich node health</code> shows them, and there is an <a href="../alerts/index.html#hardware">alert</a> for what is wrong.</p>
+<ul>
+<li><code>close: [memory, disk]</code> gives a machine with a serious fault no new programs. After the repair: <code>kermanich node open <var>&lt;machine&gt;</var></code>.</li>
+<li><code>drain</code> also moves programs away, from a limit on that you name.</li>
+<li>&quot;unknown&quot; means that the machine cannot say it. Without ECC memory that is always so for memory.</li>
+</ul>
+<h2 id="a-power-cut">A power cut<a class="here" href="#a-power-cut" aria-label="Link to: A power cut">#</a></h2>
+<p>The UPS needs <a href="https://networkupstools.org">Network UPS Tools</a> on the machine with its cable. On <strong>every</strong> machine that it feeds, write into <code>/etc/kermanich/node.yaml</code> which one that is:</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>ups: rack1@10.0.0.5:3493</code></pre></div>
+<p>Then <code>systemctl restart kermanich-node</code>, which stops no program.</p>
+<p>When the battery is nearly empty, the machines switch off in order: programs, databases, machines without a member, members. When the power is back, everything starts again.</p>
+<p>So that this works:</p>
+<ul>
+<li>On the machine with the cable, in <code>/etc/nut/upsmon.conf</code>: <code>SHUTDOWNCMD &quot;/usr/bin/true&quot;</code>. Otherwise that machine goes first and takes the news with it.</li>
+<li>Keep <code>POWERDOWNFLAG</code> there, so that the UPS cuts the power at the end.</li>
+<li>In the settings of every machine's board: start when power comes back.</li>
+</ul>
+<p>Only a private address is allowed, because whoever can answer for the UPS can switch your machines off.</p>
+<div class="note">
+<p>Tested with a simulated UPS on five virtual machines: all were off within 35 seconds and came back by themselves. <strong>No real UPS was tried.</strong> Try yours before you need it: pull its plug on a quiet day.</p>
+</div>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/backup.html"><span>Before</span> Backup</a><a href="../operate/go-live.html"><span>Next</span> Before real users come</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/care.md">Source of this page</a></span></div></footer>
+</body></html>

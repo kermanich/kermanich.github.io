@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Numbers · kermanich next</title>
+<meta name="description" content="What kermanich measures, and where you see it.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html">Known faults</a></li><li><a href="../reference/settings.html">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html">History and audit log</a></li><li><a href="../reference/numbers.html" aria-current="page">Numbers</a></li><li><a href="../reference/limits.html">Limits</a></li><li><a href="../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="numbers">Numbers</h1>
+<p class="lead">What kermanich measures, and where you see it.</p>
+<div class="note">
+<p><strong>You cannot take the numbers out yet.</strong> No program of ours answers for Prometheus, and none sends numbers over OTLP (planned). What you see here is for the console, for <code>scale</code>, for rollouts and for alerts.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-is-measured">What is measured</a></li><li><a href="#what-counts-as-failed">What counts as failed</a></li><li><a href="#what-you-can-do-today">What you can do today</a></li></ul></nav><h2 id="what-is-measured">What is measured<a class="here" href="#what-is-measured" aria-label="Link to: What is measured">#</a></h2>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">For</th><th scope="col">How often</th><th scope="col">Where you see it</th></tr></thead><tbody>
+<tr><td data-of="What"><div>CPU, memory, disk</div></td><td data-of="For"><div>each machine</div></td><td data-of="How often"><div>15 seconds</div></td><td data-of="Where you see it"><div>Console</div></td></tr>
+<tr><td data-of="What"><div>CPU, memory, its limits, ends because of memory</div></td><td data-of="For"><div>each copy</div></td><td data-of="How often"><div>15 seconds</div></td><td data-of="Where you see it"><div>Console, <code>kermanich why</code></div></td></tr>
+<tr><td data-of="What"><div>Requests, failed requests, open requests, time of the answer</div></td><td data-of="For"><div>each version of a <code>Service</code> with <code>http</code> or <code>grpc</code></div></td><td data-of="How often"><div>15 seconds</div></td><td data-of="Where you see it"><div>Console, rollouts, <code>scale</code>, <a href="kinds/Alert.html">Alert</a></div></td></tr>
+<tr><td data-of="What"><div>Connections: opened, answered, refused</div></td><td data-of="For"><div>each version with <code>tcp</code></div></td><td data-of="How often"><div>15 seconds</div></td><td data-of="Where you see it"><div><code>kermanich why</code></div></td></tr>
+<tr><td data-of="What"><div>Room in the pool for volumes</div></td><td data-of="For"><div>each machine</div></td><td data-of="How often"><div>seconds</div></td><td data-of="Where you see it"><div><code>kermanich status</code>, alerts</div></td></tr>
+<tr><td data-of="What"><div>Temperature, errors of memory, wear of disks</div></td><td data-of="For"><div>each real machine</div></td><td data-of="How often"><div>minutes</div></td><td data-of="Where you see it"><div><code>kermanich doctor</code>, alerts</div></td></tr>
+</tbody></table>
+<p>They are kept for an hour, in the memory of the member that leads. When another one leads, they begin anew. <strong>Nothing is written down for later.</strong> A number that is missing is shown as missing, never as 0.</p>
+<h2 id="what-counts-as-failed">What counts as failed<a class="here" href="#what-counts-as-failed" aria-label="Link to: What counts as failed">#</a></h2>
+<ul>
+<li><strong><code>http</code>:</strong> an answer from 500 on, a connection that breaks, or a time that runs out.</li>
+<li><strong><code>grpc</code>:</strong> a status that means a fault of the server.</li>
+<li>Answers from 400 to 499 are the fault of the caller, and are counted apart.</li>
+</ul>
+<p>One request counts once, also if the proxy tried it twice.</p>
+<h2 id="what-you-can-do-today">What you can do today<a class="here" href="#what-you-can-do-today" aria-label="Link to: What you can do today">#</a></h2>
+<ul>
+<li><strong>Alerts without anything else:</strong> the <a href="../alerts/index.html">built-in ones</a> tell you what is wrong with machines, disks and programs. An <a href="kinds/Alert.html">Alert</a> of yours watches failed requests and the time of answers.</li>
+<li><strong>Numbers of your own programs:</strong> they can answer for Prometheus as they always did. Run it as a <a href="kinds/Service.html">Service</a> with a <a href="kinds/Volume.html">Volume</a>, and allow it the way with a <a href="kinds/NetworkPolicy.html">NetworkPolicy</a>.</li>
+<li><strong>Numbers of the machines:</strong> an exporter as a service of the system, beside kermanich and not in a container, because containers cannot see the machine.</li>
+<li><strong>Traces</strong> can be sent out: <a href="../operate/tracing.html">Follow a request</a>.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/audit.html"><span>Before</span> History and audit log</a><a href="../reference/limits.html"><span>Next</span> Limits</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/numbers.md">Source of this page</a></span></div></footer>
+</body></html>

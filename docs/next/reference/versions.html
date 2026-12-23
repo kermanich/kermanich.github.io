@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Versions, and what may be mixed · kermanich next</title>
+<meta name="description" content="0.&lt;release&gt;.&lt;repair&gt;, such as 0.2.0. All programs of a release have the same one.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html">Known faults</a></li><li><a href="../reference/settings.html">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html">History and audit log</a></li><li><a href="../reference/numbers.html">Numbers</a></li><li><a href="../reference/limits.html">Limits</a></li><li><a href="../reference/versions.html" aria-current="page">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="versions-and-what-may-be-mixed">Versions, and what may be mixed</h1>
+<h2 id="the-number">The number<a class="here" href="#the-number" aria-label="Link to: The number">#</a></h2>
+<p class="lead"><code>0.<var>&lt;release&gt;</var>.<var>&lt;repair&gt;</var></code>, such as <code>0.2.0</code>. All programs of a release have the same one.</p>
+<ul>
+<li><strong>A release</strong> can bring anything new. Go from one to the next and leave none out.</li>
+<li><strong>A repair</strong> changes no message between programs and nothing on the disks.</li>
+<li><strong>0.</strong> in front means: this is early work. Names in files and commands can still change with a release. The notes of the release say it.</li>
+</ul>
+<p><code>kermanich status</code> and <code>kermanich member list</code> show what runs where.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-number">The number</a></li><li><a href="#what-works-together">What works together</a></li><li><a href="#the-format-on-the-disks">The format on the disks</a></li><li><a href="#kinds">Kinds</a></li><li><a href="#what-we-need-from-the-machine">What we need from the machine</a></li><li><a href="#these-pages">These pages</a></li></ul></nav><h2 id="what-works-together">What works together<a class="here" href="#what-works-together" aria-label="Link to: What works together">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col"></th><th scope="col">May differ by</th></tr></thead><tbody>
+<tr><td data-of=""><div>Members among themselves</div></td><td data-of="May differ by"><div>one release, during an upgrade</div></td></tr>
+<tr><td data-of=""><div>A machine and the members</div></td><td data-of="May differ by"><div>one release, newer or older</div></td></tr>
+<tr><td data-of=""><div><code>kermanich</code> on your computer and the core</div></td><td data-of="May differ by"><div>one release</div></td></tr>
+<tr><td data-of=""><div>Add-ons and the core</div></td><td data-of="May differ by"><div>nothing. They come together</div></td></tr>
+</tbody></table>
+<p>A program that is too far away is refused, and says so.</p>
+<h2 id="the-format-on-the-disks">The format on the disks<a class="here" href="#the-format-on-the-disks" aria-label="Link to: The format on the disks">#</a></h2>
+<p>Besides the release there is a second number, the <strong>format</strong> of what stands in the store. A new release goes on writing the old format until you say <code>kermanich upgrade finish</code>. So until then the old programs can come back, and after that they cannot. <a href="../operate/upgrade.html">Upgrade, and back</a></p>
+<h2 id="kinds">Kinds<a class="here" href="#kinds" aria-label="Link to: Kinds">#</a></h2>
+<p>Each <a href="kinds/index.html">kind</a> has a version of its own, such as <code>core/Service@1.0.0</code>. New fields come with a new version. An object keeps working when the version rises. You never write it.</p>
+<p>If a new release reads a field more strictly, that counts from the next plan that you apply, never from the upgrade alone. <a href="changes.html">What changes when you apply again</a></p>
+<p>A field that stands below &quot;Planned&quot; on the page of a kind is refused, so that nobody believes that it does something.</p>
+<h2 id="what-we-need-from-the-machine">What we need from the machine<a class="here" href="#what-we-need-from-the-machine" aria-label="Link to: What we need from the machine">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody>
+<tr><td data-of=""><div>System</div></td><td data-of=""><div>Debian 13</div></td></tr>
+<tr><td data-of=""><div>Kernel</div></td><td data-of=""><div>6.12 or newer</div></td></tr>
+<tr><td data-of=""><div>Processor</div></td><td data-of=""><div>x86-64 or ARM64. Both can be mixed: a copy goes where its image fits</div></td></tr>
+<tr><td data-of=""><div>On your computer</div></td><td data-of=""><div>The command line for macOS and Linux</div></td></tr>
+</tbody></table>
+<h2 id="these-pages">These pages<a class="here" href="#these-pages" aria-label="Link to: These pages">#</a></h2>
+<p>Each release has its own docs. The address says which: <code>/docs/0.2/</code>. <code>/docs/next/</code> belongs to what is not released yet.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/limits.html"><span>Before</span> Limits</a><a href="../reference/changes.html"><span>Next</span> What changes when you apply again</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/versions.md">Source of this page</a></span></div></footer>
+</body></html>

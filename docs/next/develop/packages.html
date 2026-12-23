@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>One package, several places · kermanich next</title>
+<meta name="description" content="The same programs run in a test and for real, and only a few things differ: a name, a number, a password. Write what is the same once, as a package. Each place then says only what is different there.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html" aria-current="page">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="one-package-several-places">One package, several places</h1>
+<p class="lead">The same programs run in a test and for real, and only a few things differ: a name, a number, a password. Write what is the same once, as a package. Each place then says only what is different there.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<p>There are two ways to say it, and they go together:</p>
+<ul>
+<li><strong>A parameter</strong> for what differs everywhere, such as the domain. The package names it, and each place sets it once.</li>
+<li><strong>An own object with the same name</strong> for everything else. It can change any field, also one that the package did not think of.</li>
+</ul>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-the-package">1. The package</a></li><li><a href="#2-the-places">2. The places</a></li><li><a href="#3-what-else-is-different-there">3. What else is different there</a></li><li><a href="#4-look">4. Look</a></li><li><a href="#rules-for-parameters">Rules for parameters</a></li><li><a href="#watch-out-for-these">Watch out for these</a></li><li><a href="#not-everywhere-at-once">Not everywhere at once</a></li></ul></nav><h2 id="1-the-package">1. The package<a class="here" href="#1-the-package" aria-label="Link to: 1. The package">#</a></h2>
+<p>A package is a folder with files. It says nothing about where it runs.</p>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/toys/packages/toys/toys.yaml</code></p><pre tabindex="0" aria-label="File /root/toys/packages/toys/toys.yaml"><code>kind: Service
+name: toys
+spec:
+  copies: &quot;{copies}&quot;
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c, &quot;echo Toys &gt; /tmp/index.html; exec httpd -f -p 8080 -h /tmp&quot;]
+        user: 1000
+        env: {LOG_LEVEL: info, SHOP_URL: &quot;http://{domain}/&quot;}
+        ports: {http: 8080}
+        resources: {cpu: 50m, memory: 32Mi}
+---
+kind: Route
+name: toys
+spec:
+  hosts: [&quot;{domain}&quot;]
+  to: Service/toys
+---
+kind: Config
+name: samples
+spec:
+  values: {SAMPLES: &quot;yes&quot;}</code></pre></div>
+<p><code>{domain}</code> and <code>{copies}</code> are its parameters. The file <code>package.yaml</code> says which there are:</p>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/toys/packages/toys/package.yaml</code></p><pre tabindex="0" aria-label="File /root/toys/packages/toys/package.yaml"><code>name: toys
+parameters:
+  domain: {type: host, about: The name under which people reach the shop.}
+  copies: {type: number, default: 1}</code></pre></div>
+<p><code>domain</code> has no default, so every place has to set it. All types: <a href="../reference/settings.html#package-yaml">package.yaml</a>.</p>
+<h2 id="2-the-places">2. The places<a class="here" href="#2-the-places" aria-label="Link to: 2. The places">#</a></h2>
+<p>Each place is a folder with a <code>target.yaml</code>, which we call a target. It names the package, and a namespace of its own:</p>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/toys/targets/test/target.yaml</code></p><pre tabindex="0" aria-label="File /root/toys/targets/test/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0c2
+installation: home
+namespace: /toys/test
+packages:
+  - from: packages/toys
+    parameters: {domain: toys.test.example.com}</code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/toys/targets/live/target.yaml</code></p><pre tabindex="0" aria-label="File /root/toys/targets/live/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0c4
+installation: home
+namespace: /toys/live
+packages:
+  - from: packages/toys
+    parameters: {domain: toys.example.com, copies: 3}</code></pre></div>
+<p>For your own, <code>kermanich id</code> prints a new ID for each <code>target.yaml</code>.</p>
+<h2 id="3-what-else-is-different-there">3. What else is different there<a class="here" href="#3-what-else-is-different-there" aria-label="Link to: 3. What else is different there">#</a></h2>
+<p>Write an object with <strong>the same kind and the same name</strong> into the folder of the target, and in it only what differs. Here the real shop gets one more setting, loses another one, and has no samples:</p>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/toys/targets/live/changes.yaml</code></p><pre tabindex="0" aria-label="File /root/toys/targets/live/changes.yaml"><code>kind: Service
+name: toys
+spec:
+  pod:
+    containers:
+      main:
+        env: {CURRENCY: EUR, LOG_LEVEL: null}
+---
+kind: Config
+name: samples
+remove: true</code></pre></div>
+<table>
+<thead><tr><th scope="col">In the package is</th><th scope="col">The target writes</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td data-of="In the package is"><div>a field with fields below it</div></td><td data-of="The target writes"><div>the same field</div></td><td data-of="Result"><div>They are put together, field by field</div></td></tr>
+<tr><td data-of="In the package is"><div>a number, a text or <strong>a list</strong></div></td><td data-of="The target writes"><div>the same field</div></td><td data-of="Result"><div>That of the target counts, <strong>the whole list</strong></div></td></tr>
+<tr><td data-of="In the package is"><div>any field</div></td><td data-of="The target writes"><div><code>null</code></div></td><td data-of="Result"><div>The field is gone</div></td></tr>
+<tr><td data-of="In the package is"><div>an object</div></td><td data-of="The target writes"><div><code>remove: true</code> instead of <code>spec</code></div></td><td data-of="Result"><div>The object does not exist in this place</div></td></tr>
+<tr><td data-of="In the package is"><div>nothing</div></td><td data-of="The target writes"><div>an object with a new name</div></td><td data-of="Result"><div>It exists only in this place</div></td></tr>
+</tbody></table>
+<p>The values of the parameters go in first, and then what the target writes. So an own object always has the last word.</p>
+<h2 id="4-look">4. Look<a class="here" href="#4-look" aria-label="Link to: 4. Look">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/toys
+kermanich plan targets/test</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
++ Config/samples …
++ Route/toys …
+…
++ Service/toys …
+4 change…</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich plan targets/live</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
++ Route/toys …
+…
++ Service/toys …
+3 change…</code></pre></div>
+<p>There are no samples in the second one. The exit code 2 only says that there are changes.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich apply targets/live
+kermanich get Service/toys -n /toys/live -o yaml</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+  copies: 3
+…
+        env:
+          CURRENCY: EUR
+          SHOP_URL: http://toys.example.com/
+…</code></pre></div>
+<p>Later, <code>plan</code> names the file and the line of each value that changes, and for a parameter also where it was set. Change the domain in the target and the CPU in the package:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/toys.example.com/shop.example.com/' targets/live/target.yaml
+sed -i 's/cpu: 50m/cpu: 60m/' packages/toys/toys.yaml
+kermanich plan targets/live</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>~ Route/toys
+    ~ hosts… packages/toys/toys.yaml:20, domain set in targets/live/target.yaml:6 …
+~ Service/toys
+    ~ pod.containers.main.env.SHOP_URL … http://toys.example.com/ -&gt; http://shop.example.com/, restarts, packages/toys/toys.yaml:13, domain set in targets/live/target.yaml:6 …
+    ~ pod.containers.main.resources.cpu … 50m -&gt; 60m, restarts, packages/toys/toys.yaml:15 …
+2 changes…</code></pre></div>
+<p>One line in the target changed the name in both objects.</p>
+<h2 id="rules-for-parameters">Rules for parameters<a class="here" href="#rules-for-parameters" aria-label="Link to: Rules for parameters">#</a></h2>
+<ul>
+<li><p><strong>Forgotten or misspelt names are refused</strong>, with file and line. So is a value of another type:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>error: targets/live/target.yaml:5: packages/toys needs the parameter `domain` (host)
+       targets/live/target.yaml:6: `domian` is no parameter of packages/toys. Did you mean `domain`?</code></pre></div>
+</li>
+<li><p><strong>Quotes</strong> are needed when the value begins with <code>{</code>, and inside of <code>[ ]</code> and <code>{ }</code>. Without them YAML reads a brace as a map. That is refused too.</p>
+</li>
+<li><p><strong><code>&quot;{copies}&quot;</code> alone keeps its type</strong>: it is a number here. Inside of a text it becomes text.</p>
+</li>
+<li><p><strong>Not in names.</strong> <code>kind</code>, <code>name</code> and the keys of a map cannot contain one. Another value would delete one object and make another, together with its data.</p>
+</li>
+<li><p><strong>Never for a password.</strong> It would stay in Git for ever. Write a <a href="../reference/kinds/Secret.html">Secret</a>. What looks like a key is refused.</p>
+</li>
+<li><p><strong>No conditions, no loops, no calculation</strong>, and no parameter in the value of another one. Write the object in the target instead.</p>
+</li>
+<li><p><strong>Every other brace is text.</strong> JSON in a <code>Config</code> needs no care. Only <code>{name}</code> of a parameter that this package declares counts. If a text needs exactly these letters, give the parameter another name.</p>
+</li>
+<li><p><strong>They count in the files of the package only.</strong> In the files of a target <code>{domain}</code> is text.</p>
+</li>
+</ul>
+<h2 id="watch-out-for-these">Watch out for these<a class="here" href="#watch-out-for-these" aria-label="Link to: Watch out for these">#</a></h2>
+<ul>
+<li><strong>A wrong name makes a new object.</strong> If you write <code>name: tosy</code> in a target, nothing is changed in <code>toys</code>. With <code>remove: true</code> it is refused, otherwise <code>plan</code> shows a <code>+</code> where you expected a <code>~</code>.</li>
+<li><strong>Lists are not put together.</strong> Whoever wants to add one port or one entry to <code>uses</code> has to write all of them, or make the list a parameter.</li>
+<li><strong>A value that stands in several objects</strong> should be a parameter. If a target changes it by an own object and forgets one place, that is no mistake for <code>plan</code>: the value of the package counts there.</li>
+</ul>
+<h2 id="not-everywhere-at-once">Not everywhere at once<a class="here" href="#not-everywhere-at-once" aria-label="Link to: Not everywhere at once">#</a></h2>
+<p>Without more, a change of the package counts in all places at the next commit. To let it reach them one after the other, let each target take the package from one commit. <code>parameters</code> stands beside it:</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>packages:
+  - {from: packages/toys, commit: &quot;3f1c5a7e9b2d4f60718293a4b5c6d7e8f9012345&quot;}</code></pre></div>
+<p>A <a href="../reference/kinds/Promotion.html">Promotion</a> can raise that commit from place to place, as long as all stays healthy. If the new package asks for one more parameter, nothing changes in that place until you set it there. A default avoids that.</p>
+<p>All fields of <code>target.yaml</code>: <a href="../reference/settings.html#target-yaml">setting files</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/from-compose.html"><span>Before</span> Coming from Compose</a><a href="../develop/ci.html"><span>Next</span> Plans in CI</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/packages.md">Source of this page</a></span></div></footer>
+</body></html>

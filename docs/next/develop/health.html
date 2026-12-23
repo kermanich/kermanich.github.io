@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Checks and limits · kermanich next</title>
+<meta name="description" content="What a program tells about itself, and how much of a machine it may take.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html" aria-current="page">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="checks-and-limits">Checks and limits</h1>
+<p class="lead">What a program tells about itself, and how much of a machine it may take.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#is-it-well">Is it well?</a></li><li><a href="#try-it">Try it</a></li><li><a href="#how-much-it-may-take">How much it may take</a></li></ul></nav><h2 id="is-it-well">Is it well?<a class="here" href="#is-it-well" aria-label="Link to: Is it well?">#</a></h2>
+<p>A program can run and still not answer. So you say how to ask it. There are three questions, and each has another consequence:</p>
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">A bad answer means</th><th scope="col">Ask</th></tr></thead><tbody>
+<tr><td data-of="Check"><div><code>ready</code></div></td><td data-of="A bad answer means"><div>It gets no requests until it is good again. Nothing is stopped</div></td><td data-of="Ask"><div>Can I answer now?</div></td></tr>
+<tr><td data-of="Check"><div><code>stuck</code></div></td><td data-of="A bad answer means"><div>The container is started again</div></td><td data-of="Ask"><div>Will I never come out of this by myself?</div></td></tr>
+<tr><td data-of="Check"><div><code>started</code></div></td><td data-of="A bad answer means"><div>Until it is good, the other two wait</div></td><td data-of="Ask"><div>Am I done with loading? Only for slow starts</div></td></tr>
+</tbody></table>
+<div class="note">
+<p><strong>Do not ask the database in <code>stuck</code>.</strong> When the database is away, all copies would be started again and again, and that helps nobody. <code>ready</code> is the right place, or no check at all.</p>
+</div>
+<h2 id="try-it">Try it<a class="here" href="#try-it" aria-label="Link to: Try it">#</a></h2>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/pulse/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/pulse/targets/home/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0e2
+installation: home
+namespace: /pulse</code></pre></div>
+<div class="block file"><p>On <b>m1</b>, the file <code>/root/pulse/targets/home/pulse.yaml</code></p><pre tabindex="0" aria-label="File /root/pulse/targets/home/pulse.yaml"><code>kind: Service
+name: pulse
+spec:
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        command: [sh, -c, &quot;mkdir /tmp/www; echo fine &gt; /tmp/www/ready; exec httpd -f -p 8080 -h /tmp/www&quot;]
+        user: 1000
+        ports: {http: 8080}
+        resources: {cpu: 20m, memory: 32Mi, processes: 50}
+        checks:
+          ready: {http: /ready, every: 1s, failures: 2}
+  rollout: {firstCopyFor: 5s, watch: 30s}</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/pulse
+kermanich apply targets/home</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich get Service/pulse</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Service/pulse in /pulse: ready
+…</code></pre></div>
+<p>Take away the file that it answers with:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich exec Service/pulse -- rm /tmp/www/ready</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich why Service/pulse</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+…answered 404…
+…</code></pre></div>
+<p>It gets no more requests, and nothing has started it again. Put the file back, and it is ready within a second or two:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich exec Service/pulse -- sh -c 'echo fine &gt; /tmp/www/ready'</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich get Service/pulse</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Service/pulse in /pulse: ready
+…</code></pre></div>
+<h2 id="how-much-it-may-take">How much it may take<a class="here" href="#how-much-it-may-take" aria-label="Link to: How much it may take">#</a></h2>
+<table>
+<thead><tr><th scope="col">Field in <code>resources</code></th><th scope="col">Is it kept free for it?</th><th scope="col">Can it take more?</th></tr></thead><tbody>
+<tr><td data-of="Field in resources"><div><code>memory</code></div></td><td data-of="Is it kept free for it?"><div>yes</div></td><td data-of="Can it take more?"><div>No. Beyond it the container is ended and started again, and <code>why</code> says <code>OutOfMemory</code></div></td></tr>
+<tr><td data-of="Field in resources"><div><code>cpu</code></div></td><td data-of="Is it kept free for it?"><div>yes</div></td><td data-of="Can it take more?"><div>Yes, when the machine has it to spare</div></td></tr>
+<tr><td data-of="Field in resources"><div><code>cpuMax</code></div></td><td data-of="Is it kept free for it?"><div></div></td><td data-of="Can it take more?"><div>No, never more than this. Say nothing if you are not sure</div></td></tr>
+<tr><td data-of="Field in resources"><div><code>processes</code></div></td><td data-of="Is it kept free for it?"><div></div></td><td data-of="Can it take more?"><div>No. The next one cannot start</div></td></tr>
+</tbody></table>
+<ul>
+<li><strong>Memory:</strong> begin with twice of what the program needs in a quiet hour, and look after a day with load.</li>
+<li><strong>CPU:</strong> the number decides how many copies fit on a machine. If it is too high, machines stand idle. If it is too low, copies slow each other down.</li>
+<li><strong>Files</strong> that a program writes outside of a Volume have a limit too: <code>scratch</code> in the <a href="../reference/kinds/Pod.html">Pod</a>.</li>
+</ul>
+<p>A copy that finds no room anywhere waits, and <code>why</code> says which machine lacks what: <a href="../concepts/room.html">Room on a machine</a>. How much a whole namespace may take: <a href="../operate/limits.html">Limits and zones</a>.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/change.html"><span>Before</span> Change a program, and go back</a><a href="../develop/images.html"><span>Next</span> Private images</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/health.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Data and signatures · kermanich next</title>
+<meta name="description" content="Most changes just happen. A change that destroys something that nobody can bring back waits for a person, who signs it with a key.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html" aria-current="page">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="data-and-signatures">Data and signatures</h1>
+<p class="lead">Most changes just happen. A change that destroys something that nobody can bring back waits for a person, who signs it with a key.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-counts-as-data">What counts as data</a></li><li><a href="#who-can-sign">Who can sign</a></li><li><a href="#what-is-signed">What is signed</a></li><li><a href="#how-long-you-can-go-back">How long you can go back</a></li><li><a href="#when-a-machine-is-gone">When a machine is gone</a></li><li><a href="#ai-agents-and-robots">AI agents and robots</a></li></ul></nav><h2 id="what-counts-as-data">What counts as data<a class="here" href="#what-counts-as-data" aria-label="Link to: What counts as data">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Kind</th><th scope="col">What a signature protects</th></tr></thead><tbody>
+<tr><td data-of="Kind"><div><a href="../reference/kinds/Volume.html">Volume</a></div></td><td data-of="What a signature protects"><div>Everything on the disk, and its snapshots</div></td></tr>
+<tr><td data-of="Kind"><div><a href="../reference/kinds/StatefulService.html">StatefulService</a></div></td><td data-of="What a signature protects"><div>The disks of its copies</div></td></tr>
+<tr><td data-of="Kind"><div><a href="../reference/kinds/Postgres.html">Postgres</a></div></td><td data-of="What a signature protects"><div>The database</div></td></tr>
+<tr><td data-of="Kind"><div><a href="../reference/kinds/Bucket.html">Bucket</a></div></td><td data-of="What a signature protects"><div>The objects in it</div></td></tr>
+<tr><td data-of="Kind"><div><a href="../reference/kinds/Secret.html">Secret</a></div></td><td data-of="What a signature protects"><div>The value</div></td></tr>
+<tr><td data-of="Kind"><div>Types of AWS</div></td><td data-of="What a signature protects"><div>What our list says for each type. <strong>A type that is not on the list counts as data</strong></div></td></tr>
+</tbody></table>
+<p>Not only a delete can destroy. Keeping snapshots for a shorter time does it too, for example. The <a href="../reference/kinds/index.html">reference</a> says for each field when a smaller value needs a signature.</p>
+<p>A large number of deletes at once needs one as well, also without data: more than 10, or more than a fifth of a target, within an hour. A mistake in a file mostly looks like that.</p>
+<p><strong>Until somebody signs, everything works as before.</strong> A service whose delete waits is still served, replaced and scaled, its rules and addresses stay, and a job runs by its schedule. The question stays as long as it takes, also over an upgrade. Put the files back, and it is gone.</p>
+<p>This limit is for one big mistake. A few deletes each hour without data go as your files say.</p>
+<h2 id="who-can-sign">Who can sign<a class="here" href="#who-can-sign" aria-label="Link to: Who can sign">#</a></h2>
+<p>Only an <strong>approver</strong>: a person whose public key an administrator has added. That is no <a href="people.html">role</a>. An owner of everything who is no approver cannot sign, and an approver with the smallest role can. A robot and a pull request never can.</p>
+<p>The best key is one that nobody can copy, on a security key or in a phone. <a href="../operate/approvals.html">How to become an approver</a>.</p>
+<h2 id="what-is-signed">What is signed<a class="here" href="#what-is-signed" aria-label="Link to: What is signed">#</a></h2>
+<p>The person sees a list: these objects, this loss, this installation, valid for an hour. <strong>What you see is made from the very bytes that you sign.</strong> Before the step happens, the object is looked at once more. If there is more to lose by then, the signature does not fit any more.</p>
+<p>A signature works for that one step, once. Nobody can use it for the next delete.</p>
+<h2 id="how-long-you-can-go-back">How long you can go back<a class="here" href="#how-long-you-can-go-back" aria-label="Link to: How long you can go back">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead><tbody>
+<tr><td data-of="What"><div>A deleted volume</div></td><td data-of="How long"><div>7 days, or its <code>keepAfterDelete</code>: <code>kermanich undelete Volume/<var>&lt;name&gt;</var></code></div></td></tr>
+<tr><td data-of="What"><div>An older state of a volume</div></td><td data-of="How long"><div>As long as its <code>snapshots</code> say, on the same disk</div></td></tr>
+<tr><td data-of="What"><div>An older version of a program</div></td><td data-of="How long"><div><a href="rollouts.html">Back</a> at any time. It has no data</div></td></tr>
+<tr><td data-of="What"><div>Everything else that was signed away</div></td><td data-of="How long"><div>Not at all</div></td></tr>
+</tbody></table>
+<p><strong>kermanich makes no backup of the content of volumes and databases</strong> (planned). Its <a href="../operate/backup.html">own backup</a> has your wishes and your secrets, and none of your data.</p>
+<h2 id="when-a-machine-is-gone">When a machine is gone<a class="here" href="#when-a-machine-is-gone" aria-label="Link to: When a machine is gone">#</a></h2>
+<p>A volume on a machine is there once. If the machine does not answer, nobody knows whether the program there still writes. So the program does not start elsewhere with an empty disk, and not a second time either. It waits until the machine is back, or a person says that it is dead: <a href="../operate/dead-machine.html">A machine is dead</a>.</p>
+<h2 id="ai-agents-and-robots">AI agents and robots<a class="here" href="#ai-agents-and-robots" aria-label="Link to: AI agents and robots">#</a></h2>
+<p>Give them the role <code>developer</code> or <code>planner</code>. They can change programs, and plan everything. What destroys data stops at the signature, whatever they were told.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/rollouts.html"><span>Before</span> Rollouts</a><a href="../concepts/network.html"><span>Next</span> Network and addresses</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/data.md">Source of this page</a></span></div></footer>
+</body></html>

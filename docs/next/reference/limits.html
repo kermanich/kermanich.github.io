@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Limits · kermanich next</title>
+<meta name="description" content="What does not go beyond a number, and why. A limit that you set yourself, such as memory for a team: Limits and zones.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html">Known faults</a></li><li><a href="../reference/settings.html">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html">History and audit log</a></li><li><a href="../reference/numbers.html">Numbers</a></li><li><a href="../reference/limits.html" aria-current="page">Limits</a></li><li><a href="../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="limits">Limits</h1>
+<p class="lead">What does not go beyond a number, and why. A limit that you set yourself, such as memory for a team: <a href="../operate/limits.html">Limits and zones</a>.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#tried-and-not-only-allowed">Tried, and not only allowed</a></li><li><a href="#files">Files</a></li><li><a href="#programs">Programs</a></li><li><a href="#the-installation">The installation</a></li><li><a href="#time">Time</a></li></ul></nav><h2 id="tried-and-not-only-allowed">Tried, and not only allowed<a class="here" href="#tried-and-not-only-allowed" aria-label="Link to: Tried, and not only allowed">#</a></h2>
+<p>Sizes that installations of our tests have had. More may work. Nobody has seen it.</p>
+<table class="two">
+<thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody>
+<tr><td data-of=""><div>Machines</div></td><td data-of=""><div>5 virtual ones</div></td></tr>
+<tr><td data-of=""><div>Members</div></td><td data-of=""><div>3</div></td></tr>
+<tr><td data-of=""><div>Small objects in one installation</div></td><td data-of=""><div>50,000, in one test on one machine</div></td></tr>
+<tr><td data-of=""><div>Objects in a cloud</div></td><td data-of=""><div>20,000, in a simulated account</div></td></tr>
+</tbody></table>
+<h2 id="files">Files<a class="here" href="#files" aria-label="Link to: Files">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">What</th><th scope="col">At most</th></tr></thead><tbody>
+<tr><td data-of="What"><div>One file</div></td><td data-of="At most"><div>1 MiB</div></td></tr>
+<tr><td data-of="What"><div>All files of a target with its packages</div></td><td data-of="At most"><div>10 MiB</div></td></tr>
+<tr><td data-of="What"><div>Files in a target</div></td><td data-of="At most"><div>10,000</div></td></tr>
+<tr><td data-of="What"><div>Name of an object</div></td><td data-of="At most"><div>63 letters, digits and dashes</div></td></tr>
+<tr><td data-of="What"><div>Parameters of a package</div></td><td data-of="At most"><div>100. A text has 4,096 bytes</div></td></tr>
+</tbody></table>
+<h2 id="programs">Programs<a class="here" href="#programs" aria-label="Link to: Programs">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">What</th><th scope="col">At most</th></tr></thead><tbody>
+<tr><td data-of="What"><div>Copies of a <code>Service</code></div></td><td data-of="At most"><div>10,000</div></td></tr>
+<tr><td data-of="What"><div>Copies of a <code>StatefulService</code></div></td><td data-of="At most"><div>1,000</div></td></tr>
+<tr><td data-of="What"><div>Containers in one copy</div></td><td data-of="At most"><div>20</div></td></tr>
+<tr><td data-of="What"><div>Copies on one machine</div></td><td data-of="At most"><div>252. Each machine has a range of 256 addresses</div></td></tr>
+<tr><td data-of="What"><div>An image, unpacked</div></td><td data-of="At most"><div>20 GiB, 1,000,000 files</div></td></tr>
+<tr><td data-of="What"><div>Values of one version of a secret</div></td><td data-of="At most"><div>64 KiB together</div></td></tr>
+<tr><td data-of="What"><div>Logs that are kept</div></td><td data-of="At most"><div>64 MiB for each container</div></td></tr>
+<tr><td data-of="What"><div>Steps of a workflow</div></td><td data-of="At most"><div>200, with those of the workflows that it calls. At most 4 deep</div></td></tr>
+<tr><td data-of="What"><div>Runs of a job that are kept</div></td><td data-of="At most"><div><code>keepRuns</code>, 50 by default</div></td></tr>
+</tbody></table>
+<h2 id="the-installation">The installation<a class="here" href="#the-installation" aria-label="Link to: The installation">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">What</th><th scope="col">At most</th></tr></thead><tbody>
+<tr><td data-of="What"><div>Members</div></td><td data-of="At most"><div>5. One, three or five are of use</div></td></tr>
+<tr><td data-of="What"><div>Machines</div></td><td data-of="At most"><div>about 250. Each needs one of 255 ranges of addresses</div></td></tr>
+<tr><td data-of="What"><div>Machines of one <code>NodeGroup</code></div></td><td data-of="At most"><div>50</div></td></tr>
+<tr><td data-of="What"><div>Deletes for one target within an hour, without a signature</div></td><td data-of="At most"><div>10, or a fifth of its objects</div></td></tr>
+<tr><td data-of="What"><div>A signature</div></td><td data-of="At most"><div>is valid for an hour</div></td></tr>
+<tr><td data-of="What"><div>A token for a new machine</div></td><td data-of="At most"><div>15 minutes</div></td></tr>
+<tr><td data-of="What"><div><code>connect</code></div></td><td data-of="At most"><div>8 hours, or up to 12 with <code>--for</code></div></td></tr>
+<tr><td data-of="What"><div><code>pause</code>, <code>freeze</code>, <code>hold</code></div></td><td data-of="At most"><div>7 days. 24 hours if you say nothing</div></td></tr>
+</tbody></table>
+<h2 id="time">Time<a class="here" href="#time" aria-label="Link to: Time">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead><tbody>
+<tr><td data-of="What"><div>Git is read</div></td><td data-of="How long"><div>every 30 seconds</div></td></tr>
+<tr><td data-of="What"><div>No new call goes to a machine without power</div></td><td data-of="How long"><div>after 0.6 to 0.8 seconds with up to 300 machines, 2.4 to 3.2 with 1,000</div></td></tr>
+<tr><td data-of="What"><div>A machine is silent, and lost</div></td><td data-of="How long"><div>after 15 and 30 seconds, if no neighbour sees it either</div></td></tr>
+<tr><td data-of="What"><div>Another member leads</div></td><td data-of="How long"><div>1 to 1.5 seconds of silence, and then a vote. Both together were not measured</div></td></tr>
+<tr><td data-of="What"><div>A faulty step is tried again</div></td><td data-of="How long"><div>after 1 second, then longer, at most 5 minutes</div></td></tr>
+<tr><td data-of="What"><div>A rollout without progress stops</div></td><td data-of="How long"><div>after 10 minutes, <code>rollout.deadline</code></div></td></tr>
+</tbody></table>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/numbers.html"><span>Before</span> Numbers</a><a href="../reference/versions.html"><span>Next</span> Versions, and what may be mixed</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/limits.md">Source of this page</a></span></div></footer>
+</body></html>

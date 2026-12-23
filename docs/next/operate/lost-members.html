@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Members are lost · kermanich next</title>
+<meta name="description" content="The members keep what the cluster knows. More than half of them have to be there, or nothing can be changed. Programs go on in any case, but nobody replaces a program that fails.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html" aria-current="page">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="members-are-lost">Members are lost</h1>
+<p class="lead">The members keep what the cluster knows. More than half of them have to be there, or nothing can be changed. <strong>Programs go on in any case</strong>, but nobody replaces a program that fails.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<table class="two">
+<thead><tr><th scope="col">Lost</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><td data-of="Lost"><div>One of three</div></td><td data-of="What to do"><div>Nothing is urgent, but there is no reserve: <a href="dead-machine.html#5-put-a-new-machine-in-its-place">replace it</a></div></td></tr>
+<tr><td data-of="Lost"><div>Two of three</div></td><td data-of="What to do"><div><a href="#two-of-three">Below</a></div></td></tr>
+<tr><td data-of="Lost"><div>All</div></td><td data-of="What to do"><div><a href="restore.html">Everything is gone</a></div></td></tr>
+</tbody></table>
+<p>If only the core on a machine does not run, and the machine does: <a href="../alerts/machine-core.html">The core on one machine does not answer</a>.</p>
+<h2 id="two-of-three">Two of three<a class="here" href="#two-of-three" aria-label="Link to: Two of three">#</a></h2>
+<p>You see that on the last member: <code>kermanich status</code> still answers, and every change is refused.</p>
+<h3 id="1-bring-one-of-them-back">1. Bring one of them back<a class="here" href="#1-bring-one-of-them-back" aria-label="Link to: 1. Bring one of them back">#</a></h3>
+<p><strong>That is by far the best way.</strong> One of the two is enough, and then nothing is lost: start it, repair its power, put its disks into another machine of the same kind. As soon as two members see each other, all goes on by itself.</p>
+<p>Go on only if <strong>both</strong> never come back.</p>
+<h3 id="2-take-the-power-of-the-others-away-for-good">2. Take the power of the others away, for good<a class="here" href="#2-take-the-power-of-the-others-away-for-good" aria-label="Link to: 2. Take the power of the others away, for good">#</a></h3>
+<div class="note">
+<p>If one of them starts again later, it still believes in the old cluster. The others refuse it, but its programs may write where the new copies write. So pull the plugs, and wipe the disks before you use the machines again.</p>
+</div>
+<h3 id="3-let-the-last-one-go-on-alone">3. Let the last one go on alone<a class="here" href="#3-let-the-last-one-go-on-alone" aria-label="Link to: 3. Let the last one go on alone">#</a></h3>
+<p>On the last member, as root:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich member alone</code></pre><p class="skip">Not tested: it asks a person. The test runs the same with --yes</p></div>
+<p>It repairs the store and OpenBao, which has the secrets and counts its own members. Before that it copies both, into a folder <code>before-…</code> beside the data. It refuses while another member still takes connections.</p>
+<p>It wants the name of this machine typed. <strong>What only the other two had confirmed is lost.</strong> That is usually nothing or the last second.</p>
+<h3 id="4-look">4. Look<a class="here" href="#4-look" aria-label="Link to: 4. Look">#</a></h3>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member list</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>NAME  ROLE  STATE  ADDRESS  RELEASE
+m1  leads  up to date  …</code></pre></div>
+<h3 id="5-say-that-the-others-are-dead">5. Say that the others are dead<a class="here" href="#5-say-that-the-others-are-dead" aria-label="Link to: 5. Say that the others are dead">#</a></h3>
+<p><strong>Do not skip this. Nothing moves until you do.</strong> When most of the machines go silent at the same moment, the fault is more often the network than the machines, so kermanich waits for a person. Until you say which ones are dead, their programs do not start here, and a new program can stay without a copy too.</p>
+<p>For each of the two machines: <a href="dead-machine.html#3-say-that-it-is-dead">Say that it is dead</a>, and <a href="dead-machine.html#4-decide-about-the-disks">decide about its disks</a>.</p>
+<h3 id="6-have-three-again-today">6. Have three again, today<a class="here" href="#6-have-three-again-today" aria-label="Link to: 6. Have three again, today">#</a></h3>
+<p>You have one member now, so <strong>the next fault is the end</strong> and only the backup is left. Add two machines at once: <a href="../try/lose-a-server.html#2-add-the-second-server">Survive the loss of a server</a>. Then look whether <a href="backup.html">the backup</a> still runs, with <code>kermanich doctor</code>.</p>
+<p>When all works, delete the folders <code>before-…</code> in <code>/var/lib/kermanich</code> and <code>/var/lib/openbao</code>. They have your secrets.</p>
+<h2 id="more-than-one-is-left-but-not-enough">More than one is left, but not enough<a class="here" href="#more-than-one-is-left-but-not-enough" aria-label="Link to: More than one is left, but not enough">#</a></h2>
+<p>With five members, of whom three are lost, take the one that knows most: <code>kermanich status</code> on both says its revision. Switch the other one off, and run <code>kermanich member alone</code> on the one with the higher number. The other one is lost too then, and has to be installed anew.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/dead-disk.html"><span>Before</span> A disk is dead</a><a href="../operate/lost-keys.html"><span>Next</span> The TPM or the mainboard is gone</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/lost-members.md">Source of this page</a></span></div></footer>
+</body></html>

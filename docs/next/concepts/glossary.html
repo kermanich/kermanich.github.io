@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Glossary · kermanich next</title>
+<meta name="description" content="Words as these pages use them. In brackets: what comes near to it in Kubernetes (K) or Terraform (T).">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html" aria-current="page">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="glossary">Glossary</h1>
+<p class="lead">Words as these pages use them. In brackets: what comes near to it in Kubernetes (K) or Terraform (T).</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-c">A – C</a></li><li><a href="#d-k">D – K</a></li><li><a href="#l-o">L – O</a></li><li><a href="#p-r">P – R</a></li><li><a href="#s-z">S – Z</a></li></ul></nav><h2 id="a-c">A – C<a class="here" href="#a-c" aria-label="Link to: A – C">#</a></h2>
+<p><strong>Agent</strong> – The program of kermanich on every machine. It makes there what the core orders. (K: kubelet with the container runtime, CNI, CSI and kube-proxy in one)</p>
+<p><strong>Apply</strong> – Make true what the files say. (K, T: apply)</p>
+<p><strong>Approver</strong> – A person whose signature allows that data is destroyed.</p>
+<p><strong>Check</strong> – A question to a program, again and again: do you work? (K: probe)</p>
+<p><strong>Class</strong> – Which way of doing it an object takes, such as <code>ceph</code> for a volume.</p>
+<p><strong>Console</strong> – The web pages of an installation.</p>
+<p><strong>Copy</strong> – One running instance of a program, with an address of its own. (K: pod)</p>
+<p><strong>Core</strong> – The program that decides. It runs on members. (K: control plane)</p>
+<p><strong>Courier</strong> – The program that hands out secrets.</p>
+<h2 id="d-k">D – K<a class="here" href="#d-k" aria-label="Link to: D – K">#</a></h2>
+<p><strong>Drain</strong> – Empty a machine: its programs go to others. (K: drain)</p>
+<p><strong>Drift</strong> – Something is not as the files say, because somebody changed it outside. (T: drift)</p>
+<p><strong>Entry</strong> – Where requests from outside arrive. (K: Gateway, or a Service of the type LoadBalancer)</p>
+<p><strong>Gate</strong> – The one place in the code that every delete goes through.</p>
+<p><strong>ID</strong> – What kermanich knows a target, a namespace or a machine by. It never changes, a name can.</p>
+<p><strong>Installation</strong> – One or several machines with one common store and one name. (K: cluster)</p>
+<p><strong>Key, recovery</strong> – On paper. Opens OpenBao and the backup when all machines are gone.</p>
+<p><strong>Kind</strong> – What sort of object it is, such as <code>Service</code>. (K: kind, T: resource type)</p>
+<h2 id="l-o">L – O<a class="here" href="#l-o" aria-label="Link to: L – O">#</a></h2>
+<p><strong>Leader</strong> – The member that gives the orders now. If it is gone, another one becomes it.</p>
+<p><strong>Limit</strong> – The most that a namespace may take. (K: ResourceQuota)</p>
+<p><strong>Lost</strong> – A machine that neither the core nor its neighbours have heard of for 30 seconds. It may still run.</p>
+<p><strong>Machine</strong> – A server, real or virtual, with an agent. In commands <code>node</code>. (K: node)</p>
+<p><strong>Majority</strong> – More than half of the members. Without it nothing can be changed.</p>
+<p><strong>Member</strong> – A machine with a core and a part in the store. (K: control plane node with etcd)</p>
+<p><strong>Namespace</strong> – A place in a tree, such as <code>/shop/live</code>. (K: namespace, but there it is flat)</p>
+<p><strong>Object</strong> – One thing that should exist, with a kind and a name. (K: object, T: resource)</p>
+<p><strong>Operation</strong> – One piece of work that somebody or a plan has ordered, with a state. It can wait for a signature.</p>
+<h2 id="p-r">P – R<a class="here" href="#p-r" aria-label="Link to: P – R">#</a></h2>
+<p><strong>Package</strong> – A folder with objects that several targets share. (K: Helm chart or Kustomize base, T: module)</p>
+<p><strong>Parameter</strong> – A value that a package asks each target for. (K: Helm value, T: variable)</p>
+<p><strong>Pin</strong> – The commit at which a target takes a package.</p>
+<p><strong>Plan</strong> – What would change, without a change. (T: plan)</p>
+<p><strong>Pool</strong> – The room on the disks of a machine from which volumes are made.</p>
+<p><strong>Proxy</strong> – Envoy, started by kermanich. Carries requests from outside, and <code>http</code> and <code>grpc</code> between programs.</p>
+<p><strong>Quiet</strong> – An alert that is not sent for a while, because somebody knows of it.</p>
+<p><strong>Retire</strong> – Take out for good: a member, or a whole target.</p>
+<p><strong>Role</strong> – What somebody may do in a namespace.</p>
+<p><strong>Rollout</strong> – The way from one version of a program to the next.</p>
+<p><strong>Route</strong> – Which name and path leads to which service. (K: Ingress, HTTPRoute)</p>
+<h2 id="s-z">S – Z<a class="here" href="#s-z" aria-label="Link to: S – Z">#</a></h2>
+<p><strong>Signature</strong> – Proof that an approver has seen what gets lost, and wants it.</p>
+<p><strong>Snapshot</strong> – An earlier state of a volume, on the same disk. No backup.</p>
+<p><strong>Stable</strong> – A version that was healthy for the whole time of watching.</p>
+<p><strong>Store</strong> – What the core knows, the same on every member. (K: etcd, T: state)</p>
+<p><strong>Target</strong> – A folder that is applied as a whole to one namespace of one installation. (K: an Application of Argo CD, T: root module with its state)</p>
+<p><strong>Uses</strong> – In a program: which other objects it needs. Network, passwords and order follow from it.</p>
+<p><strong>Volume</strong> – A place for files that stays when the program goes. (K: PersistentVolumeClaim)</p>
+<p><strong>Zone</strong> – Machines that can fail together, such as a room or a power line.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../concepts/room.html"><span>Before</span> Room on a machine</a><a href="../develop/check.html"><span>Next</span> Write and check files on your computer</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/glossary.md">Source of this page</a></span></div></footer>
+</body></html>

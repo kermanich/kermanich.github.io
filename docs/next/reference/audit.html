@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>History and audit log · kermanich next</title>
+<meta name="description" content="Every change is written down together with the change itself, so none can be missing. This page says what stands there, how long, and how to read it.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html">Known faults</a></li><li><a href="../reference/settings.html">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html" aria-current="page">History and audit log</a></li><li><a href="../reference/numbers.html">Numbers</a></li><li><a href="../reference/limits.html">Limits</a></li><li><a href="../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="history-and-audit-log">History and audit log</h1>
+<p class="lead">Every change is written down together with the change itself, so none can be missing. This page says what stands there, how long, and how to read it.</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich history Service/shop     about one object
+kermanich history Service/shop --json</code></pre></div>
+<p>The console shows the same under &quot;Activity&quot;, for everything.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-an-entry-has">What an entry has</a></li><li><a href="#what-is-written-down">What is written down</a></li><li><a href="#how-long">How long</a></li><li><a href="#who-got-a-secret">Who got a secret</a></li></ul></nav><h2 id="what-an-entry-has">What an entry has<a class="here" href="#what-an-entry-has" aria-label="Link to: What an entry has">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>number</code></div></td><td data-of="Meaning"><div>Counts up</div></td></tr>
+<tr><td data-of="Field"><div><code>at</code></div></td><td data-of="Meaning"><div>When, in milliseconds since 1970</div></td></tr>
+<tr><td data-of="Field"><div><code>who</code></div></td><td data-of="Meaning"><div>A person, <code>root</code>, or the part of kermanich that did it. <code>ann (ui)</code>: Ann, in the console</div></td></tr>
+<tr><td data-of="Field"><div><code>label</code>, <code>object</code></div></td><td data-of="Meaning"><div>Name and ID of the object, if it is about one</div></td></tr>
+<tr><td data-of="Field"><div><code>what</code></div></td><td data-of="Meaning"><div>One of the words below</div></td></tr>
+<tr><td data-of="Field"><div><code>detail</code></div></td><td data-of="Meaning"><div>More: commit, file, plan, reason. <strong>Never the value of a secret</strong></div></td></tr>
+</tbody></table>
+<h2 id="what-is-written-down">What is written down<a class="here" href="#what-is-written-down" aria-label="Link to: What is written down">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">About</th><th scope="col">Words in <code>what</code></th></tr></thead><tbody>
+<tr><td data-of="About"><div>Objects</div></td><td data-of="Words in what"><div><code>created</code>, <code>changed</code>, <code>removed</code>, <code>restored</code>, <code>detached</code>, <code>adopted</code>, <code>delete ordered</code>, <code>its delete was taken back</code>, <code>goes on until its delete is permitted</code>, <code>its `allow` is in force</code>, <code>value supplied</code></div></td></tr>
+<tr><td data-of="About"><div>Files</div></td><td data-of="Words in what"><div><code>applied</code>, with the commit and the target</div></td></tr>
+<tr><td data-of="About"><div>What was done outside</div></td><td data-of="Words in what"><div><code>calls `<var>&lt;step&gt;</var>` </code>, <code>`<var>&lt;step&gt;</var>` done</code>, <code>`<var>&lt;step&gt;</var>` failed</code>, <code>cleared `<var>&lt;step&gt;</var>` </code>, <code>found a stray</code></div></td></tr>
+<tr><td data-of="About"><div>Rollouts and runs</div></td><td data-of="Words in what"><div><code>rollout</code>, <code>a person decides about the rollout</code>, <code>run <var>&lt;id&gt;</var>…</code></div></td></tr>
+<tr><td data-of="About"><div>Decisions</div></td><td data-of="Words in what"><div><code>waits for a person</code>, <code>approved…</code>, <code>a permit came too late</code>, <code>first approver</code>, <code>a person says about `<var>&lt;step&gt;</var>` </code></div></td></tr>
+<tr><td data-of="About"><div>Commands in a copy</div></td><td data-of="Words in what"><div><code>exec</code>, <code>connect</code>, <code>logs</code>, with the person</div></td></tr>
+<tr><td data-of="About"><div>People and keys</div></td><td data-of="Words in what"><div><code>signed in</code>, <code>signed in with a key</code>, <code>role granted</code>, <code>role taken away</code>, <code>key added</code>, <code>key taken away</code>, <code>sign-in provider set</code>, <code>person accepted</code>, <code>person came by a group</code>, <code>computer allowed</code>, <code>share given</code>, <code>share taken away</code></div></td></tr>
+<tr><td data-of="About"><div>CI</div></td><td data-of="Words in what"><div><code>CI allowed to plan</code>, <code>rule for CI removed</code>, <code>job of CI signed in</code></div></td></tr>
+<tr><td data-of="About"><div>Machines</div></td><td data-of="Words in what"><div><code>node is <var>&lt;state&gt;</var></code>, <code>node accepted</code>, <code>a machine of a group could not join</code>, <code>node closed</code>, <code>node opened</code>, <code>node removed</code>, <code>labels changed</code>, <code>drain</code>, <code>drain ended</code>, <code>confirmed dead</code>, <code>the key of a node was replaced</code>, <code>the key of a node was replaced on its machine</code>, <code>a token was used twice</code></div></td></tr>
+<tr><td data-of="About"><div>Members</div></td><td data-of="Words in what"><div><code>a member joins</code>, <code>a member is taken out</code>, <code>newer format allowed</code></div></td></tr>
+<tr><td data-of="About"><div>Power</div></td><td data-of="Words in what"><div><code>power control</code>, <code>the order to switch a machine off</code>, <code>a lost machine is being switched off</code>, <code>a machine is switched off</code>, <code>a machine is switched on</code>, <code>power low</code></div></td></tr>
+<tr><td data-of="About"><div>Updates</div></td><td data-of="Words in what"><div><code>update begins</code>, <code>update ends</code>, <code>update skipped</code>, <code>updates stopped</code></div></td></tr>
+<tr><td data-of="About"><div>Alerts</div></td><td data-of="Words in what"><div><code>alert</code>, <code>alert is over</code>, <code>alerts are quiet</code>, <code>alerts are told again</code>, <code>test of the alerts</code></div></td></tr>
+<tr><td data-of="About"><div>Storage</div></td><td data-of="Words in what"><div><code>a Ceph cluster for volumes</code>, <code>a Ceph cluster is forgotten</code></div></td></tr>
+<tr><td data-of="About"><div>Limits</div></td><td data-of="Words in what"><div><code>limit changed</code></div></td></tr>
+<tr><td data-of="About"><div>Backup</div></td><td data-of="Words in what"><div><code>restored</code>, <code>released after a restore</code></div></td></tr>
+<tr><td data-of="About"><div>The log itself</div></td><td data-of="Words in what"><div><code>older audit entries are only in files</code></div></td></tr>
+</tbody></table>
+<p>A few more come from single controllers and are sentences of their own. Programs should not depend on the words: they are for people, and may change with a release.</p>
+<h2 id="how-long">How long<a class="here" href="#how-long" aria-label="Link to: How long">#</a></h2>
+<ul>
+<li><strong>In the store:</strong> 30 days, or 100,000 entries.</li>
+<li><strong>In files on every member:</strong> one for each finished day, <code>/var/lib/kermanich/audit/2026-12-20.jsonl</code>, with a checksum beside it. They stay 400 days or 5 GiB. <code>history</code> reads them too.</li>
+<li><a href="settings.html#etc-kermanich-audit-yaml">audit.yaml</a> changes these numbers. An entry leaves the store only after it is in a checked file on every member.</li>
+</ul>
+<p>A new member has the files from its own first day on. kermanich does not send them anywhere (planned): they are ordinary files, one JSON object in each line, so any program that collects logs can take them.</p>
+<p><strong>It is no proof against root.</strong> Whoever is root on all members can rewrite the files. If you need a proof, copy them each day to a place where nobody from here can write.</p>
+<h2 id="who-got-a-secret">Who got a secret<a class="here" href="#who-got-a-secret" aria-label="Link to: Who got a secret">#</a></h2>
+<p>The courier keeps a file of its own on each member, <code>/var/lib/kermanich-courier/audit.log</code>: which secret, which version, which copy, which machine, when. If it cannot write that line, it hands nothing out. OpenBao writes one more.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/roles.html"><span>Before</span> Roles and rights</a><a href="../reference/numbers.html"><span>Next</span> Numbers</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/audit.md">Source of this page</a></span></div></footer>
+</body></html>

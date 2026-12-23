@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Survive the loss of a server · kermanich next</title>
+<meta name="description" content="Two more servers join the first. Then you pull the plug of one, and the service still answers. That takes about 20 minutes.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html" aria-current="true">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Try: all pages</summary><nav aria-label="Try"><ul><li><a href="../develop/laptop.html">Try it on your own computer</a></li><li><a href="../try/first-service.html">First service on one server</a></li><li><a href="../try/lose-a-server.html" aria-current="page">Survive the loss of a server</a></li><li><a href="../try/from-kubernetes.html">Coming from Kubernetes</a></li><li><a href="../try/from-terraform.html">Coming from Terraform</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="survive-the-loss-of-a-server">Survive the loss of a server</h1>
+<p class="lead">Two more servers join the first. Then you pull the plug of one, and the service still answers. That takes about 20 minutes.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;a1&gt;</var></code>, with your own.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#1-give-the-first-server-an-address">1. Give the first server an address</a></li><li><a href="#2-add-the-second-server">2. Add the second server</a></li><li><a href="#3-add-the-third-server">3. Add the third server</a></li><li><a href="#4-call-it-on-every-server">4. Call it on every server</a></li><li><a href="#5-take-one-server-away">5. Take one server away</a></li><li><a href="#what-next">What next</a></li></ul></nav><h2 id="what-you-need">What you need<a class="here" href="#what-you-need" aria-label="Link to: What you need">#</a></h2>
+<ul>
+<li><strong>The server from <a href="first-service.html">First service on one server</a></strong>, with the service <code>hello</code> on it. This page calls it <code>m1</code>.</li>
+<li><strong>Two more servers like it</strong>, with a fresh Debian 13 and other host names: <code>m2</code> and <code>m3</code>. <code><var>&lt;a1&gt;</var></code>, <code><var>&lt;a2&gt;</var></code> and <code><var>&lt;a3&gt;</var></code> stand for the addresses of the three.</li>
+<li><strong>A network between them</strong> that lets these through: 14600/udp, and 8201, 14610 and 14611/tcp. And a way to the internet, for Debian packages and images.</li>
+<li><strong>The programs of kermanich</strong> in the folder <code>/root/kermanich</code> on each server.</li>
+</ul>
+<h2 id="1-give-the-first-server-an-address">1. Give the first server an address<a class="here" href="#1-give-the-first-server-an-address" aria-label="Link to: 1. Give the first server an address">#</a></h2>
+<p>Until now nobody else had to reach <code>m1</code>. Say under which address the others do:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich setup --address <var>&lt;a1&gt;</var></code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Looking at this machine
+…
+Ready</code></pre></div>
+<h2 id="2-add-the-second-server">2. Add the second server<a class="here" href="#2-add-the-second-server" aria-label="Link to: 2. Add the second server">#</a></h2>
+<p>One command, one code. On <code>m1</code>:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member add m2</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Run this on m2 within 15 minutes. …
+  sudo kermanich setup --join <var>&lt;token2&gt;</var>
+…</code></pre></div>
+<p>It waits now. On <code>m2</code> run the same command, and say where the programs are:</p>
+<div class="block run"><p>On <b>m2</b></p><pre tabindex="0" aria-label="Commands on m2"><code>/root/kermanich/kermanich setup --from /root/kermanich \
+  --join <var>&lt;token2&gt;</var></code></pre><p class="until">Leave it running, and go on below.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+The code of this machine: <var>&lt;code2&gt;</var>
+…
+Ready</code></pre></div>
+<p><strong>Type this code on <code>m1</code></strong>, where the first command waits.</p>
+<p>The code proves that nobody stands between the two servers. Only <code>m2</code> can then open what <code>m1</code> sends: the keys of the installation. Nobody who has the token alone gets them.</p>
+<p>The setup on <code>m2</code> goes on by itself and ends with <code>Ready</code>.</p>
+<h2 id="3-add-the-third-server">3. Add the third server<a class="here" href="#3-add-the-third-server" aria-label="Link to: 3. Add the third server">#</a></h2>
+<p>The same with <code>m3</code>:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member add m3</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Run this on m3 within 15 minutes. …
+  sudo kermanich setup --join <var>&lt;token3&gt;</var>
+…</code></pre></div>
+<p>It waits now. On <code>m3</code> run the same command, and say where the programs are:</p>
+<div class="block run"><p>On <b>m3</b></p><pre tabindex="0" aria-label="Commands on m3"><code>/root/kermanich/kermanich setup --from /root/kermanich \
+  --join <var>&lt;token3&gt;</var></code></pre><p class="until">Leave it running, and go on below.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+The code of this machine: <var>&lt;code3&gt;</var>
+…
+Ready</code></pre></div>
+<p><strong>Type this code on <code>m1</code></strong>, where the first command waits.</p>
+<p>When the third has caught up, all three vote:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member list</code></pre><p class="until">Repeat it until it shows this. It may take 5 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>NAME  ROLE  STATE  ADDRESS  RELEASE
+m1  leads  up to date  …
+m2  votes  up to date  …
+m3  votes  up to date  …</code></pre></div>
+<p>From now on each of the three can fail, and the other two go on.</p>
+<h2 id="4-call-it-on-every-server">4. Call it on every server<a class="here" href="#4-call-it-on-every-server" aria-label="Link to: 4. Call it on every server">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich get Service/hello</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Service/hello in /web: ready
+…</code></pre></div>
+<p>Every server takes requests, whether a copy runs there or not:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>curl -sS --fail --resolve hello.example.com:80:<var>&lt;a3&gt;</var> \
+  http://hello.example.com/</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Good evening from …</code></pre></div>
+<p>The copies move to the new servers one by one, and only while everything is calm. That takes a few minutes. Go on when all three servers have one:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>for i in $(seq 20); do
+  curl -sS --fail --max-time 5 --resolve hello.example.com:80:<var>&lt;a2&gt;</var> http://hello.example.com/
+done | sort | uniq -c</code></pre><p class="until">Repeat it until it shows this. It may take 15 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>… Good evening from m1
+… Good evening from m2
+… Good evening from m3</code></pre></div>
+<h2 id="5-take-one-server-away">5. Take one server away<a class="here" href="#5-take-one-server-away" aria-label="Link to: 5. Take one server away">#</a></h2>
+<p>Switch <code>m3</code> off, the hard way. Pull its plug, or stop the virtual machine.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich node list</code></pre><p class="until">Repeat it until it shows this. It may take 2 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>NAME  STATE  …
+m1  ready  …
+m2  ready  …
+m3  lost  …
+…</code></pre></div>
+<p>After 30 seconds without a sign, <code>m3</code> counts as lost. Its copy starts again on one of the others, and the service answers all the time:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>for i in $(seq 20); do
+  curl -sS --fail --max-time 5 --resolve hello.example.com:80:<var>&lt;a2&gt;</var> http://hello.example.com/
+done | sort | uniq -c</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>… Good evening from m1
+… Good evening from m2</code></pre></div>
+<p>Switch <code>m3</code> on again. It comes back by itself, and you have nothing to do.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich node list</code></pre><p class="until">Repeat it until it shows this. It may take 5 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>NAME  STATE  …
+m1  ready  …
+m2  ready  …
+m3  ready  …</code></pre></div>
+<h2 id="what-next">What next<a class="here" href="#what-next" aria-label="Link to: What next">#</a></h2>
+<ul>
+<li>What to do when a server does not come back: <a href="../operate/dead-machine.html">A machine is dead</a>.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../try/first-service.html"><span>Before</span> First service on one server</a><a href="../try/from-kubernetes.html"><span>Next</span> Coming from Kubernetes</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/try/lose-a-server.md">Source of this page</a></span></div></footer>
+</body></html>

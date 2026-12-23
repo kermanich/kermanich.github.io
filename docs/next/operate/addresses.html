@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Addresses for your users · kermanich next</title>
+<meta name="description" content="Your users should reach one address, also when a machine dies. There are three ways, and the first needs nothing.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html" aria-current="page">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="addresses-for-your-users">Addresses for your users</h1>
+<p class="lead">Your users should reach one address, also when a machine dies. There are three ways, and the first needs nothing.</p>
+<table>
+<thead><tr><th scope="col">Way</th><th scope="col">When a machine dies</th><th scope="col">Needs</th></tr></thead><tbody>
+<tr><td data-of="Way"><div>The addresses of the machines, all of them in DNS</div></td><td data-of="When a machine dies"><div>Some users wait until their computer tries the next one</div></td><td data-of="Needs"><div>Nothing</div></td></tr>
+<tr><td data-of="Way"><div><a href="#an-address-that-moves">An address that moves</a> (VRRP)</div></td><td data-of="When a machine dies"><div>About 4 seconds of silence</div></td><td data-of="Needs"><div>Machines in one network</div></td></tr>
+<tr><td data-of="Way"><div><a href="#an-address-on-all-machines">An address on all machines</a> (BGP)</div></td><td data-of="When a machine dies"><div>About one second until the router knows it</div></td><td data-of="Needs"><div>Routers that speak BGP</div></td></tr>
+</tbody></table>
+<p>Each machine that runs programs has a proxy that knows the way to every service. So it does not matter which one a user reaches.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#an-address-that-moves">An address that moves</a></li><li><a href="#an-address-on-all-machines">An address on all machines</a></li><li><a href="#the-way-out">The way out</a></li></ul></nav><h2 id="an-address-that-moves">An address that moves<a class="here" href="#an-address-that-moves" aria-label="Link to: An address that moves">#</a></h2>
+<p>Take a free address of the network of your machines, outside of what DHCP gives away. Or two: then two machines work.</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Entry
+name: public
+spec:
+  addresses: [192.0.2.80, 192.0.2.81]
+  announce: {l2: {}}</code></pre></div>
+<p><code>kermanich why Entry/public</code> says which machine has which address. The machines settle this among themselves, also while no core is there.</p>
+<ul>
+<li><strong>IP protocol 112</strong> has to pass between the machines. Otherwise they do not hear each other, and <a href="../alerts/address-twice.html">both take the address</a>.</li>
+<li><strong>The numbers 200 and following</strong> must not be used by another VRRP router in the same network. <code>firstNumber</code> changes them.</li>
+<li><strong>Only some machines:</strong> label them (<code>kermanich node label m1 edge=yes</code>) and write <code>nodes: {labels: {edge: &quot;yes&quot;}}</code>.</li>
+<li>It does not work in clouds, over most Wi-Fi, or behind switches that tie an address to a port.</li>
+<li><strong>Whoever has a machine in this network can take the address away.</strong> Put the machines that take users into a network of their own.</li>
+</ul>
+<p>The longest silence for a caller, measured on 2026-12-22 on five virtual machines: 3.4 s after a power cut, 0.4 s when a machine was drained.</p>
+<h2 id="an-address-on-all-machines">An address on all machines<a class="here" href="#an-address-on-all-machines" aria-label="Link to: An address on all machines">#</a></h2>
+<p>All machines have the address, and your routers spread the callers.</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Entry
+name: public
+spec:
+  addresses: [203.0.113.10]
+  announce:
+    bgp:
+      asn: 64512
+      peers: [{address: 192.0.2.1, asn: 64601}]</code></pre></div>
+<p><strong>On your router</strong>, which kermanich never changes: each machine is a neighbour with the number <code>asn</code> from above, with BFD, and several ways at once (ECMP) are switched on.</p>
+<ul>
+<li>Without BFD a dead machine is noticed after 9 seconds instead of one.</li>
+<li>When the number of machines changes, routers spread the callers anew, and some connections break.</li>
+<li>Passwords for sessions are not supported.</li>
+</ul>
+<p><strong>What callers notice when a machine loses its power:</strong> for about a second, until the router knows it, the calls that it still sends to that machine fail. After that none does. In ten power cuts, with 20 short <code>GET</code> calls a second, 3 to 8 calls failed each time, and the router knew it after 0.9 to 1.0 s. Whoever calls should try again. A <code>POST</code> or a gRPC call that the machine had already received may have done its work: <a href="../concepts/network.html#from-program-to-program">what is sent again</a>.</p>
+<div class="note">
+<p>Tested with GoBGP as the router, on virtual machines of one host. No router of another maker was tried yet. Try it with yours before you rely on it: pull a cable and count the failed calls.</p>
+</div>
+<h2 id="the-way-out">The way out<a class="here" href="#the-way-out" aria-label="Link to: The way out">#</a></h2>
+<p>A new installation is closed: programs reach nothing outside until you say so.</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: NetworkPolicy
+name: payments
+spec:
+  allow:
+    - {from: Service/checkout, to: outside, port: 443, why: the payment provider}</code></pre></div>
+<p><code>kermanich why Service/checkout --to Service/orders</code> says which line allows a way, or what is missing.</p>
+<p>This is about programs. <strong>The ports of the machine itself are not closed by it.</strong> Close them with a firewall of yours, and let <a href="../reference/ports.html">these</a> through.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/storage.html"><span>Before</span> Storage</a><a href="../operate/certificates.html"><span>Next</span> Names and certificates</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/addresses.md">Source of this page</a></span></div></footer>
+</body></html>

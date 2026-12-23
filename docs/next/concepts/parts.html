@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>The parts, and what fails without each · kermanich next</title>
+<meta name="description" content="kermanich is a handful of programs on your machines. This page says what each one does, and what you notice when it is gone.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html" aria-current="true">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>How it works: all pages</summary><nav aria-label="How it works"><ul><li><a href="../concepts/parts.html" aria-current="page">The parts, and what fails without each</a></li><li><a href="../concepts/change.html">The way of a change</a></li><li><a href="../concepts/targets.html">Targets, namespaces and IDs</a></li><li><a href="../concepts/packages.html">Packages, and what a target sets</a></li><li><a href="../concepts/rollouts.html">Rollouts</a></li><li><a href="../concepts/data.html">Data and signatures</a></li><li><a href="../concepts/network.html">Network and addresses</a></li><li><a href="../concepts/storage.html">Storage</a></li><li><a href="../concepts/secrets.html">Secrets</a></li><li><a href="../concepts/people.html">People and roles</a></li><li><a href="../concepts/room.html">Room on a machine</a></li><li><a href="../concepts/glossary.html">Glossary</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="the-parts-and-what-fails-without-each">The parts, and what fails without each</h1>
+<p class="lead">kermanich is a handful of programs on your machines. This page says what each one does, and what you notice when it is gone.</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>   you, CI, the console                       your Git server
+            |                                        |
+            v                                        v
+  +---------------------- a member ----------------------+
+  |  core      what should be, plans, decides            |
+  |  store     the same content on every member          |
+  |  courier   hands secrets out      OpenBao keeps them |
+  +------------------------------------------------------+
+            |  orders                    ^  what is
+            v                            |
+  +------------------ every machine ---------------------+
+  |  agent     makes it true: images, disks, network     |
+  |  holder    one beside each copy, keeps it running    |
+  |  proxy     requests from outside, and http inside    |
+  +------------------------------------------------------+</code></pre></div>
+<p>A <strong>member</strong> is a machine with a core. There are one, three or five. The others run only your programs. A member can do both.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-each-part-does">What each part does</a></li><li><a href="#what-happens-when-one-is-gone">What happens when one is gone</a></li><li><a href="#where-it-keeps-what">Where it keeps what</a></li></ul></nav><h2 id="what-each-part-does">What each part does<a class="here" href="#what-each-part-does" aria-label="Link to: What each part does">#</a></h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Program</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td data-of="Part"><div>Core</div></td><td data-of="Program"><div><code>kermanich-core</code></div></td><td data-of="What it does"><div>Reads your files, compares them with what is there, and gives orders until both agree. One member leads, the others answer questions and wait to take over</div></td></tr>
+<tr><td data-of="Part"><div>Store</div></td><td data-of="Program"><div>in the core</div></td><td data-of="What it does"><div>What should exist, what was seen, and who changed what. A change counts when more than half of the members have it on their disks</div></td></tr>
+<tr><td data-of="Part"><div>Courier</div></td><td data-of="Program"><div><code>kermanich-courier</code></div></td><td data-of="What it does"><div>Decides which copy may have which secret, and sends it so that only that machine can read it</div></td></tr>
+<tr><td data-of="Part"><div>OpenBao</div></td><td data-of="Program"><div><code>openbao</code></div></td><td data-of="What it does"><div>Keeps the values of secrets, encrypted</div></td></tr>
+<tr><td data-of="Part"><div>Agent</div></td><td data-of="Program"><div><code>kermanich-node</code></div></td><td data-of="What it does"><div>Runs on every machine. Fetches images, makes networks and disks, starts and stops copies, reports</div></td></tr>
+<tr><td data-of="Part"><div>Holder</div></td><td data-of="Program"><div><code>kermanich-hold</code></div></td><td data-of="What it does"><div>One for each copy. Keeps its logs and starts it again when it ends</div></td></tr>
+<tr><td data-of="Part"><div>Proxy</div></td><td data-of="Program"><div>Envoy, as a copy of ours</div></td><td data-of="What it does"><div>Takes requests from outside for your <a href="../reference/kinds/Route.html">routes</a>, and carries <code>http</code> and <code>grpc</code> between programs</div></td></tr>
+<tr><td data-of="Part"><div>Console</div></td><td data-of="Program"><div><code>kermanich-ui</code></div></td><td data-of="What it does"><div>Shows all of it in a browser. It has no rights of its own</div></td></tr>
+</tbody></table>
+<h2 id="what-happens-when-one-is-gone">What happens when one is gone<a class="here" href="#what-happens-when-one-is-gone" aria-label="Link to: What happens when one is gone">#</a></h2>
+<p><strong>Programs that run do not need the core.</strong> That is the most important line on this page.</p>
+<table>
+<thead><tr><th scope="col">Gone</th><th scope="col">Goes on</th><th scope="col">Does not</th><th scope="col">Comes back</th></tr></thead><tbody>
+<tr><td data-of="Gone"><div>One of three members</div></td><td data-of="Goes on"><div>Everything</div></td><td data-of="Does not"><div>Nothing. Another one leads within seconds</div></td><td data-of="Comes back"><div>By itself, or <a href="../operate/dead-machine.html">replace it</a></div></td></tr>
+<tr><td data-of="Gone"><div>Two of three members, or the only one</div></td><td data-of="Goes on"><div>Programs, their addresses, names, routes and secrets that they have. Also after a machine started again</div></td><td data-of="Does not"><div>Every change. A lost machine is not replaced by others, and nothing is scheduled</div></td><td data-of="Comes back"><div>When one more is there. If they never come back: <a href="../operate/lost-members.html">Members are lost</a></div></td></tr>
+<tr><td data-of="Gone"><div>The agent on a machine</div></td><td data-of="Goes on"><div>Its programs and their network</div></td><td data-of="Does not"><div>Health checks pause. After 30 seconds the machine counts as lost, if its neighbours do not see it either</div></td><td data-of="Comes back"><div>systemd starts it again. It takes over the copies that run</div></td></tr>
+<tr><td data-of="Gone"><div>A holder</div></td><td data-of="Goes on"><div>All other copies</div></td><td data-of="Does not"><div>Its own copy is stopped and started again</div></td><td data-of="Comes back"><div>By itself</div></td></tr>
+<tr><td data-of="Gone"><div>The proxy of a machine</div></td><td data-of="Goes on"><div>Connections that do not go through it</div></td><td data-of="Does not"><div>Requests from outside to that machine. An <a href="../operate/addresses.html">address that moves</a> goes to another one</div></td><td data-of="Comes back"><div>By itself</div></td></tr>
+<tr><td data-of="Gone"><div>OpenBao or the courier</div></td><td data-of="Goes on"><div>Copies that run, also after they or their machine start again</div></td><td data-of="Does not"><div>A new copy on a machine that does not have its secret yet</div></td><td data-of="Comes back"><div>When it is back</div></td></tr>
+<tr><td data-of="Gone"><div>The console</div></td><td data-of="Goes on"><div>Everything. Use the command line</div></td><td data-of="Does not"><div>–</div></td><td data-of="Comes back"><div>–</div></td></tr>
+<tr><td data-of="Gone"><div>Git</div></td><td data-of="Goes on"><div>Everything as it is</div></td><td data-of="Does not"><div>New commits</div></td><td data-of="Comes back"><div>When it is back. <code>kermanich apply</code> works meanwhile</div></td></tr>
+<tr><td data-of="Gone"><div>A whole machine</div></td><td data-of="Goes on"><div>Its programs start on others</div></td><td data-of="Does not"><div>Those with a disk on it <a href="storage.html">wait for you</a></div></td><td data-of="Comes back"><div></div></td></tr>
+</tbody></table>
+<h2 id="where-it-keeps-what">Where it keeps what<a class="here" href="#where-it-keeps-what" aria-label="Link to: Where it keeps what">#</a></h2>
+<table>
+<thead><tr><th scope="col">Place</th><th scope="col">Content</th><th scope="col">When it is lost</th></tr></thead><tbody>
+<tr><td data-of="Place"><div><code>/var/lib/kermanich</code> on members</div></td><td data-of="Content"><div>The store and OpenBao</div></td><td data-of="When it is lost"><div>The other members have the same. All gone: <a href="../operate/restore.html">restore</a></div></td></tr>
+<tr><td data-of="Place"><div><code>/var/lib/kermanich-node</code> on each machine</div></td><td data-of="Content"><div>Copies, images, keys of the machine</div></td><td data-of="When it is lost"><div>The machine joins again as a new one</div></td></tr>
+<tr><td data-of="Place"><div>The volume group of a machine</div></td><td data-of="Content"><div>Your data in volumes</div></td><td data-of="When it is lost"><div><strong>Nobody else has it.</strong> You need a backup of your own</div></td></tr>
+<tr><td data-of="Place"><div><code>/etc/kermanich</code></div></td><td data-of="Content"><div>Setting files, keys</div></td><td data-of="When it is lost"><div><a href="../reference/settings.html">Setting files</a></div></td></tr>
+</tbody></table>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../try/from-terraform.html"><span>Before</span> Coming from Terraform</a><a href="../concepts/change.html"><span>Next</span> The way of a change</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/concepts/parts.md">Source of this page</a></span></div></footer>
+</body></html>

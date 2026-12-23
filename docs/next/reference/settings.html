@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Setting files · kermanich next</title>
+<meta name="description" content="Nearly everything is an object in your files. A few things have to be known before that: who this machine is, and which repositories count. They are in files on the machine, in /etc/kermanich. kermanich setup writes most of them.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html">Known faults</a></li><li><a href="../reference/settings.html" aria-current="page">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html">History and audit log</a></li><li><a href="../reference/numbers.html">Numbers</a></li><li><a href="../reference/limits.html">Limits</a></li><li><a href="../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="setting-files">Setting files</h1>
+<p class="lead">Nearly everything is an object in your files. A few things have to be known before that: who this machine is, and which repositories count. They are in files on the machine, in <code>/etc/kermanich</code>. <code>kermanich setup</code> writes most of them.</p>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">Where</th><th scope="col">Who writes it</th></tr></thead><tbody>
+<tr><td data-of="File"><div><a href="#target-yaml">target.yaml</a></div></td><td data-of="Where"><div>In your repository, one for each folder that is applied</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+<tr><td data-of="File"><div><a href="#package-yaml">package.yaml</a></div></td><td data-of="Where"><div>In your repository, in the folder of a package</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+<tr><td data-of="File"><div><a href="#namespace-yaml">namespace.yaml</a></div></td><td data-of="Where"><div>In your repository, in a folder inside a target</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+<tr><td data-of="File"><div><a href="#etc-kermanich-sources-yaml">sources.yaml</a></div></td><td data-of="Where"><div>Every member, all the same</div></td><td data-of="Who writes it"><div><code>setup --source</code>, then you</div></td></tr>
+<tr><td data-of="File"><div><a href="#etc-kermanich-state-yaml">state.yaml</a></div></td><td data-of="Where"><div>Every member, all the same</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+<tr><td data-of="File"><div><a href="#etc-kermanich-node-yaml">node.yaml</a></div></td><td data-of="Where"><div>Each machine</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+<tr><td data-of="File"><div><a href="#etc-kermanich-backup-yaml">backup.yaml</a></div></td><td data-of="Where"><div>Every member</div></td><td data-of="Who writes it"><div><code>kermanich backup setup</code></div></td></tr>
+<tr><td data-of="File"><div><a href="#etc-kermanich-audit-yaml">audit.yaml</a></div></td><td data-of="Where"><div>Every member</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+<tr><td data-of="File"><div><a href="#etc-kermanich-ui-yaml">ui.yaml</a></div></td><td data-of="Where"><div>Every member</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+<tr><td data-of="File"><div><a href="#etc-kermanich-accounts-yaml">accounts.yaml</a></div></td><td data-of="Where"><div>Every member, for AWS</div></td><td data-of="Who writes it"><div>You</div></td></tr>
+</tbody></table>
+<p>Files that only programs write: <code>installation.yaml</code>, <code>member.yaml</code>, <code>store-disk.yaml</code>. <strong><code>/etc/kermanich/recovery</code> holds the keys that open everything.</strong> Take them away from the machine.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#target-yaml">target.yaml</a></li><li><a href="#package-yaml">package.yaml</a></li><li><a href="#namespace-yaml">namespace.yaml</a></li><li><a href="#etc-kermanich-sources-yaml">/etc/kermanich/sources.yaml</a></li><li><a href="#etc-kermanich-state-yaml">/etc/kermanich/state.yaml</a></li><li><a href="#etc-kermanich-node-yaml">/etc/kermanich/node.yaml</a></li><li><a href="#etc-kermanich-backup-yaml">/etc/kermanich/backup.yaml</a></li><li><a href="#etc-kermanich-audit-yaml">/etc/kermanich/audit.yaml</a></li><li><a href="#etc-kermanich-ui-yaml">/etc/kermanich/ui.yaml</a></li><li><a href="#etc-kermanich-accounts-yaml">/etc/kermanich/accounts.yaml</a></li></ul></nav><h2 id="target-yaml">target.yaml<a class="here" href="#target-yaml" aria-label="Link to: target.yaml">#</a></h2>
+<p>Says that this folder is applied, and where to.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>target: 01a2b3c4d5e6f7g8h9j0kmnpqr
+installation: home
+namespace: /shop
+packages:
+  - from: packages/web
+    parameters: {domain: shop.example.com, copies: 3}
+aws: {account: &quot;123456789012&quot;, region: eu-north-1}</code></pre></div>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>target</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>A lasting ID. <code>kermanich id</code> prints a new one. If it changes, everything counts as new</div></td></tr>
+<tr><td data-of="Field"><div><code>installation</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>Which installation applies it. The others leave it alone</div></td></tr>
+<tr><td data-of="Field"><div><code>namespace</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>Where the objects go, such as <code>/shop</code></div></td></tr>
+<tr><td data-of="Field"><div><code>packages</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>Other folders of this repository whose objects belong here too. With <code>commit</code> one counts as it was at that commit. <code>parameters</code> sets what its <a href="#package-yaml">package.yaml</a> asks for</div></td></tr>
+<tr><td data-of="Field"><div><code>retire</code></div></td><td data-of="Default"><div><code>false</code></div></td><td data-of="Meaning"><div><code>true</code> says: everything of this target shall go. An empty folder never means that</div></td></tr>
+<tr><td data-of="Field"><div><code>aws</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>The account for objects in AWS: <code>account</code>, <code>region</code>, <code>manage</code> (<code>false</code>: only look, change nothing) and <code>drift</code> (<code>report</code> or <code>correct</code>)</div></td></tr>
+</tbody></table>
+<h2 id="package-yaml">package.yaml<a class="here" href="#package-yaml" aria-label="Link to: package.yaml">#</a></h2>
+<p>A package is a folder whose objects several targets have in common. It needs this file only for parameters: values that differ from target to target. How to work with them: <a href="../develop/packages.html">One package, several places</a>.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>name: web
+parameters:
+  domain: {type: host, about: The name under which people reach the shop.}
+  copies: {type: number, default: 2}</code></pre></div>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>name</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>For people. Nothing reads it</div></td></tr>
+<tr><td data-of="Field"><div><code>parameters</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>From a name to <code>type</code>, <code>about</code> and <code>default</code>. A name begins with a small letter and has only letters and digits. At most 100</div></td></tr>
+</tbody></table>
+<p>Without <code>default</code>, every target has to set the parameter. In the files of the package <code>&quot;{domain}&quot;</code> stands for the value. These are the types:</p>
+<table class="two">
+<thead><tr><th scope="col"><code>type</code></th><th scope="col">Takes</th></tr></thead><tbody>
+<tr><td data-of="type"><div><code>text</code></div></td><td data-of="Takes"><div>Text of at most 4,096 characters. What looks like a number needs quotes</div></td></tr>
+<tr><td data-of="type"><div><code>number</code></div></td><td data-of="Takes"><div><code>3</code>, <code>0.5</code>, without quotes</div></td></tr>
+<tr><td data-of="type"><div><code>switch</code></div></td><td data-of="Takes"><div><code>true</code> or <code>false</code></div></td></tr>
+<tr><td data-of="type"><div><code>quantity</code></div></td><td data-of="Takes"><div>A size, CPUs, a time or a share: <code>512Mi</code>, <code>500m</code>, <code>30s</code>, <code>25%</code></div></td></tr>
+<tr><td data-of="type"><div><code>host</code></div></td><td data-of="Takes"><div>A host name in small letters, without protocol and port</div></td></tr>
+<tr><td data-of="type"><div><code>list</code></div></td><td data-of="Takes"><div>A list of at most 1,000 texts. It can only be a whole value</div></td></tr>
+</tbody></table>
+<p>There is none for secrets. Git keeps every value for ever, so write a <a href="kinds/Secret.html">Secret</a>.</p>
+<h2 id="namespace-yaml">namespace.yaml<a class="here" href="#namespace-yaml" aria-label="Link to: namespace.yaml">#</a></h2>
+<p>A folder inside a target gets a namespace of its own with this file.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>kind: Namespace
+name: payments
+id: 01a2b3c4d5e6f7g8h9j0kmnpqs</code></pre></div>
+<h2 id="etc-kermanich-sources-yaml">/etc/kermanich/sources.yaml<a class="here" href="#etc-kermanich-sources-yaml" aria-label="Link to: /etc/kermanich/sources.yaml">#</a></h2>
+<p>Which repositories may change this installation. Without it only <code>kermanich apply</code> does.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>sources:
+  - repository: https://git.example.com/shop.git
+    branch: main
+    folders: [targets]
+    credentials: /etc/kermanich/git/shop.credentials
+  - repository: ssh://git@git.example.com/base.git
+    folders: [targets/home]
+    key: /etc/kermanich/git/base.key</code></pre></div>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>repository</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div><code>https://</code> or <code>ssh://</code>. Never with a password in it</div></td></tr>
+<tr><td data-of="Field"><div><code>branch</code></div></td><td data-of="Default"><div><code>main</code></div></td><td data-of="Meaning"><div></div></td></tr>
+<tr><td data-of="Field"><div><code>folders</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>Every <code>target.yaml</code> below these counts, and nothing else</div></td></tr>
+<tr><td data-of="Field"><div><code>credentials</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>For https: a file with one line, as <code>git credential-store</code> writes it</div></td></tr>
+<tr><td data-of="Field"><div><code>key</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>For ssh: the private key. A file <code>known_hosts</code> lies next to it</div></td></tr>
+</tbody></table>
+<p>It has to be the same on all members: the one that leads goes by its own. A change counts within 30 seconds.</p>
+<h2 id="etc-kermanich-state-yaml">/etc/kermanich/state.yaml<a class="here" href="#etc-kermanich-state-yaml" aria-label="Link to: /etc/kermanich/state.yaml">#</a></h2>
+<p>Only for more than one installation, and for GitHub.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>repository: ssh://git@git.example.com/state.git
+key: /etc/kermanich/git/state.key
+commits:
+  - {repository: &quot;https://git.example.com/shop.git&quot;, branch: main, credentials: /etc/kermanich/git/shop.credentials, pullRequest: false}
+github:
+  app: &quot;12345&quot;
+  key: /etc/kermanich/github.pem
+  repositories:
+    - {name: acme/shop, repository: &quot;https://github.com/acme/shop.git&quot;, branch: main, showNames: false}
+  webhook: {listen: &quot;127.0.0.1:7610&quot;, secret: /etc/kermanich/github.secret}</code></pre></div>
+<table class="two">
+<thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>repository</code></div></td><td data-of="Meaning"><div>Where installations write to each other. <code>branch</code>, <code>credentials</code> and <code>key</code> as in <code>sources.yaml</code></div></td></tr>
+<tr><td data-of="Field"><div><code>installations</code></div></td><td data-of="Meaning"><div>Who may write there: the name of each one, and its public key</div></td></tr>
+<tr><td data-of="Field"><div><code>commits</code></div></td><td data-of="Meaning"><div>Repositories in which a <a href="kinds/Promotion.html">Promotion</a> may raise a pin. With <code>pullRequest: true</code> it opens a pull request instead</div></td></tr>
+<tr><td data-of="Field"><div><code>github.app</code>, <code>github.key</code></div></td><td data-of="Meaning"><div>The number of your GitHub App, as text, and its private key</div></td></tr>
+<tr><td data-of="Field"><div><code>github.repositories</code></div></td><td data-of="Meaning"><div>Where pull requests get a plan as a comment. <code>showNames: true</code> also shows the names of objects there</div></td></tr>
+<tr><td data-of="Field"><div><code>github.webhook</code></div></td><td data-of="Meaning"><div>Only makes it faster. Without it the members ask GitHub now and then</div></td></tr>
+</tbody></table>
+<p>If this file is there and cannot be read, nothing is applied from Git, because it may ask for reviews.</p>
+<h2 id="etc-kermanich-node-yaml">/etc/kermanich/node.yaml<a class="here" href="#etc-kermanich-node-yaml" aria-label="Link to: /etc/kermanich/node.yaml">#</a></h2>
+<p>What is special about this machine. Everything may be left out. After a change: <code>systemctl restart kermanich-node</code>, which stops no program.</p>
+<p>A name that nobody knows does nothing, and the agent starts all the same. <code>kermanich doctor</code> on the machine, <code>kermanich node list</code> and the log of the agent say so, with the name that was probably meant.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>address: 192.0.2.11
+volumeGroup: data
+reserve: {cpu: 500m, memory: 2Gi}
+scratch: 40Gi
+ups: rack1@10.0.0.5:3493</code></pre></div>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>address</code></div></td><td data-of="Default"><div>that of the way to the internet</div></td><td data-of="Meaning"><div>How the other machines reach this one</div></td></tr>
+<tr><td data-of="Field"><div><code>volumeGroup</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>The LVM group for volumes. <strong>Without it they lie in a file of at most 50 GiB, for trying things out only</strong></div></td></tr>
+<tr><td data-of="Field"><div><code>volumesPromise</code></div></td><td data-of="Default"><div><code>1</code></div></td><td data-of="Meaning"><div>How much more may be promised to volumes than the disk has, up to 10</div></td></tr>
+<tr><td data-of="Field"><div><code>reserve</code></div></td><td data-of="Default"><div>a guess</div></td><td data-of="Meaning"><div>What the machine keeps for itself: <code>cpu</code> and <code>memory</code></div></td></tr>
+<tr><td data-of="Field"><div><code>scratch</code></div></td><td data-of="Default"><div>a guess</div></td><td data-of="Meaning"><div>The part of the disk for what programs write outside of volumes. <code>0</code>: no limit</div></td></tr>
+<tr><td data-of="Field"><div><code>programs</code></div></td><td data-of="Default"><div><code>true</code></div></td><td data-of="Meaning"><div><code>false</code>: the machine joins and runs no programs. Counts only when it joins</div></td></tr>
+<tr><td data-of="Field"><div><code>edgeConnections</code></div></td><td data-of="Default"><div><code>4000</code></div></td><td data-of="Meaning"><div>Connections from outside at once, for each port</div></td></tr>
+<tr><td data-of="Field"><div><code>ups</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>The UPS behind this machine: its name, and the address of <code>upsd</code></div></td></tr>
+<tr><td data-of="Field"><div><code>tpm</code></div></td><td data-of="Default"><div><code>auto</code></div></td><td data-of="Meaning"><div><code>off</code>: the keys of this machine lie in plain files. For the time of a new mainboard</div></td></tr>
+<tr><td data-of="Field"><div><code>plainHttpRegistries</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>A list of registries that may be used without TLS</div></td></tr>
+<tr><td data-of="Field"><div><code>envoyImage</code></div></td><td data-of="Default"><div>the one we tested</div></td><td data-of="Meaning"><div>Another image of the proxy</div></td></tr>
+</tbody></table>
+<h2 id="etc-kermanich-backup-yaml">/etc/kermanich/backup.yaml<a class="here" href="#etc-kermanich-backup-yaml" aria-label="Link to: /etc/kermanich/backup.yaml">#</a></h2>
+<p><code>kermanich backup setup</code> writes it. It holds a secret. Do not write it by hand.</p>
+<table class="two">
+<thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>to</code></div></td><td data-of="Meaning"><div><code>s3://<var>&lt;bucket&gt;</var>/<var>&lt;prefix&gt;</var></code> or a folder</div></td></tr>
+<tr><td data-of="Field"><div><code>region</code>, <code>endpoint</code></div></td><td data-of="Meaning"><div>For S3, or for another service that speaks S3</div></td></tr>
+<tr><td data-of="Field"><div><code>credentials</code></div></td><td data-of="Meaning"><div>A file. Without it the role of the machine in AWS counts</div></td></tr>
+<tr><td data-of="Field"><div><code>key</code></div></td><td data-of="Meaning"><div>The public half of the recovery key, and a secret that shows where a backup comes from</div></td></tr>
+<tr><td data-of="Field"><div><code>mark</code></div></td><td data-of="Meaning"><div>For a folder: how it is known again. So nobody writes into an empty folder when the disk is not mounted</div></td></tr>
+</tbody></table>
+<h2 id="etc-kermanich-audit-yaml">/etc/kermanich/audit.yaml<a class="here" href="#etc-kermanich-audit-yaml" aria-label="Link to: /etc/kermanich/audit.yaml">#</a></h2>
+<p>How long the record of who did what is kept. After a change: <code>systemctl restart kermanich-core</code>, one member after the other.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>table-days: 30
+table-entries: 100000
+file-days: 400
+file-megabytes: 5120</code></pre></div>
+<p>These are the defaults. The first two are about what <code>kermanich history</code> finds at once, the others about the files in <code>/var/lib/kermanich/audit</code>.</p>
+<h2 id="etc-kermanich-ui-yaml">/etc/kermanich/ui.yaml<a class="here" href="#etc-kermanich-ui-yaml" aria-label="Link to: /etc/kermanich/ui.yaml">#</a></h2>
+<p>The web console works without it, and then nobody can commit from there. After a change: <code>systemctl restart kermanich-ui</code>.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>listen: 127.0.0.1:7600
+names: [console.example.com]
+people:
+  ann: {name: Ann, email: ann@example.com}
+commits:
+  - repository: https://git.example.com/shop.git
+    folders: [targets]
+    direct: false
+    credentials: /etc/kermanich/ui/shop.credentials</code></pre></div>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>listen</code></div></td><td data-of="Default"><div><code>127.0.0.1:7600</code></div></td><td data-of="Meaning"><div>Only an address of the machine itself, because the console has no TLS. Use <code>ssh -L</code>, or a proxy with TLS on the same machine</div></td></tr>
+<tr><td data-of="Field"><div><code>names</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>The names under which such a proxy is called</div></td></tr>
+<tr><td data-of="Field"><div><code>people</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>Who stands in a commit, for each login</div></td></tr>
+<tr><td data-of="Field"><div><code>commits</code></div></td><td data-of="Default"><div>none</div></td><td data-of="Meaning"><div>Repositories in which the console may write. <code>direct: true</code> lets people commit to the branch that is applied. Otherwise there is a pull request. <code>credentials</code> and <code>key</code> as in <code>sources.yaml</code>; the branch is always the one that is applied</div></td></tr>
+</tbody></table>
+<h2 id="etc-kermanich-accounts-yaml">/etc/kermanich/accounts.yaml<a class="here" href="#etc-kermanich-accounts-yaml" aria-label="Link to: /etc/kermanich/accounts.yaml">#</a></h2>
+<p>The accounts of AWS that this installation may use, and how the broker proves who it is. It gives the core only logins that last an hour. <code>kermanich cloud connect aws</code> writes this file on every member, so you rarely do it by hand.</p>
+<p>While this file is there, <code>kermanich-broker-aws</code> and <code>kermanich-engine-aws</code> run. Without it they are off. After a change by hand: <code>systemctl restart kermanich-broker-aws kermanich-engine-aws</code> on each member. <code>kermanich doctor</code> says whether AWS gives us the roles.</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>aws:
+  &quot;123456789012&quot;:
+    reader: kermanich-prod-reader
+    writer: kermanich-prod-writer
+    certificate: {region: eu-central-1, alias: kermanich-prod}</code></pre></div>
+<table class="two">
+<thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>reader</code>, <code>writer</code></div></td><td data-of="Meaning"><div>Two roles: one that can only look, one that can change. The same one twice is refused</div></td></tr>
+</tbody></table>
+<p>And exactly one proof:</p>
+<table class="two">
+<thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>machine: true</code></div></td><td data-of="Meaning"><div>The role of the machine. For members that run in AWS</div></td></tr>
+<tr><td data-of="Field"><div><code>certificate</code></div></td><td data-of="Meaning"><div>A certificate that the installation gives to the broker for an hour (IAM Roles Anywhere). <code>region</code> and <code>alias</code> say where the trust anchor and the profile are. For members outside of AWS</div></td></tr>
+<tr><td data-of="Field"><div><code>token</code></div></td><td data-of="Meaning"><div>A file with a token of an identity provider that AWS trusts (OIDC)</div></td></tr>
+<tr><td data-of="Field"><div><code>key</code></div></td><td data-of="Meaning"><div>A file with the ID of an access key, a blank and the secret. It may do nothing but take those two roles. The last choice, because it counts until somebody deletes it</div></td></tr>
+</tbody></table>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/known-faults.html"><span>Before</span> Known faults</a><a href="../reference/ports.html"><span>Next</span> Ports and addresses</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/settings.md">Source of this page</a></span></div></footer>
+</body></html>

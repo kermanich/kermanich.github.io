@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Coming from Terraform · kermanich next</title>
+<meta name="description" content="Where the things that you know are here, what works differently, and what is missing. This is about AWS, the only cloud so far.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html" aria-current="true">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Try: all pages</summary><nav aria-label="Try"><ul><li><a href="../develop/laptop.html">Try it on your own computer</a></li><li><a href="../try/first-service.html">First service on one server</a></li><li><a href="../try/lose-a-server.html">Survive the loss of a server</a></li><li><a href="../try/from-kubernetes.html">Coming from Kubernetes</a></li><li><a href="../try/from-terraform.html" aria-current="page">Coming from Terraform</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="coming-from-terraform">Coming from Terraform</h1>
+<p class="lead">Where the things that you know are here, what works differently, and what is missing. This is about AWS, the only cloud so far.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="note">
+<p><strong>Nearly all of this has only met a simulated AWS.</strong> In a real account a few trials were made on 2026-12-21, with a DNS record, a bucket and a part of a load balancer. No type of object is proven there from beginning to end. Do not point it at an account with something in it that you need, except for reading.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-is-what">What is what</a></li><li><a href="#what-will-surprise-you">What will surprise you</a></li><li><a href="#taking-over-what-terraform-made">Taking over what Terraform made</a></li><li><a href="#what-is-missing">What is missing</a></li></ul></nav><h2 id="what-is-what">What is what<a class="here" href="#what-is-what" aria-label="Link to: What is what">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Terraform</th><th scope="col">Here</th></tr></thead><tbody>
+<tr><td data-of="Terraform"><div>A resource</div></td><td data-of="Here"><div>An object with <code>kind: AWS::S3::Bucket</code> and so on: the names and fields of CloudFormation, not those of the Terraform provider</div></td></tr>
+<tr><td data-of="Terraform"><div>A module</div></td><td data-of="Here"><div><a href="../develop/packages.html">A package</a>: a folder that several places take. Each one writes only what is different there</div></td></tr>
+<tr><td data-of="Terraform"><div>A workspace, a root module</div></td><td data-of="Here"><div>A folder with a <code>target.yaml</code> for one account and one region</div></td></tr>
+<tr><td data-of="Terraform"><div>The state file</div></td><td data-of="Here"><div>Kept by the members, with a history. There is no file to store, lock or repair</div></td></tr>
+<tr><td data-of="Terraform"><div><code>terraform plan</code></div></td><td data-of="Here"><div><code>kermanich plan <var>&lt;folder&gt;</var></code></div></td></tr>
+<tr><td data-of="Terraform"><div><code>terraform apply</code></div></td><td data-of="Here"><div><code>kermanich apply <var>&lt;folder&gt;</var></code>, or a commit: the core reads Git by itself</div></td></tr>
+<tr><td data-of="Terraform"><div><code>terraform import</code>, <code>import</code> blocks</div></td><td data-of="Here"><div><code>kermanich import aws</code> writes the files, for everything that it finds or for what a state names</div></td></tr>
+<tr><td data-of="Terraform"><div><code>terraform destroy</code></div></td><td data-of="Here"><div><code>retire: true</code> in <code>target.yaml</code>. It waits for a <a href="../operate/approvals.html">signature</a></div></td></tr>
+<tr><td data-of="Terraform"><div><code>prevent_destroy</code></div></td><td data-of="Here"><div>The rule for everything that holds data, without writing it</div></td></tr>
+<tr><td data-of="Terraform"><div>Drift, seen at the next <code>plan</code></div></td><td data-of="Here"><div>Looked for all the time, each object at least once a day</div></td></tr>
+<tr><td data-of="Terraform"><div><code>-target</code></div></td><td data-of="Here"><div>Not needed: each object goes on by itself, and one that fails holds up only those that need it</div></td></tr>
+<tr><td data-of="Terraform"><div>Terraform Enterprise, Atlantis</div></td><td data-of="Here"><div>The core, its console, roles and approvals</div></td></tr>
+<tr><td data-of="Terraform"><div>Variables of a module</div></td><td data-of="Here"><div><a href="../develop/packages.html#1-the-package">Parameters</a> of a package. Any other field the target writes itself: <a href="../develop/packages.html#3-what-else-is-different-there">same kind, same name</a></div></td></tr>
+<tr><td data-of="Terraform"><div><code>for_each</code>, <code>count</code>, functions</div></td><td data-of="Here"><div>Nothing. Files say what is, and calculate nothing</div></td></tr>
+<tr><td data-of="Terraform"><div>A data source</div></td><td data-of="Here"><div>A reference to an object that is there: <code>{from: AWS::EC2::VPC/main}</code></div></td></tr>
+<tr><td data-of="Terraform"><div>Provisioners</div></td><td data-of="Here"><div>A <a href="../reference/kinds/Job.html">Job</a> or a <a href="../reference/kinds/Workflow.html">Workflow</a></div></td></tr>
+</tbody></table>
+<h2 id="what-will-surprise-you">What will surprise you<a class="here" href="#what-will-surprise-you" aria-label="Link to: What will surprise you">#</a></h2>
+<ul>
+<li><strong>It never stops working.</strong> There is no moment of &quot;apply&quot; after which nobody looks. What somebody changes by hand is reported, or put back if you want that (<code>drift: correct</code>).</li>
+<li><strong>An object that cannot be read is not gone.</strong> If a login has run out, nothing is planned to be made again.</li>
+<li><strong>Removing the folder deletes nothing.</strong> Its objects stay, and are no longer looked after.</li>
+<li><strong>Programs and cloud are one.</strong> A <code>Service</code> can name a bucket in <code>uses</code> and gets its address. It gets no login for it yet (planned).</li>
+<li><strong>A database is deleted only with a signature</strong>, and with a last snapshot.</li>
+</ul>
+<h2 id="taking-over-what-terraform-made">Taking over what Terraform made<a class="here" href="#taking-over-what-terraform-made" aria-label="Link to: Taking over what Terraform made">#</a></h2>
+<p>One root module after the other, the harmless ones first. Until step 5 kermanich only reads.</p>
+<p><strong>1. Give it a login that can only read.</strong> <code>kermanich doctor aws</code> says which rights are missing. <a href="../aws/rights.html#1-let-it-read">Rights in the account</a> shows how to connect one.</p>
+<p><strong>2. Write the files.</strong> Take the state of one root module, on your own computer:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>terraform show -json &gt; state.json
+kermanich import aws --account 123456789012 --region eu-north-1 \
+  --to targets/shop --terraform state.json
+rm state.json</code></pre><p class="skip">Not tested: needs an AWS account. So far a test does this with a simulated one</p></div>
+<p><strong>A state holds secrets.</strong> It is read on your computer, and only kinds and identifiers go to the installation. Do not commit that file.</p>
+<p>It writes a new folder and changes nothing in the account. About 90 types of Terraform are known. Whatever is not, or cannot be read, or would not be the same afterwards, <strong>stays in Terraform</strong>, and is named with the reason.</p>
+<p>Without <code>--terraform</code> it takes everything that it finds of the kinds that you name, such as <code>--kind AWS::EC2::VPC</code>.</p>
+<p><strong>3. Look for some days:</strong></p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich plan targets/shop
+kermanich apply targets/shop
+kermanich status aws</code></pre><p class="skip">Not tested: needs an AWS account. So far a test does this with a simulated one</p></div>
+<p>After an import <code>target.yaml</code> says <code>manage: false</code>: objects are read and compared, and never written. The plan names no change in the account. What still differs, somebody has changed, or it is a fault of ours. Leave such objects to Terraform.</p>
+<p><strong>4. Take them out of Terraform.</strong> Never let both write the same object. The import has also written <code>shop-leave-terraform.sh</code> into the folder where you were. Read it, and run it in the folder of the root module. It keeps a copy of the state, forgets the objects there without deleting anything, and ends with a plan of Terraform. <strong>That plan has to say that nothing changes.</strong> Then remove their blocks from the code.</p>
+<p><strong>5. Let kermanich write.</strong> Set <code>manage: true</code> in <code>target.yaml</code>, plan, and apply. Only tags are written: the mark that these objects are ours.</p>
+<div class="note">
+<p>Do not run <code>terraform destroy</code>, and do not remove blocks before the script has run. Both delete the real thing.</p>
+</div>
+<h3 id="the-way-back">The way back<a class="here" href="#the-way-back" aria-label="Link to: The way back">#</a></h3>
+<ol>
+<li><code>manage: false</code> again, and apply.</li>
+<li>Put the old blocks back into the code, and <code>shop-back-to-terraform.tf</code> beside them. It imports each object.</li>
+<li>Write <code>ignore_tags { key_prefixes = [&quot;kermanich:&quot;] }</code> into the provider, or Terraform wants to remove our tags.</li>
+<li>Its plan has to import and to change nothing. Then apply it.</li>
+<li><code>retire: true</code> in <code>target.yaml</code>. While <code>manage</code> is <code>false</code>, that only forgets the objects. It needs a signature, because it is everything at once.</li>
+</ol>
+<p>Terraform itself has not run in any of our tests. The state in them was written by hand, in the documented form.</p>
+<h2 id="what-is-missing">What is missing<a class="here" href="#what-is-missing" aria-label="Link to: What is missing">#</a></h2>
+<ul>
+<li><strong>Other providers.</strong> Cloudflare, GitHub, Datadog, Google Cloud, Azure and all the rest stay in Terraform.</li>
+<li><strong>Proof in a real account</strong>, for nearly every type.</li>
+<li><strong>Several accounts in one plan.</strong> One target is one account in one region.</li>
+<li><strong>A pull request for drift.</strong> It is reported or put back.</li>
+<li><strong>Loops and conditions.</strong> Write the objects out, or make the files with a program of yours and commit them.</li>
+<li><strong>Translating Terraform code.</strong> The import reads the account and not your code, so names and comments of yours are lost.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../try/from-kubernetes.html"><span>Before</span> Coming from Kubernetes</a><a href="../concepts/parts.html"><span>Next</span> The parts, and what fails without each</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/try/from-terraform.md">Source of this page</a></span></div></footer>
+</body></html>

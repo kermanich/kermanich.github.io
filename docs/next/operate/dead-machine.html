@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>A machine is dead · kermanich next</title>
+<meta name="description" content="A server does not answer any more. This page says what goes on without you, what waits for you, and how you replace the machine without losing more than its disks.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html" aria-current="page">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="a-machine-is-dead">A machine is dead</h1>
+<p class="lead">A server does not answer any more. This page says what goes on without you, what waits for you, and how you replace the machine without losing more than its disks.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;question&gt;</var></code>, with your own.</p>
+<div class="note">
+<p><strong>First: do not hurry.</strong> Services go on elsewhere by themselves. The one step that can destroy data is to say &quot;it is dead&quot; while it still runs somewhere. That is step 3.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-happens-without-you">What happens without you</a></li><li><a href="#1-look">1. Look</a></li><li><a href="#2-can-it-come-back">2. Can it come back?</a></li><li><a href="#3-say-that-it-is-dead">3. Say that it is dead</a></li><li><a href="#4-decide-about-the-disks">4. Decide about the disks</a></li><li><a href="#5-put-a-new-machine-in-its-place">5. Put a new machine in its place</a></li><li><a href="#6-forget-the-old-one">6. Forget the old one</a></li><li><a href="#when-is-it-over">When is it over?</a></li></ul></nav><h2 id="what-happens-without-you">What happens without you<a class="here" href="#what-happens-without-you" aria-label="Link to: What happens without you">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">After</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td data-of="After"><div>about 1 second</div></td><td data-of="What happens"><div>The other machines send no new calls there. In very large installations it takes a few seconds</div></td></tr>
+<tr><td data-of="After"><div>15 seconds</div></td><td data-of="What happens"><div>The machine is <code>silent</code>. It gets nothing new</div></td></tr>
+<tr><td data-of="After"><div>30 seconds</div></td><td data-of="What happens"><div>It is <code>lost</code>. Copies of a <code>Service</code> start on other machines, if there is room</div></td></tr>
+<tr><td data-of="After"><div>1 minute later</div></td><td data-of="What happens"><div>The urgent alert &quot;the machine m2 is lost&quot; goes out</div></td></tr>
+</tbody></table>
+<p>If more than a third of all machines go silent together, nothing moves. Then the fault is probably in the network, and moving everything would make it worse. With only two machines this is always so.</p>
+<p>These wait for you:</p>
+<ul>
+<li><strong>Everything with a disk on that machine</strong>: a <code>Volume</code>, the numbers of a <code>StatefulService</code>, a <code>Postgres</code>. The data is there and nowhere else.</li>
+<li><strong>The store</strong>, if the machine was one of three members. The other two go on. If one more fails, nothing can be changed until one of them is back.</li>
+</ul>
+<h2 id="1-look">1. Look<a class="here" href="#1-look" aria-label="Link to: 1. Look">#</a></h2>
+<p>On any other member:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich node list</code></pre><p class="until">Repeat it until it shows this. It may take 2 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>NAME  STATE  …
+m1  ready  …
+m2  lost  …
+m3  ready  …
+…</code></pre></div>
+<table>
+<thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">Go to</th></tr></thead><tbody>
+<tr><td data-of="State"><div><code>silent</code></div></td><td data-of="Meaning"><div>No sign for 15 seconds</div></td><td data-of="Go to"><div>Wait a minute</div></td></tr>
+<tr><td data-of="State"><div><code>unreachable</code></div></td><td data-of="Meaning"><div>We do not hear it, but a neighbour does. Its copies work</div></td><td data-of="Go to"><div>The network, not the machine</div></td></tr>
+<tr><td data-of="State"><div><code>lost</code></div></td><td data-of="Meaning"><div>Nobody hears it. Nobody knows whether it still runs</div></td><td data-of="Go to"><div>Step 2</div></td></tr>
+<tr><td data-of="State"><div><code>off</code></div></td><td data-of="Meaning"><div>Its power was taken through its management controller, and that was read back</div></td><td data-of="Go to"><div>Step 2</div></td></tr>
+<tr><td data-of="State"><div><code>barred</code></div></td><td data-of="Meaning"><div>It counted as off and still ran. Programs may have run twice</div></td><td data-of="Go to"><div>Start the machine again</div></td></tr>
+</tbody></table>
+<p>What does not work now, and why:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich status</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…</code></pre></div>
+<h2 id="2-can-it-come-back">2. Can it come back?<a class="here" href="#2-can-it-come-back" aria-label="Link to: 2. Can it come back?">#</a></h2>
+<p>Go to the machine, or to its management controller. Look at power, network cable and screen.</p>
+<p><strong>If you can start it, do that, and you are done.</strong> It finds its disks and its copies again by itself. Its state becomes <code>ready</code>, and the alert ends within 5 minutes.</p>
+<p>If the core knows the controller of the machine, it can switch it on:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich node power on m2 --why &quot;it was off, and the disks are fine&quot;</code></pre><p class="skip">Not tested: needs a server with a management controller. So far this ran against a simulated one only</p></div>
+<p><strong>If only the mainboard is broken, move the disks</strong> into the same kind of server. Then the machine is the same one with the same data. If its keys were sealed in the old TPM, it needs new ones: <a href="lost-keys.html">The TPM or the mainboard is gone</a>.</p>
+<p>Go on only if the machine or its disks never come back.</p>
+<h2 id="3-say-that-it-is-dead">3. Say that it is dead<a class="here" href="#3-say-that-it-is-dead" aria-label="Link to: 3. Say that it is dead">#</a></h2>
+<div class="note">
+<p><strong>Take its power away first, and keep it away.</strong> Pull the plugs, both of them. If the machine still runs and only the network is broken, the same program may soon write in two places.</p>
+</div>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich node confirm-dead m2</code></pre><p class="skip">Not tested: it asks a person. The test runs the same with --boot</p></div>
+<p>It shows when the machine was heard last, whether a neighbour still reaches it, and what will start elsewhere. If it was heard a short time ago, it warns you: a machine that starts again is silent for minutes too. Then it wants the name typed, and how you know it.</p>
+<p>If you were wrong and it comes back in the same boot, it is <code>barred</code>: it gets nothing until it is started again, and an urgent alert says so.</p>
+<h2 id="4-decide-about-the-disks">4. Decide about the disks<a class="here" href="#4-decide-about-the-disks" aria-label="Link to: 4. Decide about the disks">#</a></h2>
+<p>Now every object with a disk on <code>m2</code> asks what to do:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich status</code></pre><p class="until">Repeat it until it shows this. It may take 60 seconds.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+Volume/notes in /shop: DataMissing waits for a person
+…
+kermanich answer <var>&lt;question&gt;</var>
+…</code></pre></div>
+<table class="two">
+<thead><tr><th scope="col">What it was</th><th scope="col">What you can do</th></tr></thead><tbody>
+<tr><td data-of="What it was"><div><code>Volume</code></div></td><td data-of="What you can do"><div><code>kermanich answer <var>&lt;question&gt;</var> create-empty</code> makes a new, <strong>empty</strong> disk on another machine, and kermanich never attaches the old one again, even if the old machine comes back. Then bring your data back from your own copy</div></td></tr>
+<tr><td data-of="What it was"><div><code>StatefulService</code></div></td><td data-of="What you can do"><div><code>kermanich operate StatefulService/<var>&lt;name&gt;</var> replace</code> gives the lost numbers up for good. New numbers start with empty disks, and your program copies its data from the others, if it can do that</div></td></tr>
+<tr><td data-of="What it was"><div><code>Postgres</code></div></td><td data-of="What you can do"><div>Its one server was there. The database asks as well. <code>recreate</code> makes an <strong>empty</strong> one, and you load your last dump. Copies on several machines are (planned)</div></td></tr>
+</tbody></table>
+<p><strong>Nothing here is urgent.</strong> Until you answer, nothing is lost, and there is no limit in time: if the old machine starts again with its disk, the question goes away and the program goes on with its data. So leave it open as long as you may still get the server or its disk to work.</p>
+<p>After <code>create-empty</code> the old content still lies on the old disk, and nothing deletes it. But only a person can read it, <a href="https://github.com/kermanich/node/blob/main/spec7.md#2-encrypted-volumes">by hand and with the recovery keys</a>.</p>
+<div class="note">
+<p>A <a href="backup.html">backup of the installation</a> holds what shall run, all secrets and all settings. It does <strong>not</strong> hold what is in databases and volumes. Copy those yourself.</p>
+</div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich answer <var>&lt;question&gt;</var> create-empty</code></pre></div>
+<h2 id="5-put-a-new-machine-in-its-place">5. Put a new machine in its place<a class="here" href="#5-put-a-new-machine-in-its-place" aria-label="Link to: 5. Put a new machine in its place">#</a></h2>
+<p>Give it a <strong>new name</strong>. The old name belongs to the dead machine until it is forgotten in step 6.</p>
+<p>If <code>m2</code> was a member of the store, add the new one as a member, as in <a href="../try/lose-a-server.html#2-add-the-second-server">Survive the loss of a server</a>, and then let the old one go.</p>
+<div class="note">
+<p><strong>Add first, retire then.</strong> The new member only listens at first and does not count, so it can break nothing. <code>retire</code> then exchanges the two in one step. The other way round is refused.</p>
+<p>Until that is done there is no reserve: <strong>if one of the two remaining members fails as well, nothing can be changed</strong> until one of the old ones is back. Programs go on running, but nobody replaces what fails. So do this step soon, and do not restart the other two meanwhile. If the new machine fails, nothing is lost.</p>
+</div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member add m4</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Run this on m4 within 15 minutes. …
+  sudo kermanich setup --join <var>&lt;token4&gt;</var>
+…</code></pre></div>
+<p>It waits now. On <code>m4</code> run the same command, and say where the programs are:</p>
+<div class="block run"><p>On <b>m4</b></p><pre tabindex="0" aria-label="Commands on m4"><code>/root/kermanich/kermanich setup --from /root/kermanich \
+  --join <var>&lt;token4&gt;</var></code></pre><p class="until">Leave it running, and go on below.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+The code of this machine: <var>&lt;code4&gt;</var>
+…
+Ready</code></pre></div>
+<p><strong>Type this code on <code>m1</code></strong>, where the first command waits.</p>
+<p><code>retire</code> refuses as long as the new member has not caught up. Repeat it until it works:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member retire m2</code></pre><p class="until">Repeat it until it shows this. It may take 5 minutes.</p></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member list</code></pre><p class="until">Repeat it until it shows this. It may take 2 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>NAME  ROLE  STATE  ADDRESS  RELEASE
+m1  …  up to date  …
+m3  …  up to date  …
+m4  …  up to date  …</code></pre></div>
+<p>If <code>m2</code> only ran programs, take <code>kermanich node add m4</code> instead, and nothing has to be retired: <a href="add-machine.html">Add a machine for programs</a>.</p>
+<h2 id="6-forget-the-old-one">6. Forget the old one<a class="here" href="#6-forget-the-old-one" aria-label="Link to: 6. Forget the old one">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich node remove m2</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…</code></pre></div>
+<p>If it says <code>m2 still has</code> something, a disk is still noted for that machine. One that was given up is kept for 7 days, or as long as <code>keepAfterDelete</code> says. Try again after that. Until then a dead machine in the list harms nobody.</p>
+<h2 id="when-is-it-over">When is it over?<a class="here" href="#when-is-it-over" aria-label="Link to: When is it over?">#</a></h2>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich status</code></pre><p class="until">Repeat it until it shows this. It may take 10 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Asked: this machine
+home: settled, …
+…</code></pre></div>
+<ul>
+<li><code>kermanich status</code> says <code>settled</code>.</li>
+<li><code>kermanich member list</code> shows three members, all <code>up to date</code>.</li>
+<li><code>kermanich alert</code> lists nothing about <code>m2</code>.</li>
+</ul>
+<p>If the old server is repaired later, install Debian on it anew and add it under a new name. Never let it start with its old disks: it would not be let in, but nobody should have to find that out.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/approvals.html"><span>Before</span> Approve a loss</a><a href="../operate/dead-disk.html"><span>Next</span> A disk is dead</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/dead-machine.md">Source of this page</a></span></div></footer>
+</body></html>

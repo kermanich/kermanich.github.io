@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Backup · kermanich next</title>
+<meta name="description" content="So that you can build everything again after a fire. Set it up now, because it cannot be done afterwards.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html" aria-current="page">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="backup">Backup</h1>
+<p class="lead">So that you can build everything again after a fire. Set it up now, because it cannot be done afterwards.</p>
+<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;place&gt;</var></code>, with your own.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-is-in-it-and-what-is-not">What is in it, and what is not</a></li><li><a href="#1-choose-a-place">1. Choose a place</a></li><li><a href="#2-set-it-up">2. Set it up</a></li><li><a href="#3-the-other-members">3. The other members</a></li><li><a href="#4-try-it">4. Try it</a></li><li><a href="#what-happens-by-itself">What happens by itself</a></li></ul></nav><h2 id="what-is-in-it-and-what-is-not">What is in it, and what is not<a class="here" href="#what-is-in-it-and-what-is-not" aria-label="Link to: What is in it, and what is not">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">In it</th><th scope="col"><strong>Not in it</strong></th></tr></thead><tbody>
+<tr><td data-of="In it"><div>Every object, its history, and who did what</div></td><td data-of="Not in it"><div><strong>The content of volumes</strong></div></td></tr>
+<tr><td data-of="In it"><div>All secrets, and the keys of encrypted disks</div></td><td data-of="Not in it"><div><strong>The content of databases</strong></div></td></tr>
+<tr><td data-of="In it"><div>The setting files of the members, without those about the machine itself</div></td><td data-of="Not in it"><div>Files on your NFS server</div></td></tr>
+</tbody></table>
+<p>For the right column you need copies of your own: <code>pg_dump</code> for databases, and for volumes a program that copies them to a place outside.</p>
+<h2 id="1-choose-a-place">1. Choose a place<a class="here" href="#1-choose-a-place" aria-label="Link to: 1. Choose a place">#</a></h2>
+<p>One that does not burn, fail or get deleted together with your machines:</p>
+<ul>
+<li>a bucket (S3, or anything that speaks S3), in another account and another place, or</li>
+<li>a folder on a disk of another machine that is mounted on every member.</li>
+</ul>
+<p><strong>Best is a place where our login cannot delete.</strong> For S3 give <code>s3:PutObject</code>, <code>s3:GetObject</code> and <code>s3:ListBucket</code>, and leave out <code>s3:DeleteObject</code>. Then a thief cannot delete old backups either. Nothing goes away by itself then, so the bucket needs a rule for old files.</p>
+<h2 id="2-set-it-up">2. Set it up<a class="here" href="#2-set-it-up" aria-label="Link to: 2. Set it up">#</a></h2>
+<p>On the member that leads. <code>kermanich member list</code> says which one that is.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich backup setup --to /mnt/backup --key-file /root/recovery.key</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+A backup is made every 15 minutes when something changed.
+…</code></pre></div>
+<p>For a bucket: <code>--to s3://<var>&lt;bucket&gt;</var>/<var>&lt;prefix&gt;</var> --region <var>&lt;region&gt;</var> --credentials <var>&lt;file&gt;</var></code>.</p>
+<p><strong>Take <code>/root/recovery.key</code> away from the machine now</strong>, onto paper or into the password manager of your company. Whoever has it and a backup can read every secret. Whoever loses it has no backups. Nobody can make a second one.</p>
+<h2 id="3-the-other-members">3. The other members<a class="here" href="#3-the-other-members" aria-label="Link to: 3. The other members">#</a></h2>
+<p>Each member can lead one day, and then has to make the backups. On each of the others, with the same place:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich backup setup --to <var>&lt;place&gt;</var> --same-key</code></pre><p class="skip">Not tested: needs a place that all members reach</p></div>
+<p>It asks for the recovery key. Members that join later get everything with their kit.</p>
+<h2 id="4-try-it">4. Try it<a class="here" href="#4-try-it" aria-label="Link to: 4. Try it">#</a></h2>
+<p>A backup that nobody has opened is a hope. This opens the newest one and restores its store for trial. It changes nothing:</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich backup check &lt; /root/recovery.key</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich backup list</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…  revision …
+…</code></pre></div>
+<p><strong>Do that every three months.</strong> Once a year do the whole thing on an empty machine: <a href="restore.html">Everything is gone</a>.</p>
+<h2 id="what-happens-by-itself">What happens by itself<a class="here" href="#what-happens-by-itself" aria-label="Link to: What happens by itself">#</a></h2>
+<ul>
+<li>Every 15 minutes if something changed, and once a day in any case. The member that leads does it.</li>
+<li>Each one is restored for trial before it counts, and read back from its place.</li>
+<li>All of the last two days stay, then one a day for 35 days, then one a month for a year.</li>
+<li>If the last one is too old, there is <a href="../alerts/backup.html">an alert</a>.</li>
+<li>If a disk is not mounted, the backup fails instead of filling the disk below.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/console.html"><span>Before</span> The web console</a><a href="../operate/care.html"><span>Next</span> Updates, hardware and power</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/backup.md">Source of this page</a></span></div></footer>
+</body></html>

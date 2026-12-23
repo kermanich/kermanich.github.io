@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>The protocol for engines · kermanich next</title>
+<meta name="description" content="An engine is a program that looks after objects outside of the core: databases, or a cloud. This page is for people who want to understand one, or who think of writing one.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html">Known faults</a></li><li><a href="../reference/settings.html">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html">History and audit log</a></li><li><a href="../reference/numbers.html">Numbers</a></li><li><a href="../reference/limits.html">Limits</a></li><li><a href="../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html" aria-current="page">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="the-protocol-for-engines">The protocol for engines</h1>
+<p class="lead">An engine is a program that looks after objects outside of the core: databases, or a cloud. This page is for people who want to understand one, or who think of writing one.</p>
+<div class="note">
+<p><strong>You cannot install an engine of your own yet</strong> (planned). Those that exist come with a release: <code>postgres</code> and <code>aws</code>. The protocol can still change with every release.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-idea">The idea</a></li><li><a href="#the-requests">The requests</a></li><li><a href="#a-step">A step</a></li><li><a href="#what-becomes-of-a-call">What becomes of a call</a></li><li><a href="#how-it-talks">How it talks</a></li><li><a href="#does-it-do-what-it-should">Does it do what it should?</a></li></ul></nav><h2 id="the-idea">The idea<a class="here" href="#the-idea" aria-label="Link to: The idea">#</a></h2>
+<p><strong>An engine decides nothing by itself and remembers nothing.</strong> The core gives it an object and everything that is known, and it names one next step. The core looks whether that step may happen, writes down that it is about to, and only then lets the engine do it. So there is one place that protects data, and a crash at any moment leaves a note of what was going on.</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code> core                                      engine
+  |-- Read: how is it? -------------------&gt;|  looks outside
+  |&lt;- Found / NotFound / CannotTell -------|
+  |-- Next: what now? --------------------&gt;|  only thinks: no network, no clock
+  |&lt;- Call &quot;create&quot;, loses nothing --------|
+  | gate: may it?                          |
+  | store: &quot;about to create, token T&quot;      |
+  |-- Perform: do it, token T ------------&gt;|  the only step that changes something
+  |&lt;- Done / Unclear / Refused ... --------|</code></pre></div>
+<h2 id="the-requests">The requests<a class="here" href="#the-requests" aria-label="Link to: The requests">#</a></h2>
+<table>
+<thead><tr><th scope="col">Request</th><th scope="col">Answer</th><th scope="col">Rule</th></tr></thead><tbody>
+<tr><td data-of="Request"><div><code>Describe</code></div></td><td data-of="Answer"><div>Its name, version, kinds</div></td><td data-of="Rule"><div></div></td></tr>
+<tr><td data-of="Request"><div><code>Check</code></div></td><td data-of="Answer"><div>Faults of a spec</div></td><td data-of="Rule"><div>Without network</div></td></tr>
+<tr><td data-of="Request"><div><code>Read</code></div></td><td data-of="Answer"><div><code>Found</code>, <code>NotFound</code>, <code>CannotTell</code></div></td><td data-of="Rule"><div><strong>Everything that is not certain is <code>CannotTell</code>.</strong> A missing right is not &quot;not there&quot;</div></td></tr>
+<tr><td data-of="Request"><div><code>Next</code></div></td><td data-of="Answer"><div>One step</div></td><td data-of="Rule"><div>The same input always gives the same answer. The time comes with the question</div></td></tr>
+<tr><td data-of="Request"><div><code>Plan</code></div></td><td data-of="Answer"><div>Lines of the plan</div></td><td data-of="Rule"><div>Changes nothing</div></td></tr>
+<tr><td data-of="Request"><div><code>Perform</code></div></td><td data-of="Answer"><div>What became of it</div></td><td data-of="Rule"><div>Only after <code>Next</code> has named the step and the core has written it down</div></td></tr>
+<tr><td data-of="Request"><div><code>Find</code></div></td><td data-of="Answer"><div>What an unclear call has made</div></td><td data-of="Rule"><div>By name or by the mark of the owner</div></td></tr>
+<tr><td data-of="Request"><div><code>List</code></div></td><td data-of="Answer"><div>Everything with the mark of this installation</div></td><td data-of="Rule"><div>To find what was left behind</div></td></tr>
+</tbody></table>
+<p>Engines for a cloud answer more: <code>Marked</code>, <code>Inventory</code>, <code>Adopt</code>, <code>Rights</code>, <code>Prices</code>, <code>Bill</code>. None of these changes anything.</p>
+<h2 id="a-step">A step<a class="here" href="#a-step" aria-label="Link to: A step">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Step</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Step"><div><code>Call</code></div></td><td data-of="Meaning"><div>Something is to be done outside. It says what may be lost. <strong>If it says nothing, that counts as data</strong>, and a person has to sign</div></td></tr>
+<tr><td data-of="Step"><div><code>Children</code></div></td><td data-of="Meaning"><div>The complete list of other objects that this one needs</div></td></tr>
+<tr><td data-of="Step"><div><code>Wait</code></div></td><td data-of="Meaning"><div>So many seconds, and why</div></td></tr>
+<tr><td data-of="Step"><div><code>Settled</code></div></td><td data-of="Meaning"><div>As it should be. Look again after so many seconds</div></td></tr>
+<tr><td data-of="Step"><div><code>Ask</code></div></td><td data-of="Meaning"><div>A person decides, with the possible answers</div></td></tr>
+<tr><td data-of="Step"><div><code>Failed</code></div></td><td data-of="Meaning"><div>It cannot work with this spec</div></td></tr>
+<tr><td data-of="Step"><div><code>Gone</code></div></td><td data-of="Meaning"><div>While it is being deleted: nothing is left outside</div></td></tr>
+</tbody></table>
+<p>Each <code>Call</code> also says how a repeat is made safe: by a token that the other side knows, by a name, by a mark, because it does no harm, or not at all.</p>
+<h2 id="what-becomes-of-a-call">What becomes of a call<a class="here" href="#what-becomes-of-a-call" aria-label="Link to: What becomes of a call">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Outcome</th><th scope="col">What the core does</th></tr></thead><tbody>
+<tr><td data-of="Outcome"><div><code>Done</code></div></td><td data-of="What the core does"><div>Looks once more, and goes on</div></td></tr>
+<tr><td data-of="Outcome"><div><code>Working</code></div></td><td data-of="What the core does"><div>Asks again later, with the same token</div></td></tr>
+<tr><td data-of="Outcome"><div><code>Refused</code></div></td><td data-of="What the core does"><div>Tries later, or stops if it is <code>permanent</code></div></td></tr>
+<tr><td data-of="Outcome"><div><code>Throttled</code></div></td><td data-of="What the core does"><div>Waits as long as the engine says</div></td></tr>
+<tr><td data-of="Outcome"><div><code>Unclear</code></div></td><td data-of="What the core does"><div>Asks <code>Find</code>. Never does it a second time on a guess</div></td></tr>
+<tr><td data-of="Outcome"><div><code>NeedsReplacement</code></div></td><td data-of="What the core does"><div>Stops. It never replaces a thing by itself</div></td></tr>
+</tbody></table>
+<h2 id="how-it-talks">How it talks<a class="here" href="#how-it-talks" aria-label="Link to: How it talks">#</a></h2>
+<p>Over a Unix socket in <code>/run/kermanich/engines/</code>, with messages in CBOR. Only the user of the core may call. An engine has a user of its own and gets a secret only from the courier, for the object it is working on.</p>
+<p>The types with their comments: <a href="https://github.com/kermanich/sdk/blob/main/crates/proto/src/engine.rs"><code>engine.rs</code></a>. The rules between them: <a href="https://github.com/kermanich/sdk/blob/main/CONTRACT.md"><code>CONTRACT.md</code></a>.</p>
+<h2 id="does-it-do-what-it-should">Does it do what it should?<a class="here" href="#does-it-do-what-it-should" aria-label="Link to: Does it do what it should?">#</a></h2>
+<p><code>kermanich-conform</code> plays cases against the socket of an engine and looks whether it keeps the rules: the same answer twice, no change without <code>Perform</code>, a crash in the middle of a call. Every engine of ours passes it.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/aws-types.html"><span>Before</span> Types of AWS</a><a href="../reference/kinds/index.html"><span>Next</span> Kinds</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/engines.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Install a production cluster · kermanich next</title>
+<meta name="description" content="From three empty servers to a cluster that keeps what you give it. Go through First service on one server and Survive the loss of a server first. The commands are the same, and this page has what comes on top.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html" aria-current="page">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="install-a-production-cluster">Install a production cluster</h1>
+<p class="lead">From three empty servers to a cluster that keeps what you give it. Go through <a href="../try/first-service.html">First service on one server</a> and <a href="../try/lose-a-server.html">Survive the loss of a server</a> first. The commands are the same, and this page has what comes on top.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-debian-on-each-machine">1. Debian on each machine</a></li><li><a href="#2-a-group-for-volumes">2. A group for volumes</a></li><li><a href="#3-the-first-member">3. The first member</a></li><li><a href="#4-take-the-recovery-keys-away">4. Take the recovery keys away</a></li><li><a href="#5-the-other-members">5. The other members</a></li><li><a href="#6-more-machines-for-programs">6. More machines for programs</a></li><li><a href="#7-your-files">7. Your files</a></li><li><a href="#8-the-rest">8. The rest</a></li></ul></nav><h2 id="1-debian-on-each-machine">1. Debian on each machine<a class="here" href="#1-debian-on-each-machine" aria-label="Link to: 1. Debian on each machine">#</a></h2>
+<p>By hand, from the official Debian 13 image. Installing servers over the network is (planned).</p>
+<ul>
+<li><strong>Disks:</strong> the system on its own (a mirror, if there are two). Leave the disk for the store and those for volumes alone: no partitions, no file system.</li>
+<li><strong>Choose only</strong> &quot;SSH server&quot; and &quot;standard system utilities&quot;.</li>
+<li><strong>A fixed address</strong>, and the name that you have planned.</li>
+<li><strong>SSH with keys only</strong>, for you.</li>
+</ul>
+<p>Look at each machine before you go on:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>timedatectl
+lsblk
+ping -c 3 &lt;other machine&gt;</code></pre><p class="skip">Not tested: these are your machines</p></div>
+<p>The time has to be right, the disks empty, and each machine has to reach each other one.</p>
+<h2 id="2-a-group-for-volumes">2. A group for volumes<a class="here" href="#2-a-group-for-volumes" aria-label="Link to: 2. A group for volumes">#</a></h2>
+<p>On each machine that shall hold data. <code><var>&lt;disk&gt;</var></code> is your disk for volumes, or the mirror that you made of two.</p>
+<div class="note">
+<p>Everything on that disk is lost.</p>
+</div>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>apt-get install -y lvm2
+vgcreate data /dev/<var>&lt;disk&gt;</var>
+mkdir -p /etc/kermanich
+echo 'volumeGroup: data' &gt;&gt; /etc/kermanich/node.yaml</code></pre><p class="skip">Not tested: needs a second disk. The test of the full pool makes such a group</p></div>
+<p>Do that before the setup. Without it volumes lie in a file of at most 50 GiB on the disk of the system.</p>
+<p>If the machine has several addresses, write the one for the other machines into the same file: <code>address: 192.0.2.11</code>. <a href="../reference/settings.html#etc-kermanich-node-yaml">All settings of a machine</a>.</p>
+<h2 id="3-the-first-member">3. The first member<a class="here" href="#3-the-first-member" aria-label="Link to: 3. The first member">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>/root/kermanich/kermanich setup --from /root/kermanich \
+  --installation <var>&lt;name&gt;</var> --address <var>&lt;address&gt;</var> --store-disk /dev/<var>&lt;disk&gt;</var></code></pre><p class="skip">Not tested: needs a second disk. Without --store-disk it runs in the guide for one server</p></div>
+<ul>
+<li><code>--installation</code> is a name such as <code>prod</code>. It cannot be changed later.</li>
+<li><code>--address</code> is how the other machines reach this one. Give it now, also if they come later: an installation that will grow begins with it.</li>
+<li><code>--store-disk</code> formats that disk, and refuses one that is not empty. You can also add it later, with the same command.</li>
+<li><code>--no-programs</code>: this machine only keeps the store. That is good for large clusters. With three machines let them do both.</li>
+</ul>
+<h2 id="4-take-the-recovery-keys-away">4. Take the recovery keys away<a class="here" href="#4-take-the-recovery-keys-away" aria-label="Link to: 4. Take the recovery keys away">#</a></h2>
+<p><code>/etc/kermanich/recovery/recovery.txt</code> opens OpenBao, which has all secrets. Print it, or put it into the password manager of your company. Keep it in two places. <strong>Then delete it from the machine.</strong> Whoever has this file and a disk of yours can read everything.</p>
+<p>You get a second key when you set up the <a href="backup.html">backup</a>. Keep both together, and not in the building of the servers.</p>
+<h2 id="5-the-other-members">5. The other members<a class="here" href="#5-the-other-members" aria-label="Link to: 5. The other members">#</a></h2>
+<p>As in <a href="../try/lose-a-server.html#2-add-the-second-server">Survive the loss of a server</a>, one after the other, with <code>--store-disk</code> as above. Then:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich member list
+kermanich doctor</code></pre><p class="skip">Not tested: runs in the guide for three servers</p></div>
+<p>Under <code>ROLE</code> one member <code>leads</code> and <strong>each of the others <code>votes</code></strong>. A member that does not vote does not count when another one dies. All have to say <code>up to date</code>, and <code>doctor</code> should find nothing on any of them.</p>
+<h2 id="6-more-machines-for-programs">6. More machines for programs<a class="here" href="#6-more-machines-for-programs" aria-label="Link to: 6. More machines for programs">#</a></h2>
+<p><a href="add-machine.html">Add a machine for programs</a>.</p>
+<h2 id="7-your-files">7. Your files<a class="here" href="#7-your-files" aria-label="Link to: 7. Your files">#</a></h2>
+<p>Until now <code>kermanich apply</code> sent files from a machine. For production let the installation read them from Git, so that each change is known and can be taken back:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich setup --source https://git.example.com/shop.git</code></pre><p class="skip">Not tested: needs a Git server of yours</p></div>
+<p>Run it on <strong>every member</strong>: the file <code>/etc/kermanich/sources.yaml</code> has to be the same on all of them. How to give it a login: <a href="../reference/settings.html#etc-kermanich-sources-yaml">sources.yaml</a>.</p>
+<h2 id="8-the-rest">8. The rest<a class="here" href="#8-the-rest" aria-label="Link to: 8. The rest">#</a></h2>
+<p>In this order:</p>
+<ol>
+<li><a href="storage.html">Storage</a></li>
+<li><a href="addresses.html">Addresses for your users</a></li>
+<li><a href="certificates.html">Names and certificates</a></li>
+<li><a href="people.html">People and rights</a></li>
+<li><a href="backup.html">Backup</a></li>
+<li><a href="../alerts/index.html#how-you-are-told">Alerts</a></li>
+<li><a href="care.html">Updates, hardware and power</a></li>
+<li><a href="go-live.html">Before real users come</a></li>
+</ol>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/plan.html"><span>Before</span> Plan your servers</a><a href="../operate/add-machine.html"><span>Next</span> Add a machine for programs</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/install.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Coming from Compose · kermanich next</title>
+<meta name="description" content="What stands in your docker-compose.yml, and where it goes. Nothing converts it for you, but a small file takes some minutes.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html" aria-current="page">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="coming-from-compose">Coming from Compose</h1>
+<p class="lead">What stands in your <code>docker-compose.yml</code>, and where it goes. Nothing converts it for you, but a small file takes some minutes.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#an-example">An example</a></li><li><a href="#word-by-word">Word by word</a></li><li><a href="#then">Then</a></li></ul></nav><h2 id="an-example">An example<a class="here" href="#an-example" aria-label="Link to: An example">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>services:
+  web:
+    image: ghcr.io/acme/shop:1.4
+    ports: [&quot;80:8080&quot;]
+    environment: {LOG_LEVEL: info}
+    env_file: [.env]          # with DB_PASSWORD
+    volumes: [&quot;uploads:/data&quot;]
+    depends_on: [db]
+    restart: always
+  db:
+    image: postgres:18
+    volumes: [&quot;db:/var/lib/postgresql&quot;]
+volumes: {uploads: {}, db: {}}</code></pre></div>
+<p>becomes</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Service
+name: web
+spec:
+  oneVersionOnly: true
+  ports:
+    - {port: 80, to: http, protocol: http}
+  pod:
+    containers:
+      main:
+        image: ghcr.io/acme/shop@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+        env: {LOG_LEVEL: info}
+        ports: {http: 8080}
+        resources: {cpu: 200m, memory: 256Mi}
+        checks:
+          ready: {http: /}
+  uses:
+    - {ref: Postgres/db, as: DB}
+    - {ref: Volume/uploads, at: /data}
+---
+kind: Route
+name: web
+spec:
+  hosts: [shop.example.com]
+  to: Service/web
+---
+kind: Postgres
+name: db
+spec: {class: dev}
+---
+kind: Volume
+name: uploads
+spec: {size: 10Gi}</code></pre></div>
+<h2 id="word-by-word">Word by word<a class="here" href="#word-by-word" aria-label="Link to: Word by word">#</a></h2>
+<table class="two">
+<thead><tr><th scope="col">Compose</th><th scope="col">Here</th></tr></thead><tbody>
+<tr><td data-of="Compose"><div><code>image: name:tag</code></div></td><td data-of="Here"><div><code>image: name@sha256:…</code>. A tag can change, so it is refused</div></td></tr>
+<tr><td data-of="Compose"><div><code>build:</code></div></td><td data-of="Here"><div>Build it in your CI and push it. kermanich builds nothing</div></td></tr>
+<tr><td data-of="Compose"><div><code>ports: &quot;80:8080&quot;</code></div></td><td data-of="Here"><div><code>ports</code> in the container and in the Service. From outside: a <a href="../reference/kinds/Route.html">Route</a></div></td></tr>
+<tr><td data-of="Compose"><div><code>environment:</code></div></td><td data-of="Here"><div><code>env</code></div></td></tr>
+<tr><td data-of="Compose"><div><code>env_file: .env</code></div></td><td data-of="Here"><div>A <a href="../reference/kinds/Config.html">Config</a> for settings, a <a href="../reference/kinds/Secret.html">Secret</a> for passwords</div></td></tr>
+<tr><td data-of="Compose"><div><code>volumes: name:/path</code></div></td><td data-of="Here"><div>A <a href="../reference/kinds/Volume.html">Volume</a>, and <code>uses</code> with <code>at</code></div></td></tr>
+<tr><td data-of="Compose"><div><code>volumes: ./file:/path</code></div></td><td data-of="Here"><div><code>files</code> in the container, or a <code>Config</code></div></td></tr>
+<tr><td data-of="Compose"><div><code>depends_on:</code></div></td><td data-of="Here"><div><code>uses</code>. A program starts when what it uses is ready</div></td></tr>
+<tr><td data-of="Compose"><div><code>restart: always</code></div></td><td data-of="Here"><div>Nothing. A Service always runs</div></td></tr>
+<tr><td data-of="Compose"><div><code>healthcheck:</code></div></td><td data-of="Here"><div><code>checks</code></div></td></tr>
+<tr><td data-of="Compose"><div><code>deploy.replicas</code></div></td><td data-of="Here"><div><code>copies</code></div></td></tr>
+<tr><td data-of="Compose"><div><code>deploy.resources.limits</code></div></td><td data-of="Here"><div><code>resources</code></div></td></tr>
+<tr><td data-of="Compose"><div>the name of another service, such as <code>http://db</code></div></td><td data-of="Here"><div>The same name works for whatever stands in <code>uses</code>. Without <code>uses</code> the way is closed</div></td></tr>
+<tr><td data-of="Compose"><div><code>networks:</code></div></td><td data-of="Here"><div>Nothing for most. <code>uses</code> opens ways, and a <a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a> opens more</div></td></tr>
+<tr><td data-of="Compose"><div><code>user: root</code></div></td><td data-of="Here"><div>Refused. Set <code>user</code> to a number, or <code>relax</code> with a reason</div></td></tr>
+<tr><td data-of="Compose"><div><code>privileged:</code>, the socket of Docker</div></td><td data-of="Here"><div>Not possible</div></td></tr>
+</tbody></table>
+<h2 id="then">Then<a class="here" href="#then" aria-label="Link to: Then">#</a></h2>
+<p>Check the file before anything runs: <code>kermanich check <var>&lt;folder&gt;</var></code>. It names every line that is wrong and what was probably meant. <a href="check.html">Write and check files on your computer</a></p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/broken.html"><span>Before</span> Why is it broken?</a><a href="../develop/packages.html"><span>Next</span> One package, several places</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/from-compose.md">Source of this page</a></span></div></footer>
+</body></html>
