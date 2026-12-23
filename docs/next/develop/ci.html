@@ -60,7 +60,7 @@ kermanich ci forget shop</code></pre><p class="skip">Not tested: needs a reposit
 <p>For another CI system, make a key and give it the role <code>planner</code>:</p>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich key add jenkins <var>&lt;key&gt;</var>
 kermanich role grant jenkins planner --namespace /shop</code></pre><p class="skip">Not tested: shown as an example</p></div>
-<p>This key is a secret that you keep, and it works until you remove it. The first role that you give ends the rule that every member of the group <code>kermanich</code> may do everything.</p>
+<p>This key is a secret that you keep, and it works until you remove it. The first role that you give ends the rule that every member of the group <code>kermanich</code> may do everything, and it stops names and cloud accounts of namespaces without a share: <a href="../operate/people.html#before-the-first-role">Before the first role</a>.</p>
 <h2 id="from-dev-to-production">From dev to production<a class="here" href="#from-dev-to-production" aria-label="Link to: From dev to production">#</a></h2>
 <p>Describe the program once as a package, and list its targets in groups in a <code>TargetSet</code>: first dev, then production. A <code>Promotion</code> takes each new commit of the package from group to group, as long as it stays healthy. The installation does that itself, without a job of CI.</p>
 <h2 id="results-for-other-programs">Results for other programs<a class="here" href="#results-for-other-programs" aria-label="Link to: Results for other programs">#</a></h2>

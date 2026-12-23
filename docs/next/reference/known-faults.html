@@ -20,7 +20,27 @@
 <article><h1 id="known-faults">Known faults</h1>
 <p class="lead">What is wrong in this release, how often it happens, and what you can do until it is repaired. What does not exist yet is another list: <a href="../operate/go-live.html#what-does-not-exist-yet">Before real users come</a>.</p>
 <p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;name&gt;</var></code>, with your own.</p>
-<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines">A backup of the installation may lack the newest secrets, or fail, on several machines</a></li><li><a href="#a-program-that-writes-a-lot-is-ended-when-its-volumegroup-lies-on-a-file">A program that writes a lot is ended when its volumeGroup lies on a file</a></li><li><a href="#after-a-dead-disk-create-empty-does-nothing">After a dead disk, create-empty does nothing</a></li><li><a href="#two-members-are-up-and-nobody-leads">Two members are up, and nobody leads</a></li><li><a href="#a-member-that-was-taken-out-leads-on-without-a-vote">A member that was taken out leads on, without a vote</a></li><li><a href="#a-volume-with-class-aws-waits-for-ever-on-the-first-machines">A Volume with class: aws waits for ever on the first machines</a></li><li><a href="#in-aws-a-good-disk-is-called-worn">In AWS a good disk is called worn</a></li><li><a href="#after-create-empty-a-second-loss-without-a-question-with-ceph-or-ebs">After create-empty, a second loss without a question, with Ceph or EBS</a></li></ul></nav><h2 id="a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines">A backup of the installation may lack the newest secrets, or fail, on several machines<a class="here" href="#a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines" aria-label="Link to: A backup of the installation may lack the newest secrets, or fail, on several machines">#</a></h2>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-second-change-of-a-service-does-not-come-for-half-an-hour">A second change of a Service does not come for half an hour</a></li><li><a href="#a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines">A backup of the installation may lack the newest secrets, or fail, on several machines</a></li><li><a href="#two-installations-with-one-place-for-backups">Two installations with one place for backups</a></li><li><a href="#the-first-role-stops-internal-names-and-cloud-accounts">The first role stops internal names and cloud accounts</a></li><li><a href="#a-program-that-writes-a-lot-is-ended-when-its-volumegroup-lies-on-a-file">A program that writes a lot is ended when its volumeGroup lies on a file</a></li><li><a href="#after-a-dead-disk-create-empty-does-nothing">After a dead disk, create-empty does nothing</a></li><li><a href="#two-members-are-up-and-nobody-leads">Two members are up, and nobody leads</a></li><li><a href="#kermanich-status-does-not-answer-after-the-machine-that-led-went-off">kermanich status does not answer after the machine that led went off</a></li><li><a href="#a-member-that-was-taken-out-leads-on-without-a-vote">A member that was taken out leads on, without a vote</a></li><li><a href="#the-last-dev-database-of-a-namespace-is-not-deleted">The last dev database of a namespace is not deleted</a></li><li><a href="#a-volume-with-class-aws-waits-for-ever-on-the-first-machines">A Volume with class: aws waits for ever on the first machines</a></li><li><a href="#in-aws-a-good-disk-is-called-worn">In AWS a good disk is called worn</a></li><li><a href="#after-create-empty-a-second-loss-without-a-question-with-ceph-or-ebs">After create-empty, a second loss without a question, with Ceph or EBS</a></li></ul></nav><h2 id="a-second-change-of-a-service-does-not-come-for-half-an-hour">A second change of a <code>Service</code> does not come for half an hour<a class="here" href="#a-second-change-of-a-service-does-not-come-for-half-an-hour" aria-label="Link to: A second change of a Service does not come for half an hour">#</a></h2>
+<p><strong>What you see.</strong> The first change came quickly. You change the same <code>Service</code> again, and the new version does not start. <code>kermanich why</code> says <code>everything is as described</code>. If the change comes from a commit, nothing else tells you. <code>kermanich patch</code> ends after 10 minutes with <code>the change is written, but does not serve yet</code>, and <code>0 of 3 copies run as asked, and 3 of the version before still run</code>.</p>
+<p><strong>Why.</strong> The wait is wanted, only the words are missing. A new version is <a href="../concepts/rollouts.html#the-course">watched for 30 minutes</a> after it runs everywhere, and the next one begins only after that. <code>rollout.watch</code> in the file sets another time.</p>
+<p><strong>What it means.</strong> Nothing is lost. The version before goes on serving, and the new one comes by itself when the watch has ended.</p>
+<p><strong>What you can do.</strong></p>
+<ul>
+<li><p>Wait. That is right for real users.</p>
+</li>
+<li><p><strong>The version that runs now is good, and you do not want to wait:</strong> end its watch. The next one then begins.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich rollout skip Service/web --reason &quot;I have looked at it&quot;</code></pre><p class="skip">Not tested: only for an installation in this state</p></div>
+<p>From then on the version that runs now counts as <code>stable</code>. If a later one fails, kermanich goes back to this one.</p>
+</li>
+<li><p><strong>The version that runs now is bad:</strong> do not use <code>skip</code>. <code>kermanich rollout back Service/web</code> goes back to the last version that was <code>stable</code>, and the newest one follows after that.</p>
+</li>
+<li><p>While you try things out, set shorter times in the file, as our guides do:</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>spec:
+  rollout: {firstCopyFor: 5s, watch: 30s}</code></pre></div>
+</li>
+</ul>
+<p><strong>How sure this is.</strong> The wait, the message of <code>patch</code> and the wrong words of <code>why</code> were seen on four virtual machines with this release on 23 December 2026. After <code>rollout skip</code> the first new copy started within 16 seconds. We did not watch the rest of that change. What counts as <code>stable</code> afterwards, and what <code>rollout back</code> does here, comes from the code.</p>
+<h2 id="a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines">A backup of the installation may lack the newest secrets, or fail, on several machines<a class="here" href="#a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines" aria-label="Link to: A backup of the installation may lack the newest secrets, or fail, on several machines">#</a></h2>
 <p>Only with several members. OpenBao keeps the secrets, and it is active on one member. The core leads on one member too, and that can be another one. That is normal after an upgrade or a restart. The backup takes the secrets from the OpenBao on the machine where the core leads.</p>
 <p><strong>When secrets are missing.</strong> It was seen when these three came together:</p>
 <ul>
@@ -73,6 +93,34 @@ kermanich backup list</code></pre><p class="skip">Not tested: only for an instal
 <li><strong>The way out:</strong> a backup from the member where both were together had them all too, while the port of another member was still closed one way. The four steps were done once from the first to the last, with the port open. Bringing the lead over was also done by hand, 6 of 6 times, in every direction, 11 to 12 seconds each. Starting the leading core anew instead: 14 times in a row, and the lead never came to the third member.</li>
 <li><strong>Not tried:</strong> an OpenBao that is behind for another reason, such as a slow network, or a member that was off for a long time. The backup takes what the OpenBao beside the core has.</li>
 </ul>
+<h2 id="two-installations-with-one-place-for-backups">Two installations with one place for backups<a class="here" href="#two-installations-with-one-place-for-backups" aria-label="Link to: Two installations with one place for backups">#</a></h2>
+<p><strong>When it happens.</strong> You restored an installation from its backups, the old one still runs, and then you gave the new one the same place with <code>kermanich backup setup</code>. This can happen in a drill. Both have the same name, so both write into the same folder, and the command does not warn you.</p>
+<p><strong>What it means.</strong> Each of the two takes everything in that folder for its own.</p>
+<ul>
+<li><strong>Backups go too early.</strong> Before each new backup the old ones are thinned out: the last two days and the 10 newest stay, then one a day for 35 days, then one a month for a year. It does not matter which of the two made them. So of a day that both worked on, only one backup is left in the end, and it can be the one of the drill.</li>
+<li><strong>A later restore can take the wrong one.</strong> Without <code>--backup</code> it takes the newest, whoever made it. Or it refuses and says <code>a clock was wrong once</code>, although no clock was wrong.</li>
+</ul>
+<p><strong>What you can do.</strong></p>
+<ul>
+<li><p><strong>Always give a restored installation a new place,</strong> such as another prefix in the same bucket.</p>
+</li>
+<li><p><strong>You have set up the old place already:</strong> do this at once on every member of the restored installation, first on the one that leads. The recovery key stays the same.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich backup setup --to &lt;new place&gt;</code></pre><p class="skip">Not tested: needs two installations with one place</p></div>
+<p>For a bucket add <code>--region</code>, <code>--endpoint</code> and <code>--credentials</code> as you did the first time.</p>
+</li>
+<li><p>Then look at what is left in the old place, on a member of the old installation: <code>kermanich backup list</code>. With the recovery key, <code>sudo kermanich backup check <var>&lt;name&gt;</var></code> says from which member and moment a backup is.</p>
+</li>
+<li><p>What was removed is gone, unless the bucket keeps old versions. If the login cannot delete, as <a href="../operate/backup.html#1-choose-a-place">we advise</a>, nothing was removed.</p>
+</li>
+<li><p><strong>Is the old installation gone for good?</strong> Then nothing is wrong with the old place.</p>
+</li>
+</ul>
+<p><strong>How sure this is.</strong> Read in the code. Nobody has run it with two installations.</p>
+<h2 id="the-first-role-stops-internal-names-and-cloud-accounts">The first role stops internal names and cloud accounts<a class="here" href="#the-first-role-stops-internal-names-and-cloud-accounts" aria-label="Link to: The first role stops internal names and cloud accounts">#</a></h2>
+<p><strong>What you see.</strong> You gave the first role with <code>kermanich role grant</code>, or the first share with <code>kermanich share</code>. After that programs do not find a name of a <code>Domain</code> any more, or nothing is changed in the account of a cloud, although <code>target.yaml</code> says <code>manage: true</code>.</p>
+<p><strong>When it happens.</strong> From the first role or share on, every namespace but <code>/</code> needs a share for each zone and each account that it uses, also for those that it had before. That is meant to keep teams apart, but no command warns you.</p>
+<p><strong>What you can do.</strong> Give the missing shares: <a href="../operate/people.html#before-the-first-role">Before the first role</a> has the commands, and what to do before you begin with roles. Nothing is deleted meanwhile.</p>
+<p><strong>How sure this is.</strong> Read in the code, and a test without machines shows that a name without a share is refused. That names and accounts which are in use stop was not run on machines.</p>
 <h2 id="a-program-that-writes-a-lot-is-ended-when-its-volumegroup-lies-on-a-file">A program that writes a lot is ended when its <code>volumeGroup</code> lies on a file<a class="here" href="#a-program-that-writes-a-lot-is-ended-when-its-volumegroup-lies-on-a-file" aria-label="Link to: A program that writes a lot is ended when its volumeGroup lies on a file">#</a></h2>
 <p><strong>What you see.</strong> <code>OutOfMemory</code>, although the program itself needs little memory. The copy starts again, or the file that it wrote is not complete.</p>
 <p><strong>When it happens.</strong> The <code>volumeGroup</code> of the machine lies on a file and not on a disk, as in a practice installation (<code>losetup</code>), and the program writes much more at once than its memory limit. In our guide a program with <code>64Mi</code> that wrote 1.6 GB did not get through in 2 of 2 runs. In the second one the log of the kernel shows that it was ended after 5 seconds; of the first one there is no such log. The cause is being looked at. With a disk of its own this did not happen in our <a href="changes.html#programs-that-write-a-lot-to-a-volume">tests on virtual machines</a>.</p>
@@ -130,6 +178,24 @@ systemctl start kermanich-node</code></pre></div>
 <p><strong>How sure this is.</strong> Seen on five virtual machines with this release, four times: the member was taken out while another one was off, and then nobody led for 90 seconds. <code>kermanich member alone</code> was refused while the core of the other member ran. After that core was stopped, the last one led within 8 seconds, the last order was there, and in the three runs where we tried it a new secret could be stored again.</p>
 <p>Secrets from before: in two runs on 23 December 2026 three of them could be read afterwards, by a program that had never run there. The last one was stored seconds before <code>retire</code>. In one of the two an encrypted volume opened after a restart of its machine, with what was on it. In both, the member that went on alone had joined 3 seconds before <code>retire</code> and not quite 3 minutes before <code>member alone</code>, and it had caught up.</p>
 <p>That all goes on by itself when <code>m1</code> comes back was shown only with simulated machines, 5 of 5 times.</p>
+<h2 id="kermanich-status-does-not-answer-after-the-machine-that-led-went-off"><code>kermanich status</code> does not answer after the machine that led went off<a class="here" href="#kermanich-status-does-not-answer-after-the-machine-that-led-went-off" aria-label="Link to: kermanich status does not answer after the machine that led went off">#</a></h2>
+<p><strong>What you see.</strong> <code>kermanich status</code> ends with <code>the core did not answer within 1.8 s</code>, again and again, and sends you to the log of <code>kermanich-core</code>. But that core runs: <code>kermanich member list</code> on the same machine answers.</p>
+<p><strong>When it happens.</strong> The machine that led is switched off, and nobody can take its place, because too few of the members are left, or because <a href="#two-members-are-up-and-nobody-leads">they do not know each other</a>. The core goes on trying to reach that machine, and <code>status</code> does not wait so long. It is not so every time.</p>
+<p><strong>What it means.</strong> This fault breaks nothing. Programs that run go on. But what is behind it is serious: nobody leads, so nothing can be changed, and nobody replaces a program that fails.</p>
+<p><strong>What you can do.</strong></p>
+<ul>
+<li><p>Look who is there. This answers on each member that still runs:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich member list</code></pre><p class="skip">Not tested: only for an installation in this state</p></div>
+<p>A member that is away says <code>silent for … s</code> or <code>not heard</code>.</p>
+</li>
+<li><p><strong>Bring a member back,</strong> best the one that led. When more than half of them see each other again, all goes on by itself, and <code>status</code> answers.</p>
+</li>
+<li><p>Only if they never come back: <a href="../operate/lost-members.html">Members are lost</a>. Read all of its steps before you begin.</p>
+</li>
+<li><p>You need not start the core anew because of this message.</p>
+</li>
+</ul>
+<p><strong>How sure this is.</strong> Seen on virtual machines with this release on 23 December 2026, in three of three runs. Two members ran, the one that had led was off, and nobody could lead. <code>status</code> failed on both of them in two runs, and on one of them in the third. <code>member list</code> answered each time.</p>
 <h2 id="a-member-that-was-taken-out-leads-on-without-a-vote">A member that was taken out leads on, without a vote<a class="here" href="#a-member-that-was-taken-out-leads-on-without-a-vote" aria-label="Link to: A member that was taken out leads on, without a vote">#</a></h2>
 <p><strong>What you see.</strong> <code>kermanich member list</code> still shows a member that you took out, and it leads. A machine that you make a member after that stays at <code>catches up</code> and never gets a vote.</p>
 <p><strong>When it happens.</strong> You take a member out with <code>kermanich member retire</code>, and the lead goes to exactly this one in the middle of it. Orders and answers go on, and nothing is lost. But the list shows more members than vote: of five only three do, so only <strong>one</strong> more may fail, and not two.</p>
@@ -144,6 +210,30 @@ kermanich member list</code></pre><p class="skip">Not tested: only for an instal
 <li><strong>With four members:</strong> the one without a vote led for a minute and took orders. After <code>member hand-over</code> another one led at once. The one before was still in the list, without a vote.</li>
 <li><strong>With five members, of which three voted:</strong> 3 seconds after <code>member hand-over</code> all five voted, also the one that had led without a vote. To take one out then was refused with <code>4 voting members would remain</code>.</li>
 <li><strong>Not tried on machines:</strong> to repeat <code>member retire</code> with four members, or after another member was added. That it works then comes from the code.</li>
+</ul>
+<h2 id="the-last-dev-database-of-a-namespace-is-not-deleted">The last <code>dev</code> database of a namespace is not deleted<a class="here" href="#the-last-dev-database-of-a-namespace-is-not-deleted" aria-label="Link to: The last dev database of a namespace is not deleted">#</a></h2>
+<p><strong>What you see.</strong> You took a <code>Postgres</code> with <code>class: dev</code> out of your files and signed for it. It stays at <code>retiring</code>, and <code>kermanich why</code> says <code>cannot find out how it is: error connecting to server</code> and <code>nothing to do: it is tried again</code>. <strong>The second sentence is wrong here:</strong> it does not end by itself. In our test it was still there after 10 minutes.</p>
+<p><strong>Nothing is lost by it.</strong> The server runs on, and what you wanted to delete is still there.</p>
+<p><strong>When it happens.</strong> All of this together:</p>
+<ul>
+<li>The installation has several machines, and <a href="../concepts/network.html">namespaces are closed for each other</a>. A new installation begins that way.</li>
+<li>The database runs on another machine than the core that leads.</li>
+<li>It is the last <code>dev</code> database of its namespace. With another one in the same namespace the deletion took 4 seconds.</li>
+</ul>
+<p><strong>What you can do.</strong> One of these two:</p>
+<ul>
+<li><strong>Put another small <code>Postgres</code> with <code>class: dev</code> into the same namespace</strong> and apply. Both use the same server, and the core reaches it again. The old database was gone after 56 seconds. But the new one has to stay: when you delete it as the last one, it can hang in the same way.</li>
+<li><strong>Let the machine of the database lead.</strong> This needs three members. With two, the command says <code>no other member could take over</code>.<ol>
+<li><code>kermanich get Service/pg18 -n <var>&lt;namespace&gt;</var></code> shows the machine in the table <code>copies</code>, under <code>NODE</code>. <code>kermanich member list</code> shows who leads, and all three have to say <code>up to date</code>.</li>
+<li>On the member that leads: <code>sudo kermanich member hand-over</code>. If the machine of the database leads now, you are done: the database was gone 1 second later.</li>
+<li>If another one leads, do not simply repeat it. The lead can go to and fro between the same two members. Stop the core on the member that neither leads nor has the database, hand over again, and start that core again: the commands are in <a href="#a-backup-of-the-installation-may-lack-the-newest-secrets-or-fail-on-several-machines">step 3 here</a>. Never stop two of the three cores.</li>
+</ol>
+</li>
+</ul>
+<p><strong>How sure this is.</strong> Seen on virtual machines with this release on 23 December 2026: the fault with two and with three members, and both ways out with three, once each. Not tried:</p>
+<ul>
+<li>The second database with only two members. That it works there too comes from the code.</li>
+<li>Step 3 together with such a database. It brought the lead to the right member in 6 of 6 tries for another reason.</li>
 </ul>
 <h2 id="a-volume-with-class-aws-waits-for-ever-on-the-first-machines">A <code>Volume</code> with <code>class: aws</code> waits for ever on the first machines<a class="here" href="#a-volume-with-class-aws-waits-for-ever-on-the-first-machines" aria-label="Link to: A Volume with class: aws waits for ever on the first machines">#</a></h2>
 <p><strong>What you see.</strong> The volume is not ready, and <code>kermanich why</code> says of each machine that it <code>has no label ec2-instance</code>.</p>

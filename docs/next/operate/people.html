@@ -28,18 +28,45 @@
 <tr><td data-of="Role"><div><code>operator</code></div></td><td data-of="May"><div>Drain machines, answer questions</div></td></tr>
 <tr><td data-of="Role"><div><code>owner</code></div></td><td data-of="May"><div>Give roles, run commands in programs</div></td></tr>
 </tbody></table>
-<p>A role counts in a namespace and everything below it.</p>
+<p>A role counts in a namespace and everything below it. <strong>Without <code>--namespace</code> it counts for the whole installation.</strong> Some things concern everybody, such as machines, alerts and <code>kermanich status</code>. They need a role for the whole installation: <a href="../reference/roles.html#by-role">Roles and rights</a>.</p>
 <p><strong>Destroying data is no role.</strong> It needs a <a href="approvals.html">signature</a> with a key, whatever role somebody has.</p>
 <div class="note">
-<p>The first role ends the rule that the whole group <code>kermanich</code> may do everything. So give yourself <code>owner</code> first.</p>
+<p>The first role ends the rule that the whole group <code>kermanich</code> may do everything. So give yourself <code>owner</code> first, for the whole installation: <code>kermanich role grant <var>&lt;you&gt;</var> owner</code>. <strong>But do the next part before that:</strong> the first role also takes names and cloud accounts away from namespaces that have no share.</p>
 </div>
+<h3 id="before-the-first-role">Before the first role<a class="here" href="#before-the-first-role" aria-label="Link to: Before the first role">#</a></h3>
+<p>Until there is a role or a share, every namespace may use every name in a <code>Domain</code> and every account of a cloud. <strong>The first role or the first share ends that for all namespaces but <code>/</code>.</strong> From then on each one needs a share for what it uses, <strong>also for what it has already</strong>. No command warns you. So do this first, on a member, as root:</p>
+<ol>
+<li><p>Look what is in use:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich get Domain -o yaml
+kermanich status aws</code></pre><p class="skip">Not tested: only before the first role in an installation that is in use</p></div>
+<p>The first one shows each name as <code>dnsName</code>, with its <code>namespace</code>. The second one shows each account with the folder of its target, and the <code>target.yaml</code> there names the namespace. Objects of a target can also be in other namespaces.</p>
+</li>
+<li><p>Write a line for each zone and for each account that a namespace uses. <code>--manage</code> belongs to those whose target has <code>manage: true</code>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich share zone example.com /shop
+kermanich share account 123456789012 /shop --manage</code></pre><p class="skip">Not tested: only before the first role in an installation that is in use</p></div>
+<p>A share counts for the namespace and everything below it. With <code>/</code> in place of <code>/shop</code> it counts for all, and then nothing changes for this zone or account.</p>
+</li>
+<li><p>Run all lines right after each other. The first one already limits all other namespaces, until their own line has run.</p>
+</li>
+<li><p>Compare with <code>kermanich share list</code>, and then give the first role.</p>
+</li>
+</ol>
+<p><strong>If you forgot it,</strong> nothing is deleted, and the missing share brings all back within some minutes. Until then:</p>
+<ul>
+<li><code>kermanich get Domain</code> says <code>this namespace has no share of the zone: kermanich share zone</code>. Programs inside get no answer for an internal name.</li>
+<li>The certificate of a public name with <code>class: aws</code> is not renewed.</li>
+<li>Nothing is changed in the account any more. <code>kermanich why</code> then says <code>this target only observes</code> and advises <code>manage: true</code>. <strong>That advice is wrong here:</strong> the share is missing.</li>
+<li><code>kermanich plan</code> and <code>kermanich apply</code> refuse such a target, and name the share that is missing.</li>
+</ul>
+<p>This is read in the code. It was not run on machines.</p>
 <h2 id="somebody-with-a-key">Somebody with a key<a class="here" href="#somebody-with-a-key" aria-label="Link to: Somebody with a key">#</a></h2>
 <p>On their computer:</p>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich key new</code></pre><p class="skip">Not tested: needs a second computer</p></div>
 <p>It prints the public half. On a member, as root:</p>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich key add ann <var>&lt;key&gt;</var>
-kermanich role grant ann operator</code></pre><p class="skip">Not tested: needs a second computer</p></div>
-<p><code>key add</code> prints what they need. On their computer: <code>kermanich key use <var>&lt;token&gt;</var></code>. From then on <code>kermanich status</code> works there.</p>
+kermanich role grant ann operator --namespace /shop</code></pre><p class="skip">Not tested: needs a second computer</p></div>
+<p><code>key add</code> prints what they need. On their computer: <code>kermanich key use <var>&lt;token&gt;</var></code>. From then on <code>kermanich get</code> shows there what is in <code>/shop</code>.</p>
+<p>Shall they drain machines and see <code>kermanich status</code> too? Then give the role without <code>--namespace</code>.</p>
 <h2 id="signing-in-with-your-provider">Signing in with your provider<a class="here" href="#signing-in-with-your-provider" aria-label="Link to: Signing in with your provider">#</a></h2>
 <p>With Google, Keycloak or another OpenID Connect provider, for <a href="console.html">the console</a> and for the command line. So far this was tested with a small provider of our own test, and with none of the real ones.</p>
 <p><strong>At the provider</strong> make a client for a web application with the scopes <code>openid</code>, <code>email</code> and <code>profile</code>. The address to come back to is <code>https://&lt;name of the console&gt;/signin</code>. Without a proxy in front of the console: <code>http://localhost:7600/signin</code>.</p>
@@ -63,7 +90,7 @@ kermanich person provider --issuer https://accounts.google.com --client <var>&lt
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich person list
 kermanich person accept <var>&lt;code&gt;</var> --as ann
 kermanich role grant ann developer --namespace /shop</code></pre><p class="skip">Not tested: needs a sign-in provider. A test of its own does this</p></div>
-<p>Google has no groups. With a provider that has them, add <code>--groups groups</code>, and then give a role to a whole group: <code>kermanich role grant group:ops operator</code>. Its people come in without <code>accept</code>.</p>
+<p>Google has no groups. With a provider that has them, add <code>--groups groups</code>, and then give a role to a whole group: <code>kermanich role grant group:ops operator --namespace /shop</code>. Its people come in without <code>accept</code>.</p>
 <p>On another computer they use <code>kermanich signin</code>, with the code from there at the console.</p>
 <p><strong>When somebody leaves:</strong> <code>kermanich person block ann</code> signs them out everywhere at once. Blocking them at the provider alone counts only when their session ends, after at most 12 hours. Look for their keys too: <code>kermanich key list</code>.</p>
 <h2 id="the-key-for-the-worst-day">The key for the worst day<a class="here" href="#the-key-for-the-worst-day" aria-label="Link to: The key for the worst day">#</a></h2>
