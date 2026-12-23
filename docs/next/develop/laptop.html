@@ -18,8 +18,12 @@
 <div class="in body"><details class="menu" open><summary>Try: all pages</summary><nav aria-label="Try"><ul><li><a href="../develop/laptop.html" aria-current="page">Try it on your own computer</a></li><li><a href="../try/first-service.html">First service on one server</a></li><li><a href="../try/lose-a-server.html">Survive the loss of a server</a></li><li><a href="../try/from-kubernetes.html">Coming from Kubernetes</a></li><li><a href="../try/from-terraform.html">Coming from Terraform</a></li></ul></nav></details>
 <main id="text">
 <article><h1 id="try-it-on-your-own-computer">Try it on your own computer</h1>
-<p class="lead">It is tested on Linux with a 64-bit Intel or AMD processor. <strong>On a Mac it is (planned):</strong> the code is there, but no virtual machine has run there yet. Until then use <a href="../try/first-service.html">one server</a>.</p>
+<div class="note">
+<p><strong>No release is published yet (planned)</strong>, so <code>kermanich dev up</code> has nothing to download, and as it stands below it ends with <code>this program is no release</code>. Until then <a href="https://github.com/kermanich/core#build-it-from-source">build the programs</a> on a computer with Linux. Then use <code>built/server-linux-amd64/kermanich</code> as the command <code>kermanich</code> on this page, and name the folder at the first start:</p>
 <p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<p><code>kermanich dev up shop/targets/laptop --from built/server-linux-amd64 --unsigned</code></p>
+</div>
+<p class="lead">It is tested on Linux with a 64-bit Intel or AMD processor. <strong>On a Mac it is (planned):</strong> the code is there, but no virtual machine has run there yet. Until then use <a href="../try/first-service.html">one server</a>.</p>
 <p><code>kermanich dev up</code> makes a whole installation in a small virtual machine on your computer. You use the same files and the same commands as on servers. Nothing in it can reach a real installation.</p>
 <nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-needs">What it needs</a></li><li><a href="#start">Start</a></li><li><a href="#work-on-your-files">Work on your files</a></li><li><a href="#let-the-browser-trust-it">Let the browser trust it</a></li><li><a href="#what-it-takes-and-how-to-get-it-back">What it takes, and how to get it back</a></li><li><a href="#what-is-different-from-servers">What is different from servers</a></li></ul></nav><h2 id="what-it-needs">What it needs<a class="here" href="#what-it-needs" aria-label="Link to: What it needs">#</a></h2>
 <table>

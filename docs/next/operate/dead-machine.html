@@ -95,6 +95,7 @@ kermanich answer <var>&lt;question&gt;</var>
 <p>If <code>m2</code> was a member of the store, add the new one as a member, as in <a href="../try/lose-a-server.html#2-add-the-second-server">Survive the loss of a server</a>, and then let the old one go.</p>
 <div class="note">
 <p><strong>Add first, retire then.</strong> The new member only listens at first and does not count, so it can break nothing. <code>retire</code> then exchanges the two in one step. The other way round is refused.</p>
+<p><strong>Take nobody out while another member that votes is <code>not heard</code> or <code>silent for … s</code></strong> in <code>kermanich member list</code>. All others have to be <code>up to date</code>, or it can end with <a href="../reference/known-faults.html#two-members-are-up-and-nobody-leads">an installation that nobody leads</a>. <strong>And wait at least a minute after the new member has joined.</strong> It counts for the secrets only some seconds later, and the list does not show that.</p>
 <p>Until that is done there is no reserve: <strong>if one of the two remaining members fails as well, nothing can be changed</strong> until one of the old ones is back. Programs go on running, but nobody replaces what fails. So do this step soon, and do not restart the other two meanwhile. If the new machine fails, nothing is lost.</p>
 </div>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member add m4</code></pre></div>
@@ -109,7 +110,7 @@ The code of this machine: <var>&lt;code4&gt;</var>
 …
 Ready</code></pre></div>
 <p><strong>Type this code on <code>m1</code></strong>, where the first command waits.</p>
-<p><code>retire</code> refuses as long as the new member has not caught up. Repeat it until it works:</p>
+<p>Wait at least a minute after <code>m4</code> has said <code>Ready</code>. <code>retire</code> refuses as long as the store of the new member has not caught up, but it does not look at the secrets. Repeat it until it works:</p>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member retire m2</code></pre><p class="until">Repeat it until it shows this. It may take 5 minutes.</p></div>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich member list</code></pre><p class="until">Repeat it until it shows this. It may take 2 minutes.</p></div>
 <div class="block out"><pre tabindex="0" aria-label="What it prints"><code>NAME  ROLE  STATE  ADDRESS  RELEASE

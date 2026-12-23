@@ -67,7 +67,7 @@ home: settled, …
 <p><strong>If it is dead</strong>, change it. The machine stays, with its programs and its volumes. It only becomes a member anew:</p>
 <ol>
 <li><strong>First another member.</strong> With only three, <code>retire</code> is refused, because two would remain. A machine that runs programs is enough: <code>kermanich member add m5</code> on a member, and on <code>m5</code> the command that it prints.</li>
-<li>When that one is <code>up to date</code> in <code>kermanich member list</code>: <code>kermanich member retire m3</code>.</li>
+<li>Wait at least a minute after <code>m5</code> has joined. Then look at <code>kermanich member list</code>: <code>m5</code> and every other member that stays have to say <code>up to date</code>. Take <code>m3</code> out only then: <code>kermanich member retire m3</code>. <a href="../reference/known-faults.html#two-members-are-up-and-nobody-leads">Why</a>.</li>
 <li>Mount the new, empty disk at <code>/var/lib/kermanich</code>.</li>
 <li><code>kermanich member add m3</code>, and on <code>m3</code> the command that it prints: <a href="../try/lose-a-server.html#2-add-the-second-server">as with any new member</a>. What is left of the old data is moved into a folder <code>before-…</code>.</li>
 </ol>

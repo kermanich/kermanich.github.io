@@ -29,6 +29,7 @@
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich uninstall</code></pre><p class="skip">Not tested: its test is e2e/release</p></div>
 <p>If it breaks off, run it again. It goes on where it was. What it did is in <code>/var/log/kermanich-uninstall.log</code>.</p>
 <nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#one-machine-of-several">One machine of several</a></li><li><a href="#the-last-machine">The last machine</a></li><li><a href="#when-it-refuses">When it refuses</a></li><li><a href="#what-stays">What stays</a></li></ul></nav><h2 id="one-machine-of-several">One machine of several<a class="here" href="#one-machine-of-several" aria-label="Link to: One machine of several">#</a></h2>
+<p>If <code>m2</code> is a member, look at <code>kermanich member list</code> first. Every other member has to say <code>up to date</code>, and if one of them has only just joined, wait at least a minute. <a href="../reference/known-faults.html#two-members-are-up-and-nobody-leads">Why</a>.</p>
 <p>The others have to let it go first. On another machine:</p>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich node drain m2 --why &quot;it goes away&quot;
 kermanich member retire m2
