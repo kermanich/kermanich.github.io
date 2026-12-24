@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>An image for machines that join by themselves · kermanich next</title>
+<meta name="description" content="A NodeGroup makes machines in EC2, and they join without a person. For that they need an image that has kermanich in it already. You make it once for each release.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html" aria-current="true">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>AWS: all pages</summary><nav aria-label="AWS"><ul><li><a href="../aws/from-empty.html">The first machines</a></li><li><a href="../aws/rights.html">Rights in the account</a></li><li><a href="../aws/public.html">The way in for your users</a></li><li><a href="../aws/image.html" aria-current="page">Machines that join by themselves</a></li><li><a href="../aws/costs.html">What it costs</a></li><li><a href="../aws/trouble.html">When something is wrong</a></li><li><a href="../aws/leave.html">Take everything away</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="an-image-for-machines-that-join-by-themselves">An image for machines that join by themselves</h1>
+<p class="lead">A <a href="../reference/kinds/NodeGroup.html">NodeGroup</a> makes machines in EC2, and they join without a person. For that they need an image that has kermanich in it already. You make it once for each release.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="note">
+<p><strong>No machine was ever started from such an image in a real account.</strong> <code>kermanich setup --image</code> ran on a virtual machine that then joined an installation as any other machine does, with a token. That machines of a group join by themselves was only tried with a simulated AWS. The commands of <code>aws</code> on this page were not run.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#1-a-machine-to-make-it-from">1. A machine to make it from</a></li><li><a href="#2-kermanich-on-it">2. kermanich on it</a></li><li><a href="#3-what-must-not-be-in-it">3. What must not be in it</a></li><li><a href="#4-the-image">4. The image</a></li><li><a href="#5-the-group">5. The group</a></li><li><a href="#when-a-machine-does-not-join">When a machine does not join</a></li><li><a href="#after-an-upgrade">After an upgrade</a></li></ul></nav><h2 id="what-you-need">What you need<a class="here" href="#what-you-need" aria-label="Link to: What you need">#</a></h2>
+<ul>
+<li>The <a href="from-empty.html">first machines</a> and the <a href="rights.html#2-let-it-change-things">rights to write</a>.</li>
+<li>From the first page: one of the <code>Subnets</code>, and the <code>SecurityGroup</code>.</li>
+<li>The programs of kermanich <strong>for the processor of the group</strong>, in a folder. <code>t4g</code>, <code>c7g</code> and others with a <code>g</code> are ARM. Take the same release that your members have.</li>
+</ul>
+<h2 id="1-a-machine-to-make-it-from">1. A machine to make it from<a class="here" href="#1-a-machine-to-make-it-from" aria-label="Link to: 1. A machine to make it from">#</a></h2>
+<p>On your computer. It costs less than 3 cents an hour, and goes again at the end.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>aws ec2 run-instances --instance-type t4g.small --key-name kermanich-prod \
+  --image-id resolve:ssm:/aws/service/debian/release/13/latest/arm64 \
+  --subnet-id <var>&lt;subnet&gt;</var> --security-group-ids <var>&lt;group&gt;</var> --associate-public-ip-address \
+  --metadata-options HttpTokens=required \
+  --query 'Instances[0].InstanceId' --output text
+aws ec2 describe-instances --instance-ids <var>&lt;instance&gt;</var> \
+  --query 'Reservations[0].Instances[0].PublicIpAddress' --output text
+scp -r kermanich admin@&lt;public address&gt;:
+ssh admin@&lt;public address&gt;</code></pre><p class="skip">Not tested: needs an account of AWS</p></div>
+<p>For Intel and AMD write <code>amd64</code> in place of <code>arm64</code>, and another type, such as <code>t3.small</code>.</p>
+<h2 id="2-kermanich-on-it">2. kermanich on it<a class="here" href="#2-kermanich-on-it" aria-label="Link to: 2. kermanich on it">#</a></h2>
+<p>On that machine:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich/kermanich setup --image --from kermanich</code></pre><p class="skip">Not tested: needs an account of AWS. A test does it on a virtual machine</p></div>
+<p>It installs the packages of Debian and the programs, and then stops. Nothing of kermanich runs there, and the machine has no name and no keys, because every copy of it would have the same ones. On a machine that belongs to an installation the command refuses.</p>
+<p>If the folder is a release, its signature is checked first. Programs that you built yourself have none, and the command says so.</p>
+<h2 id="3-what-must-not-be-in-it">3. What must not be in it<a class="here" href="#3-what-must-not-be-in-it" aria-label="Link to: 3. What must not be in it">#</a></h2>
+<p>Still on that machine. Put in the public key of the user who runs <code>kermanich upgrade</code> on your member, or no later upgrade can reach these machines. It takes the place of yours:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>rm -r kermanich
+echo '&lt;public key of the member&gt;' &gt; ~/.ssh/authorized_keys
+sudo cloud-init clean --logs --machine-id
+exit</code></pre><p class="skip">Not tested: needs an account of AWS</p></div>
+<p><code>cloud-init clean</code> takes away what this machine got at its first start, also its ID, which every copy would have otherwise. Do not start this machine again before the image is made.</p>
+<p><strong>Put no password and no token into it.</strong> Whoever can use the image can read everything in it.</p>
+<h2 id="4-the-image">4. The image<a class="here" href="#4-the-image" aria-label="Link to: 4. The image">#</a></h2>
+<p>On your computer:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>aws ec2 create-image --instance-id <var>&lt;instance&gt;</var> --name kermanich-1 --query ImageId --output text
+aws ec2 wait image-available --image-ids <var>&lt;image&gt;</var>
+aws ec2 terminate-instances --instance-ids <var>&lt;instance&gt;</var></code></pre><p class="skip">Not tested: needs an account of AWS</p></div>
+<p>It takes some minutes. If <code>wait</code> gives up, run it again. An image costs about 5 cents a month for each GiB that is used.</p>
+<h2 id="5-the-group">5. The group<a class="here" href="#5-the-group" aria-label="Link to: 5. The group">#</a></h2>
+<p>In the folder of your target, such as <code>targets/prod</code>:</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: NodeGroup
+name: workers
+spec:
+  class: aws
+  machines: 2
+  aws:
+    type: t4g.small
+    image: ami-0123456789abcdef0
+    subnet: subnet-0123456789abcdef0
+    securityGroups: [sg-0123456789abcdef0]
+    role: workers</code></pre></div>
+<p><code>role</code> is the name of a role without any rights. AWS vouches with it for each machine, and so it can join without a person.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich cloud connect aws --account 123456789012 --region eu-central-1 \
+  --write --from targets/prod
+kermanich plan targets/prod
+kermanich apply targets/prod
+kermanich node list</code></pre><p class="skip">Not tested: needs an account of AWS</p></div>
+<p>The first command prints another one for you and your login, because a role for machines is a new right.</p>
+<h2 id="when-a-machine-does-not-join">When a machine does not join<a class="here" href="#when-a-machine-does-not-join" aria-label="Link to: When a machine does not join">#</a></h2>
+<p><code>kermanich status</code> says why, if the machine has asked. If it has not, look on the machine itself: <code>/var/log/cloud-init-output.log</code> has what its first start said, and <code>journalctl -u kermanich-node</code> what the agent hears. Usual reasons:</p>
+<ul>
+<li>The security group does not let the machines reach each other on <a href="../reference/ports.html">these ports</a>.</li>
+<li>The group is in a network from which the members cannot be reached. Machines behind a NAT gateway do not reach members in another network.</li>
+<li>The image is for the other processor, or it is <a href="#after-an-upgrade">two releases older</a> than the members.</li>
+</ul>
+<h2 id="after-an-upgrade">After an upgrade<a class="here" href="#after-an-upgrade" aria-label="Link to: After an upgrade">#</a></h2>
+<ul>
+<li><strong>The machines that are there</strong> get the new release from <code>kermanich upgrade --user admin</code>, as all others do.</li>
+<li><strong>New machines come from the image.</strong> An image that is one release older than the members still works. One that is two releases older does not: the members refuse such a machine, and its journal says so. So make a new image after each upgrade, and write its ID into the file. That changes nothing about the machines that are there.</li>
+<li><strong>Take the old image away</strong> when no file names it any more: <code>aws ec2 deregister-image</code>, and <code>aws ec2 delete-snapshot</code> for its disk. As long as it lies there it costs money.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../aws/public.html"><span>Before</span> The way in for your users</a><a href="../aws/costs.html"><span>Next</span> What it costs</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/aws/image.md">Source of this page</a></span></div></footer>
+</body></html>

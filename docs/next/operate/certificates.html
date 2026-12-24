@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
 <title>Names and certificates · kermanich next</title>
-<meta name="description" content="How a name leads to your service, and what is missing for a certificate that browsers trust.">
+<meta name="description" content="How a name leads to your service, and how it gets a certificate that browsers trust.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <script src="../docs.js" defer data-up="../" data-version="next"></script>
@@ -15,25 +15,152 @@
 <header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
 <nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
 <div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
-<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html" aria-current="page">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html" aria-current="page">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/volume-backup.html">Backup of volumes</a></li><li><a href="../operate/backup-server.html">A backup server of your own</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/certificate.html">A certificate is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/volume-taken.html">Another machine took a disk</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/volume-backup-behind.html">No new backups of a volume</a></li><li><a href="../alerts/volume-backup-unproven.html">Nobody knows whether a backup of a volume can come back</a></li><li><a href="../alerts/backup-data.html">The backup of a database or volume does not work</a></li><li><a href="../alerts/backup-test.html">A backup did not pass its test</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
 <main id="text">
 <article><h1 id="names-and-certificates">Names and certificates</h1>
-<p class="lead">How a name leads to your service, and what is missing for a certificate that browsers trust.</p>
-<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-name">The name</a></li><li><a href="#the-certificate">The certificate</a></li><li><a href="#names-inside">Names inside</a></li><li><a href="#between-programs">Between programs</a></li></ul></nav><h2 id="the-name">The name<a class="here" href="#the-name" aria-label="Link to: The name">#</a></h2>
-<p>In your DNS, let the name of the service point to the <a href="addresses.html">addresses for your users</a>. On your own servers kermanich does not write into your DNS (planned).</p>
+<p class="lead">How a name leads to your service, and how it gets a certificate that browsers trust.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-name">The name</a></li><li><a href="#a-certificate-for-everybody">A certificate for everybody</a></li><li><a href="#wildcards-and-names-that-nobody-reaches-from-outside">Wildcards, and names that nobody reaches from outside</a></li><li><a href="#a-certificate-that-you-already-have">A certificate that you already have</a></li><li><a href="#a-certificate-for-your-own-people">A certificate for your own people</a></li><li><a href="#something-of-yours-in-front">Something of yours in front</a></li><li><a href="#names-inside">Names inside</a></li><li><a href="#between-programs">Between programs</a></li></ul></nav><h2 id="the-name">The name<a class="here" href="#the-name" aria-label="Link to: The name">#</a></h2>
+<p>In your DNS, let the name of the service point to the <a href="addresses.html">addresses for your users</a>. On your own servers kermanich does not write such records into your DNS (planned).</p>
 <p>Then a <a href="../reference/kinds/Route.html">Route</a> says which service answers:</p>
 <div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Route
 name: shop
 spec:
   hosts: [shop.example.com]
   to: Service/shop</code></pre></div>
-<h2 id="the-certificate">The certificate<a class="here" href="#the-certificate" aria-label="Link to: The certificate">#</a></h2>
+<h2 id="a-certificate-for-everybody">A certificate for everybody<a class="here" href="#a-certificate-for-everybody" aria-label="Link to: A certificate for everybody">#</a></h2>
+<p>A service such as Let's Encrypt signs it. It asks your machines on port 80 whether the name leads to them, so that is what it needs:</p>
+<ul>
+<li>The name leads to your machines in the DNS that everybody uses. If it has an IPv6 address too, that one as well.</li>
+<li><strong>Port 80 is open to the world.</strong> If that cannot be, take the <a href="#wildcards-and-names-that-nobody-reaches-from-outside">way through your DNS</a>.</li>
+<li>The machines with the core reach the service with HTTPS.</li>
+</ul>
+<p>Read the terms of the service first. <code>agreeToTerms: true</code> says that you accept them. kermanich never does that for you.</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Authority
+name: letsencrypt
+spec:
+  acme:
+    directory: https://acme-v02.api.letsencrypt.org/directory
+    rehearse: https://acme-staging-v02.api.letsencrypt.org/directory
+    agreeToTerms: true
+---
+kind: Domain
+name: shop
+spec:
+  dnsName: shop.example.com
+  visibility: public
+  to: Entry/public
+  certificate:
+    from: acme
+    authority: Authority/letsencrypt</code></pre></div>
+<p><code>kermanich why Domain/shop</code> says how far it is. The <code>Route</code> takes the certificate by itself, and only machines that take callers for the name get its key.</p>
+<ul>
+<li><strong><code>rehearse</code> is the test service.</strong> A new name is tried there first, because the real one refuses a name for some time after a few mistakes.</li>
+<li><strong>Any service that speaks ACME will do,</strong> also one of your company. If its own web page has a certificate of the company, put the root as the file <code>root.pem</code> into a <code>Config</code> and name it in <code>trust</code>.</li>
+<li><strong>Renewal goes by itself,</strong> when about a third of the life is left. If that fails, the old certificate stays in use, and you get an <a href="../alerts/certificate.html">alert</a> weeks before the end.</li>
+<li><strong>Few requests:</strong> at most 3 certificates for a name in 7 days, and 10 orders in an hour at one service. With 100 new names the last one waits for about 10 hours.</li>
+<li><strong>Every namespace can order one for any name that leads to your installation,</strong> until somebody has a role or there is a first share. From then on each namespace but <code>/</code> needs a share for all its names, also for those that it has already: <code>kermanich share zone example.com /shop</code>. <a href="people.html#before-the-first-role">Before the first role</a></li>
+<li>One name for each <code>Domain</code>. A wildcard such as <code>*.example.com</code> needs the way through your DNS.</li>
+</ul>
 <div class="note">
-<p><strong>On your own servers there is no certificate that browsers trust yet (planned).</strong> Each machine signs its own, with an authority of its own that nobody else knows. A browser warns.</p>
+<p>Tested against a simulated service in our own tests. No real one was asked yet.</p>
 </div>
-<p>Until then there are two ways:</p>
-<p><strong>A proxy or load balancer of yours in front.</strong> It has the certificate for your users and calls the machines. If it calls them with plain HTTP, set <code>http: serve</code> in the <code>Route</code>, or it gets a redirect to HTTPS. That way is then not encrypted, so it belongs into a network of its own.</p>
-<p><strong>For your own people only</strong>, let their computers trust the authorities of the machines: <code>/var/lib/kermanich-node/edge-ca.pem</code> on each one. Each machine has another one. That is fine for a test, and too much work for more.</p>
+<h2 id="wildcards-and-names-that-nobody-reaches-from-outside">Wildcards, and names that nobody reaches from outside<a class="here" href="#wildcards-and-names-that-nobody-reaches-from-outside" aria-label="Link to: Wildcards, and names that nobody reaches from outside">#</a></h2>
+<p>Here the service looks for a record in your DNS, and nobody has to reach your machines. kermanich writes this record and takes it away again. That works with a name server of yours that takes signed changes (RFC 2136), as BIND, Knot and PowerDNS do, and with Cloudflare. For names in AWS there is Route 53, through <a href="../aws/public.html">the way in of AWS</a>. Other DNS services: (planned).</p>
+<h3 id="with-a-name-server-of-yours">With a name server of yours<a class="here" href="#with-a-name-server-of-yours" aria-label="Link to: With a name server of yours">#</a></h3>
+<p>Make a key on the name server that may write this one record and nothing else. For BIND:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>tsig-keygen -a hmac-sha256 kermanich-proof</code></pre><p class="skip">Not tested: runs on your name server</p></div>
+<p>Put what it prints into the configuration of the server, and this into the part of the zone:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>update-policy { grant kermanich-proof name _acme-challenge.example.com. TXT; };</code></pre></div>
+<p>Then name the zone, and use it in the <code>Domain</code>:</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Secret
+name: dns-key
+spec:
+  source: {import: {keys: [key]}}
+  access: [{to: Zone/example}]
+---
+kind: Zone
+name: example
+spec:
+  dnsName: example.com
+  rfc2136:
+    server: 192.0.2.53:53
+    key: kermanich-proof
+    secret: Secret/dns-key
+---
+kind: Domain
+name: all
+spec:
+  dnsName: &quot;*.example.com&quot;
+  visibility: public
+  to: Entry/public
+  certificate:
+    from: acme
+    authority: Authority/letsencrypt
+    zone: Zone/example</code></pre></div>
+<p><code>kermanich secret set Secret/dns-key --key key</code> asks for the value, which is the text after <code>secret</code> in what <code>tsig-keygen</code> printed.</p>
+<p>Only the program that keeps the secrets has the key. The core gives it the finished message and gets back the signature.</p>
+<h3 id="with-cloudflare">With Cloudflare<a class="here" href="#with-cloudflare" aria-label="Link to: With Cloudflare">#</a></h3>
+<p>Make an API token there with the right <code>Zone / DNS / Edit</code> for this one zone and nothing else. The ID of the zone stands on its page.</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Secret
+name: dns-token
+spec:
+  source: {import: {keys: [token]}}
+  access: [{to: Zone/example}]
+---
+kind: Zone
+name: example
+spec:
+  dnsName: example.com
+  cloudflare:
+    zone: 0123456789abcdef0123456789abcdef
+    token: Secret/dns-token</code></pre></div>
+<p><code>kermanich secret set Secret/dns-token --key token</code> asks for the value. The <code>Domain</code> is the same as above.</p>
+<p>The core that leads has the token in memory for each call. Whoever steals it can change the whole zone, because Cloudflare has no right for single records. So here a zone for proofs only is worth it. The key of a whole account is refused.</p>
+<h3 id="what-holds-for-both">What holds for both<a class="here" href="#what-holds-for-both" aria-label="Link to: What holds for both">#</a></h3>
+<ul>
+<li><strong>The machines with the core reach</strong> all name servers of the zone on TCP port 53. The service is asked only when each of them has the record.</li>
+<li><strong>A wildcard is good for one more part:</strong> <code>*.example.com</code> serves <code>a.example.com</code>, not <code>a.b.example.com</code> and not <code>example.com</code>. A name with a <code>Domain</code> of its own uses its own certificate.</li>
+<li><strong>A zone for proofs only</strong> is the safest. Let <code>_acme-challenge.shop.example.com</code> be a <code>CNAME</code> to a name in such a zone, and name that zone in <code>zone</code>. kermanich follows the <code>CNAME</code>.</li>
+<li>Clocks: a name server of yours refuses a change if its clock and ours are more than 5 minutes apart.</li>
+</ul>
+<div class="note">
+<p>Tested against a simulated name server that checks the signatures, and a simulated Cloudflare. No real one was asked yet.</p>
+</div>
+<h2 id="a-certificate-that-you-already-have">A certificate that you already have<a class="here" href="#a-certificate-that-you-already-have" aria-label="Link to: A certificate that you already have">#</a></h2>
+<p>From a shop for certificates, or from the authority of your company. Two files: <code>tls.crt</code> with the certificate first and then the one that signed it, and <code>tls.key</code> with its key.</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Secret
+name: shop-tls
+spec:
+  source: {import: {keys: [tls.crt, tls.key]}}
+  access: [{to: Domain/shop}]
+---
+kind: Domain
+name: shop
+spec:
+  dnsName: shop.example.com
+  visibility: public
+  to: Entry/public
+  certificate: {from: secret, secret: Secret/shop-tls}</code></pre></div>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich secret set Secret/shop-tls --file tls.crt=shop.crt --file tls.key=shop.key</code></pre><p class="skip">Not tested: needs a certificate of yours</p></div>
+<p>Both are checked before a machine gets them: does the key belong to the certificate, is it for this name, is it still good? If not, <code>kermanich why Domain/shop</code> says what is wrong, and the one before stays in use.</p>
+<ul>
+<li>Nobody renews it for you. An <a href="../alerts/certificate.html">alert</a> tells you 30 days before the end. Then set the new files in the same way.</li>
+<li>One Secret can serve several <code>Domain</code> objects, for example with a certificate for <code>*.example.com</code>. Each of them has to stand in <code>access</code>.</li>
+</ul>
+<h2 id="a-certificate-for-your-own-people">A certificate for your own people<a class="here" href="#a-certificate-for-your-own-people" aria-label="Link to: A certificate for your own people">#</a></h2>
+<p>Without a <code>Domain</code> the installation signs the certificate itself. Browsers trust it after a person has installed one root, once for all names and machines:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich authority
+kermanich authority root &gt; root.pem</code></pre><p class="skip">Not tested: the guide for a web service runs the second one</p></div>
+<p><code>root.pem</code> is no secret. Compare the SHA-256 that <code>kermanich authority</code> shows before you install it.</p>
+<ul>
+<li><strong>After an upgrade from a version where each machine had its own root,</strong> there is none before <code>kermanich upgrade finish</code>, and then it signs nothing until you say so: <a href="upgrade.html#if-you-have-installed-the-root-of-a-machine">Upgrade</a>.</li>
+<li><strong>Limit it, if you can.</strong> Whoever takes over the core can sign any name with it. <code>kermanich authority new --only example.com</code> makes one that counts only for that name and those below it. Let people install it, then <code>kermanich authority use 2</code>. For names outside of it each machine signs again with a root of its own, which nobody has installed.</li>
+<li><strong>If it cannot be renewed,</strong> you get an <a href="../alerts/certificate.html">alert</a> weeks before the end. An hour before the end each machine signs its own, so that nobody gets a certificate that is over.</li>
+<li><strong>An old one</strong> stays in the list and signs nothing. Taking it away for good: (planned).</li>
+</ul>
+<h2 id="something-of-yours-in-front">Something of yours in front<a class="here" href="#something-of-yours-in-front" aria-label="Link to: Something of yours in front">#</a></h2>
+<p>A proxy or load balancer of yours can have the certificate and call the machines. If it calls them with plain HTTP, set <code>http: serve</code> in the <code>Route</code>, or it gets a redirect to HTTPS. That way is then not encrypted, so it belongs into a network of its own.</p>
 <h2 id="names-inside">Names inside<a class="here" href="#names-inside" aria-label="Link to: Names inside">#</a></h2>
 <p>Programs find each other without any of this: the name of a <code>Service</code> that stands in <code>uses</code> works at once. A <a href="../reference/kinds/Domain.html">Domain</a> without a class gives a service one more name that only programs inside know.</p>
 <h2 id="between-programs">Between programs<a class="here" href="#between-programs" aria-label="Link to: Between programs">#</a></h2>

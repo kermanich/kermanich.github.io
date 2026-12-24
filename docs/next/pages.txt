@@ -30,6 +30,7 @@ develop/broken
 develop/from-compose
 develop/packages
 develop/ci
+develop/test
 operate/get
 operate/offline
 operate/verify
@@ -42,6 +43,8 @@ operate/certificates
 operate/people
 operate/console
 operate/backup
+operate/volume-backup
+operate/backup-server
 operate/care
 operate/go-live
 operate/limits
@@ -65,6 +68,7 @@ alerts/machine-power
 alerts/question
 alerts/not-ready
 alerts/renewal
+alerts/certificate
 alerts/own-rule
 alerts/own-rule-blind
 alerts/disk-full
@@ -72,6 +76,7 @@ alerts/volumes-full
 alerts/memory
 alerts/disk-failing
 alerts/disk-silent
+alerts/volume-taken
 alerts/heat
 alerts/port-down
 alerts/address-nowhere
@@ -86,6 +91,10 @@ alerts/updates-alone
 alerts/ups-battery
 alerts/ups-silent
 alerts/backup
+alerts/volume-backup-behind
+alerts/volume-backup-unproven
+alerts/backup-data
+alerts/backup-test
 alerts/receiver
 security/model
 security/hardening
@@ -93,6 +102,7 @@ security/report
 aws/from-empty
 aws/rights
 aws/public
+aws/image
 aws/costs
 aws/trouble
 aws/leave
@@ -108,10 +118,12 @@ reference/numbers
 reference/limits
 reference/versions
 reference/changes
+reference/env-serve
 reference/aws-types
 reference/engines
 reference/kinds/index
 reference/kinds/Alert
+reference/kinds/Authority
 reference/kinds/Bucket
 reference/kinds/Config
 reference/kinds/Domain
@@ -129,9 +141,11 @@ reference/kinds/Service
 reference/kinds/StatefulService
 reference/kinds/TargetSet
 reference/kinds/Telemetry
+reference/kinds/TestPool
 reference/kinds/Upkeep
 reference/kinds/Volume
 reference/kinds/Workflow
+reference/kinds/Zone
 reference/kinds/Check
 reference/kinds/Pod
 reference/kinds/Step

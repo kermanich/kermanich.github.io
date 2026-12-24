@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
 <title>Try it on your own computer · kermanich next</title>
-<meta name="description" content="It is tested on Linux with a 64-bit Intel or AMD processor. On a Mac it is (planned): the code is there, but no virtual machine has run there yet. Until then use one server.">
+<meta name="description" content="kermanich dev up makes a whole installation in a small virtual machine on your computer. You use the same files and the same commands as on servers. Nothing in it can reach a real installation.">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <script src="../docs.js" defer data-up="../" data-version="next"></script>
@@ -22,9 +22,10 @@
 <p><strong>No release is published yet (planned)</strong>, so <code>kermanich dev up</code> has nothing to download, and as it stands below it ends with <code>this program is no release</code>. Until then <a href="https://github.com/kermanich/core#build-it-from-source">build the programs</a> on a computer with Linux. Then use <code>built/server-linux-amd64/kermanich</code> as the command <code>kermanich</code> on this page, and name the folder at the first start:</p>
 <p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
 <p><code>kermanich dev up shop/targets/laptop --from built/server-linux-amd64 --unsigned</code></p>
+<p>A Mac with an Apple processor needs the folder <code>server-linux-arm64</code>, built on Linux with such a processor, and <a href="https://github.com/kermanich/core#build-it-from-source">the program for a Mac</a> beside it.</p>
+<p>It is tested on Linux with a 64-bit Intel or AMD processor. On a Mac it ran once, on 22 December 2026, with an Apple processor and one version of macOS; going to sleep and waking up ran the day after. Not tried there: <code>kermanich dev trust</code>, <code>--image</code>, that <code>http</code> leads to <code>https</code>, an older macOS, and an Intel processor.</p>
 </div>
-<p class="lead">It is tested on Linux with a 64-bit Intel or AMD processor. <strong>On a Mac it is (planned):</strong> the code is there, but no virtual machine has run there yet. Until then use <a href="../try/first-service.html">one server</a>.</p>
-<p><code>kermanich dev up</code> makes a whole installation in a small virtual machine on your computer. You use the same files and the same commands as on servers. Nothing in it can reach a real installation.</p>
+<p class="lead"><code>kermanich dev up</code> makes a whole installation in a small virtual machine on your computer. You use the same files and the same commands as on servers. Nothing in it can reach a real installation.</p>
 <nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-needs">What it needs</a></li><li><a href="#start">Start</a></li><li><a href="#work-on-your-files">Work on your files</a></li><li><a href="#let-the-browser-trust-it">Let the browser trust it</a></li><li><a href="#what-it-takes-and-how-to-get-it-back">What it takes, and how to get it back</a></li><li><a href="#what-is-different-from-servers">What is different from servers</a></li></ul></nav><h2 id="what-it-needs">What it needs<a class="here" href="#what-it-needs" aria-label="Link to: What it needs">#</a></h2>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Linux</th><th scope="col">Mac</th></tr></thead><tbody>
@@ -38,7 +39,7 @@
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich init shop --starter service --installation laptop --name shop --host shop.localhost
 kermanich dev up shop/targets/laptop</code></pre><p class="skip">Not tested: needs a computer with KVM. A test of its own does this</p></div>
 <p>The first start downloads Debian (about 220 MB) and more, and installs everything. After the download of Debian it took about two minutes on our test computer, and each start after that about ten seconds. The VM then takes about 4 GB of your disk. <code>installation:</code> in the <code>target.yaml</code> gives the name. Names that end with <code>.localhost</code> lead to your own computer in every browser, so the service is at <code>https://shop.localhost</code>.</p>
-<p><code>kermanich dev status</code> says at which ports it answers. On Linux an ordinary user may not have 80 and 443, so it takes 8080 and 8443, and tells you how to change that. Then open <code>https://shop.localhost:8443</code> itself, because a redirect from http leads to port 443.</p>
+<p><code>kermanich dev status</code> says at which ports it answers. On Linux an ordinary user may not have 80 and 443, so it takes 8080 and 8443, and tells you how to change that. Until then the service is at <code>https://shop.localhost:8443</code>, and <code>http://shop.localhost:8080</code> leads there.</p>
 <h2 id="work-on-your-files">Work on your files<a class="here" href="#work-on-your-files" aria-label="Link to: Work on your files">#</a></h2>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich dev up shop/targets/laptop --follow</code></pre><p class="skip">Not tested: needs a computer with KVM. A test of its own does this</p></div>
 <p>It applies the files again after each change. A mistake is shown with its file and line, and what runs goes on.</p>

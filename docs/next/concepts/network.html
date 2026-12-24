@@ -55,6 +55,7 @@
 <p><strong>A new installation is closed.</strong> A connection needs a reason in your files:</p>
 <ul>
 <li><strong><code>uses</code></strong> in the program that calls. It opens exactly that way, and nothing back.</li>
+<li><strong><code>backup.to</code></strong> of a database: its own programs may reach that port of that backup server, and nothing else outside.</li>
 <li><strong>A <a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></strong> for everything else, such as a way to the outside. Each line has a <code>why</code>.</li>
 </ul>
 <div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: NetworkPolicy

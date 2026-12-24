@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>What a test library says · kermanich next</title>
+<meta name="description" content="kermanich env serve gives environments to one test process. The library starts it, writes questions to its input and reads answers from its output. Each is one line of JSON. This page is for whoever writes a library in another language.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../reference/commands.html">Commands</a></li><li><a href="../reference/exit-codes.html">Exit codes</a></li><li><a href="../reference/faults.html">Faults by name</a></li><li><a href="../reference/known-faults.html">Known faults</a></li><li><a href="../reference/settings.html">Setting files</a></li><li><a href="../reference/ports.html">Ports and addresses</a></li><li><a href="../reference/roles.html">Roles and rights</a></li><li><a href="../reference/audit.html">History and audit log</a></li><li><a href="../reference/numbers.html">Numbers</a></li><li><a href="../reference/limits.html">Limits</a></li><li><a href="../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../reference/changes.html">What changes when you apply again</a></li><li><a href="../reference/env-serve.html" aria-current="page">What a test library says</a></li><li><a href="../reference/aws-types.html">Types of AWS</a></li><li><a href="../reference/engines.html">The protocol for engines</a></li><li><a href="../reference/kinds/index.html">Kinds</a><ul><li><a href="../reference/kinds/Alert.html">Alert</a></li><li><a href="../reference/kinds/Authority.html">Authority</a></li><li><a href="../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../reference/kinds/Config.html">Config</a></li><li><a href="../reference/kinds/Domain.html">Domain</a></li><li><a href="../reference/kinds/Entry.html">Entry</a></li><li><a href="../reference/kinds/Identity.html">Identity</a></li><li><a href="../reference/kinds/Job.html">Job</a></li><li><a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../reference/kinds/Route.html">Route</a></li><li><a href="../reference/kinds/Secret.html">Secret</a></li><li><a href="../reference/kinds/Service.html">Service</a></li><li><a href="../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../reference/kinds/TestPool.html">TestPool</a></li><li><a href="../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../reference/kinds/Volume.html">Volume</a></li><li><a href="../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../reference/kinds/Zone.html">Zone</a></li><li><a href="../reference/kinds/Check.html">Check</a></li><li><a href="../reference/kinds/Pod.html">Pod</a></li><li><a href="../reference/kinds/Step.html">Step</a></li><li><a href="../reference/kinds/Uses.html">Uses</a></li><li><a href="../reference/kinds/End.html">End</a></li><li><a href="../reference/kinds/Target.html">Target</a></li><li><a href="../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="what-a-test-library-says">What a test library says</h1>
+<p class="lead"><code>kermanich env serve</code> gives <a href="../develop/test.html">environments</a> to one test process. The library starts it, writes questions to its input and reads answers from its output. Each is one line of JSON. This page is for whoever writes a library in another language.</p>
+<p><strong>The pipe is the claim.</strong> When the input ends, everything that was taken is given back, and the program ends. So a test that is killed leaves nothing behind.</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>&gt; {&quot;id&quot;: 1, &quot;call&quot;: &quot;hello&quot;}
+&lt; {&quot;id&quot;: 1, &quot;is&quot;: {&quot;protocol&quot;: 1, &quot;version&quot;: &quot;0.1.0&quot;}}
+&gt; {&quot;id&quot;: 2, &quot;call&quot;: &quot;take&quot;, &quot;pool&quot;: &quot;shop&quot;, &quot;wait&quot;: &quot;10m&quot;}
+&lt; {&quot;id&quot;: 2, &quot;is&quot;: {&quot;env&quot;: &quot;/test/shop-1&quot;, &quot;name&quot;: &quot;shop-1&quot;, &quot;commit&quot;: &quot;4f1c…&quot;}}
+&gt; {&quot;id&quot;: 3, &quot;call&quot;: &quot;patch&quot;, &quot;env&quot;: &quot;/test/shop-1&quot;, &quot;object&quot;: &quot;Service/web&quot;, &quot;set&quot;: {&quot;copies&quot;: 0.5}}
+&lt; {&quot;id&quot;: 3, &quot;error&quot;: {&quot;code&quot;: &quot;BadSpec&quot;, &quot;text&quot;: &quot;…&quot;, &quot;fix&quot;: &quot;…&quot;}}</code></pre></div>
+<ul>
+<li><code>id</code> is a number that you choose. <strong>Answers come in any order</strong>, because a question that waits does not hold up the others.</li>
+<li>An answer has <code>is</code> or <code>error</code>. <code>code</code> stays the same between releases, <code>text</code> is for people, and <code>fix</code> says what to do. It may be empty.</li>
+<li>Ask <code>hello</code> first. Another <code>protocol</code> than 1 means that library and program do not fit.</li>
+<li>What the program writes to its error output is for the person who runs the test.</li>
+</ul>
+<table>
+<thead><tr><th scope="col"><code>call</code></th><th scope="col">Fields</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td data-of="call"><div><code>hello</code></div></td><td data-of="Fields"><div></div></td><td data-of="Answer"><div><code>protocol</code>, <code>version</code></div></td></tr>
+<tr><td data-of="call"><div><code>take</code></div></td><td data-of="Fields"><div><code>pool</code>, <code>namespace</code> if its name is not unique, <code>wait</code></div></td><td data-of="Answer"><div><code>env</code>, <code>name</code>, <code>commit</code></div></td></tr>
+<tr><td data-of="call"><div><code>patch</code></div></td><td data-of="Fields"><div><code>env</code>, <code>object</code>, <code>set</code>: paths as in <code>kermanich patch</code> with their new values, <code>null</code> takes a field away. <code>wait</code> until it serves</div></td><td data-of="Answer"><div>empty</div></td></tr>
+<tr><td data-of="call"><div><code>address</code></div></td><td data-of="Fields"><div><code>env</code>, <code>object</code>, <code>port</code> if it has several</div></td><td data-of="Answer"><div><code>host</code>, <code>port</code></div></td></tr>
+<tr><td data-of="call"><div><code>secret</code></div></td><td data-of="Fields"><div><code>env</code>, <code>object</code>, <code>key</code></div></td><td data-of="Answer"><div><code>value</code></div></td></tr>
+<tr><td data-of="call"><div><code>logs</code></div></td><td data-of="Fields"><div><code>env</code>, <code>object</code>, <code>lines</code></div></td><td data-of="Answer"><div><code>text</code></div></td></tr>
+<tr><td data-of="call"><div><code>reset</code></div></td><td data-of="Fields"><div><code>env</code>, <code>wait</code> until it can be used again</div></td><td data-of="Answer"><div>empty</div></td></tr>
+<tr><td data-of="call"><div><code>give</code></div></td><td data-of="Fields"><div><code>env</code>. Twice is no error</div></td><td data-of="Answer"><div>empty</div></td></tr>
+</tbody></table>
+<p><code>wait</code> is a time such as <code>30s</code>.</p>
+<p>In the repository <code>sdk</code>, folder <code>env</code>: <code>talk.jsonl</code> holds questions with their answers, and <code>fake</code> answers them. The program and the four libraries are tested against this one file.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../reference/changes.html"><span>Before</span> What changes when you apply again</a><a href="../reference/aws-types.html"><span>Next</span> Types of AWS</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/env-serve.md">Source of this page</a></span></div></footer>
+</body></html>

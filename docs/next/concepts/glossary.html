@@ -23,6 +23,8 @@
 <p><strong>Agent</strong> – The program of kermanich on every machine. It makes there what the core orders. (K: kubelet with the container runtime, CNI, CSI and kube-proxy in one)</p>
 <p><strong>Apply</strong> – Make true what the files say. (K, T: apply)</p>
 <p><strong>Approver</strong> – A person whose signature allows that data is destroyed.</p>
+<p><strong>Backup server</strong> – A machine outside of the installation that keeps <a href="../operate/backup-server.html">the backups of databases</a>, with their older versions. No database uses it yet (planned).</p>
+<p><strong>Capture</strong> – The state of a namespace with its disks, held as the beginning of <a href="../develop/test.html">test environments</a>.</p>
 <p><strong>Check</strong> – A question to a program, again and again: do you work? (K: probe)</p>
 <p><strong>Class</strong> – Which way of doing it an object takes, such as <code>ceph</code> for a volume.</p>
 <p><strong>Console</strong> – The web pages of an installation.</p>
@@ -33,6 +35,7 @@
 <p><strong>Drain</strong> – Empty a machine: its programs go to others. (K: drain)</p>
 <p><strong>Drift</strong> – Something is not as the files say, because somebody changed it outside. (T: drift)</p>
 <p><strong>Entry</strong> – Where requests from outside arrive. (K: Gateway, or a Service of the type LoadBalancer)</p>
+<p><strong>Environment</strong> – A copy of a whole namespace that one test has for itself. It is reset before the next test gets it.</p>
 <p><strong>Gate</strong> – The one place in the code that every delete goes through.</p>
 <p><strong>ID</strong> – What kermanich knows a target, a namespace or a machine by. It never changes, a name can.</p>
 <p><strong>Installation</strong> – One or several machines with one common store and one name. (K: cluster)</p>
@@ -53,7 +56,7 @@
 <p><strong>Parameter</strong> – A value that a package asks each target for. (K: Helm value, T: variable)</p>
 <p><strong>Pin</strong> – The commit at which a target takes a package.</p>
 <p><strong>Plan</strong> – What would change, without a change. (T: plan)</p>
-<p><strong>Pool</strong> – The room on the disks of a machine from which volumes are made.</p>
+<p><strong>Pool</strong> – Of a machine: the room on its disks from which volumes are made. For tests: <a href="../develop/test.html#2-make-a-pool">environments that are made ahead</a>.</p>
 <p><strong>Proxy</strong> – Envoy, started by kermanich. Carries requests from outside, and <code>http</code> and <code>grpc</code> between programs.</p>
 <p><strong>Quiet</strong> – An alert that is not sent for a while, because somebody knows of it.</p>
 <p><strong>Retire</strong> – Take out for good: a member, or a whole target.</p>

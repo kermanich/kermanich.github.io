@@ -15,15 +15,18 @@
 <header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
 <nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
 <div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
-<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html" aria-current="page">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li></ul></nav></details>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html" aria-current="page">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li><li><a href="../develop/test.html">Tests with an environment of their own</a></li></ul></nav></details>
 <main id="text">
 <article><h1 id="change-a-program-and-go-back">Change a program, and go back</h1>
 <p class="lead">You change the file, and the new version replaces the old one copy by copy. If it is bad, kermanich goes back by itself. Here you see both, and how to have more copies.</p>
-<p class="tested yes">All commands of this page ran on 2026-12-22, on Debian 13, and printed what is shown here.</p>
+<p class="tested yes">All commands of this page ran on 2026-12-23, on Debian 13, and printed what is shown here.</p>
 <nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-a-program-with-a-version">1. A program with a version</a></li><li><a href="#2-a-version-that-does-not-work">2. A version that does not work</a></li><li><a href="#3-a-good-one">3. A good one</a></li><li><a href="#4-more-copies">4. More copies</a></li><li><a href="#what-you-can-set">What you can set</a></li></ul></nav><h2 id="1-a-program-with-a-version">1. A program with a version<a class="here" href="#1-a-program-with-a-version" aria-label="Link to: 1. A program with a version">#</a></h2>
-<div class="block file"><p>On <b>m1</b>, the file <code>/root/door/targets/home/target.yaml</code></p><pre tabindex="0" aria-label="File /root/door/targets/home/target.yaml"><code>target: 01kd1zq8m4s6v0x2y4z6a8b0e0
-installation: home
-namespace: /door</code></pre></div>
+<p><code>kermanich init</code> makes the folder and names a small program that comes with kermanich. It answers each request.</p>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich init /root/door --starter service --installation home --name door
+cd /root/door
+grep image: targets/home/door.yaml</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+        image: <var>&lt;image&gt;</var></code></pre></div>
 <div class="block file"><p>On <b>m1</b>, the file <code>/root/door/targets/home/door.yaml</code></p><pre tabindex="0" aria-label="File /root/door/targets/home/door.yaml"><code>kind: Service
 name: door
 spec:
@@ -33,15 +36,13 @@ spec:
   pod:
     containers:
       main:
-        image: docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
-        command: [sh, -c]
-        args: ['mkdir /tmp/www; echo &quot;version $VERSION&quot; &gt; /tmp/www/index.html; test &quot;$VERSION&quot; != bad &amp;&amp; exec httpd -f -p 8080 -h /tmp/www']
-        env: {VERSION: one}
-        user: 1000
+        image: <var>&lt;image&gt;</var>
+        env: {TEXT: version one}
+        user: 10001
         ports: {http: 8080}
-        resources: {cpu: 20m, memory: 16Mi}
+        resources: {cpu: 20m, memory: 32Mi}
         checks:
-          ready: {http: /, every: 1s}
+          ready: {http: /health, every: 1s}
   rollout: {firstCopyFor: 5s, deadline: 1m, watch: 30s}
 ---
 kind: Route
@@ -50,25 +51,27 @@ spec:
   hosts: [door.example.com]
   to: Service/door
   http: serve</code></pre></div>
-<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>cd /root/door
-kermanich apply targets/home</code></pre></div>
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich apply targets/home</code></pre></div>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>curl -sS --fail --resolve door.example.com:80:127.0.0.1 http://door.example.com/</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
-<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>version one</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>version one from …
+…</code></pre></div>
 <h2 id="2-a-version-that-does-not-work">2. A version that does not work<a class="here" href="#2-a-version-that-does-not-work" aria-label="Link to: 2. A version that does not work">#</a></h2>
-<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/VERSION: one/VERSION: bad/' targets/home/door.yaml
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/TEXT: version one/TEXT: version two, EXIT: 1/' targets/home/door.yaml
 kermanich apply targets/home</code></pre></div>
-<p>One new copy starts beside the three old ones and ends at once. After <code>deadline</code> without progress the version is given up:</p>
+<p><code>EXIT</code> lets the small program end at once, like one with a fault. One new copy starts beside the three old ones and ends. After <code>deadline</code> without progress the version is given up:</p>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich why Service/door | grep rejected</code></pre><p class="until">Repeat it until it shows this. It may take 5 minutes.</p></div>
 <div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…rejected…</code></pre></div>
 <p>Nobody has noticed, because the old copies were never stopped:</p>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>curl -sS --fail --resolve door.example.com:80:127.0.0.1 http://door.example.com/</code></pre></div>
-<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>version one</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>version one from …
+…</code></pre></div>
 <p>A rejected version is not tried again, until you change the file or say <code>kermanich rollout retry Service/door</code>.</p>
 <h2 id="3-a-good-one">3. A good one<a class="here" href="#3-a-good-one" aria-label="Link to: 3. A good one">#</a></h2>
-<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/VERSION: bad/VERSION: two/' targets/home/door.yaml
+<div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>sed -i 's/, EXIT: 1//' targets/home/door.yaml
 kermanich apply targets/home</code></pre></div>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>curl -sS --fail --resolve door.example.com:80:127.0.0.1 http://door.example.com/</code></pre><p class="until">Repeat it until it shows this. It may take 3 minutes.</p></div>
-<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>version two</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>version two from …
+…</code></pre></div>
 <p>If you see a fault that no check sees, go back at once with <code>kermanich rollout back Service/door</code>. Then change the file too: it still says the new version.</p>
 <h2 id="4-more-copies">4. More copies<a class="here" href="#4-more-copies" aria-label="Link to: 4. More copies">#</a></h2>
 <p>Change <code>copies</code> and apply. That starts no new version: the old copies stay, and new ones come beside them.</p>

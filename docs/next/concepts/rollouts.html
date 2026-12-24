@@ -34,7 +34,7 @@
 <li><strong>One new copy.</strong> It has to be healthy for a minute, alone, before anything else is touched.</li>
 <li><strong><code>steps</code>,</strong> such as <code>[5%, 25%]</code>: so much of the traffic goes to the new version, for at least <code>hold</code>. Without steps this part is left out.</li>
 <li><strong>The rest in batches.</strong> <code>maxExtra</code> says how many copies may be too many meanwhile, <code>maxDown</code> how many too few. By default none is too few.</li>
-<li><strong>Watch.</strong> The version is <code>stable</code> only after 30 minutes with all of the traffic.</li>
+<li><strong>Watch.</strong> The version is <code>stable</code> only after 30 minutes with all of the traffic. The next change waits for the end of that. If you do not want to wait: <code>kermanich rollout skip Service/<var>&lt;name&gt;</var></code> when this version is good, <code>kermanich rollout back Service/<var>&lt;name&gt;</var></code> when it is bad. While you try things out, <code>watch: 30s</code> in the file is better.</li>
 <li><strong><code>after</code>:</strong> jobs that run once it is stable.</li>
 </ol>
 <h2 id="when-it-goes-back">When it goes back<a class="here" href="#when-it-goes-back" aria-label="Link to: When it goes back">#</a></h2>

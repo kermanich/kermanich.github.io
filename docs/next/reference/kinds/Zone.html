@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Zone · kermanich next</title>
+<meta name="description" content="A zone of your DNS in which kermanich may write proofs for certificates. That is how a name gets one that nobody reaches from outside, or a wildcard. It writes nothing but these records, and takes them away again.">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../docs.js" defer data-up="../../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../../index.html"><img src="../../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../../develop/laptop.html">Try</a></li><li><a href="../../concepts/parts.html">How it works</a></li><li><a href="../../develop/check.html">Develop</a></li><li><a href="../../operate/get.html">Operate</a></li><li><a href="../../security/model.html">Security</a></li><li><a href="../../aws/from-empty.html">AWS</a></li><li><a href="../../reference/commands.html" aria-current="true">Reference</a></li><li><a href="../../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../../all.html">All pages</a> <a href="../../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Reference: all pages</summary><nav aria-label="Reference"><ul><li><a href="../../reference/commands.html">Commands</a></li><li><a href="../../reference/exit-codes.html">Exit codes</a></li><li><a href="../../reference/faults.html">Faults by name</a></li><li><a href="../../reference/known-faults.html">Known faults</a></li><li><a href="../../reference/settings.html">Setting files</a></li><li><a href="../../reference/ports.html">Ports and addresses</a></li><li><a href="../../reference/roles.html">Roles and rights</a></li><li><a href="../../reference/audit.html">History and audit log</a></li><li><a href="../../reference/numbers.html">Numbers</a></li><li><a href="../../reference/limits.html">Limits</a></li><li><a href="../../reference/versions.html">Versions, and what may be mixed</a></li><li><a href="../../reference/changes.html">What changes when you apply again</a></li><li><a href="../../reference/env-serve.html">What a test library says</a></li><li><a href="../../reference/aws-types.html">Types of AWS</a></li><li><a href="../../reference/engines.html">The protocol for engines</a></li><li><a href="../../reference/kinds/index.html">Kinds</a><ul><li><a href="../../reference/kinds/Alert.html">Alert</a></li><li><a href="../../reference/kinds/Authority.html">Authority</a></li><li><a href="../../reference/kinds/Bucket.html">Bucket</a></li><li><a href="../../reference/kinds/Config.html">Config</a></li><li><a href="../../reference/kinds/Domain.html">Domain</a></li><li><a href="../../reference/kinds/Entry.html">Entry</a></li><li><a href="../../reference/kinds/Identity.html">Identity</a></li><li><a href="../../reference/kinds/Job.html">Job</a></li><li><a href="../../reference/kinds/NetworkPolicy.html">NetworkPolicy</a></li><li><a href="../../reference/kinds/NodeGroup.html">NodeGroup</a></li><li><a href="../../reference/kinds/NodeService.html">NodeService</a></li><li><a href="../../reference/kinds/Postgres.html">Postgres</a></li><li><a href="../../reference/kinds/Promotion.html">Promotion</a></li><li><a href="../../reference/kinds/Route.html">Route</a></li><li><a href="../../reference/kinds/Secret.html">Secret</a></li><li><a href="../../reference/kinds/Service.html">Service</a></li><li><a href="../../reference/kinds/StatefulService.html">StatefulService</a></li><li><a href="../../reference/kinds/TargetSet.html">TargetSet</a></li><li><a href="../../reference/kinds/Telemetry.html">Telemetry</a></li><li><a href="../../reference/kinds/TestPool.html">TestPool</a></li><li><a href="../../reference/kinds/Upkeep.html">Upkeep</a></li><li><a href="../../reference/kinds/Volume.html">Volume</a></li><li><a href="../../reference/kinds/Workflow.html">Workflow</a></li><li><a href="../../reference/kinds/Zone.html" aria-current="page">Zone</a></li><li><a href="../../reference/kinds/Check.html">Check</a></li><li><a href="../../reference/kinds/Pod.html">Pod</a></li><li><a href="../../reference/kinds/Step.html">Step</a></li><li><a href="../../reference/kinds/Uses.html">Uses</a></li><li><a href="../../reference/kinds/End.html">End</a></li><li><a href="../../reference/kinds/Target.html">Target</a></li><li><a href="../../reference/kinds/Namespace.html">Namespace</a></li><li><a href="../../reference/kinds/Package.html">Package</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="zone">Zone</h1>
+<p class="lead">A zone of your DNS in which kermanich may write proofs for certificates. That is how a name gets one that nobody reaches from outside, or a wildcard. It writes nothing but these records, and takes them away again.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#example">Example</a></li><li><a href="#fields">Fields</a></li><li><a href="#planned">Planned</a></li></ul></nav><h2 id="example">Example<a class="here" href="#example" aria-label="Link to: Example">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Zone
+name: example
+spec:
+  dnsName: example.com
+  rfc2136:
+    server: 192.0.2.53:53
+    key: kermanich-proof
+    secret: Secret/dns-key
+---
+kind: Secret
+name: dns-key
+spec:
+  source: {import: {keys: [key]}}
+  access: [{to: Zone/example}]</code></pre></div>
+<h2 id="fields">Fields<a class="here" href="#fields" aria-label="Link to: Fields">#</a></h2>
+<p>All of them stand below <code>spec</code>. How to read the table: <a href="index.html#how-to-read-a-page">Kinds</a>.</p>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">A change</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td data-of="Field"><div><code>dnsName</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>refused</div></td><td data-of="Meaning"><div>The zone, such as example.com.</div></td></tr>
+<tr><td data-of="Field"><div><code>rfc2136</code></div></td><td data-of="Type"><div>fields below</div></td><td data-of="Default"><div></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>For a name server of yours that takes signed changes, such as BIND, Knot or PowerDNS.</div></td></tr>
+<tr><td data-of="Field"><div><code>rfc2136.server</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>Address and port of the server that takes changes, such as 192.0.2.53:53. It is called over TCP.</div></td></tr>
+<tr><td data-of="Field"><div><code>rfc2136.key</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>The name of the key, as the server knows it.</div></td></tr>
+<tr><td data-of="Field"><div><code>rfc2136.algorithm</code></div></td><td data-of="Type"><div><code>hmac-sha256</code>, <code>hmac-sha384</code>, <code>hmac-sha512</code></div></td><td data-of="Default"><div><code>hmac-sha256</code></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>How changes are signed. It has to be the one that the server has for this key.</div></td></tr>
+<tr><td data-of="Field"><div><code>rfc2136.secret</code></div></td><td data-of="Type"><div><code>Secret/name</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>A Secret of this namespace that is imported with the key <code>key</code> (base64, as in the file of the server), and whose <code>access</code> names this Zone.</div></td></tr>
+<tr><td data-of="Field"><div><code>cloudflare</code></div></td><td data-of="Type"><div>fields below</div></td><td data-of="Default"><div></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>For a zone at Cloudflare.</div></td></tr>
+<tr><td data-of="Field"><div><code>cloudflare.zone</code></div></td><td data-of="Type"><div>text</div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>The ID of the zone. It stands on the page of the zone at Cloudflare.</div></td></tr>
+<tr><td data-of="Field"><div><code>cloudflare.token</code></div></td><td data-of="Type"><div><code>Secret/name</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="A change"><div>in place</div></td><td data-of="Meaning"><div>A Secret of this namespace that is imported with the key <code>token</code>, and whose <code>access</code> names this Zone. The token needs the right Zone / DNS / Edit for this one zone and nothing else.</div></td></tr>
+</tbody></table>
+<h2 id="planned">Planned<a class="here" href="#planned" aria-label="Link to: Planned">#</a></h2>
+<p>These names are kept for later. A file that uses one is refused: <code>route53</code>, <code>use</code>.</p>
+<p>On the command line: <code>kermanich explain Zone</code>. Version of this kind: 1.0.0.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../../reference/kinds/Workflow.html"><span>Before</span> Workflow</a><a href="../../reference/kinds/Check.html"><span>Next</span> Check</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/reference/kinds/Zone.md">Source of this page</a></span></div></footer>
+</body></html>

@@ -47,7 +47,7 @@
 <tr><td data-of="What"><div>An older version of a program</div></td><td data-of="How long"><div><a href="rollouts.html">Back</a> at any time. It has no data</div></td></tr>
 <tr><td data-of="What"><div>Everything else that was signed away</div></td><td data-of="How long"><div>Not at all</div></td></tr>
 </tbody></table>
-<p><strong>kermanich makes no backup of the content of volumes and databases</strong> (planned). Its <a href="../operate/backup.html">own backup</a> has your wishes and your secrets, and none of your data.</p>
+<p><strong>A volume has backups when you write <code>backup:</code> to it</strong>, into the bucket of <code>kermanich backup setup</code>: <a href="../operate/volume-backup.html">Backup of volumes</a>. A <code>Postgres</code> has none yet (planned), so take copies with <code>pg_dump</code>. The <a href="../operate/backup.html">backup of the installation</a> itself has your wishes and your secrets, and none of your data.</p>
 <h2 id="when-a-machine-is-gone">When a machine is gone<a class="here" href="#when-a-machine-is-gone" aria-label="Link to: When a machine is gone">#</a></h2>
 <p>A volume on a machine is there once. If the machine does not answer, nobody knows whether the program there still writes. So the program does not start elsewhere with an empty disk, and not a second time either. It waits until the machine is back, or a person says that it is dead: <a href="../operate/dead-machine.html">A machine is dead</a>.</p>
 <h2 id="ai-agents-and-robots">AI agents and robots<a class="here" href="#ai-agents-and-robots" aria-label="Link to: AI agents and robots">#</a></h2>

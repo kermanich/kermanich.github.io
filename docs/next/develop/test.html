@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Tests with an environment of their own · kermanich next</title>
+<meta name="description" content="A test takes a whole environment: your programs with their databases, files and secrets, as they were when you captured them. Nobody else is in it. Whatever the test does to it is gone afterwards, and the next test begins with the same state.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html" aria-current="true">Develop</a></li><li><a href="../operate/get.html">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Develop: all pages</summary><nav aria-label="Develop"><ul><li><a href="../develop/check.html">Write and check files on your computer</a></li><li><a href="../develop/web.html">A web service with a name</a></li><li><a href="../develop/database.html">A database for your program</a></li><li><a href="../develop/settings.html">Settings and passwords</a></li><li><a href="../develop/volumes.html">Files that stay</a></li><li><a href="../develop/jobs.html">Jobs and schedules</a></li><li><a href="../develop/change.html">Change a program, and go back</a></li><li><a href="../develop/health.html">Checks and limits</a></li><li><a href="../develop/images.html">Private images</a></li><li><a href="../develop/look-inside.html">Look inside a program</a></li><li><a href="../develop/broken.html">Why is it broken?</a></li><li><a href="../develop/from-compose.html">Coming from Compose</a></li><li><a href="../develop/packages.html">One package, several places</a></li><li><a href="../develop/ci.html">Plans in CI</a></li><li><a href="../develop/test.html" aria-current="page">Tests with an environment of their own</a></li></ul></nav></details>
+<main id="text">
+<article><h1 id="tests-with-an-environment-of-their-own">Tests with an environment of their own</h1>
+<p class="lead">A test takes a whole environment: your programs with their databases, files and secrets, as they were when you captured them. Nobody else is in it. Whatever the test does to it is gone afterwards, and the next test begins with the same state.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<div class="note">
+<p><strong>Tried on a whole machine, a virtual one, on 2026-12-23:</strong> a capture, a pool with two environments, and 200 tests, ten at a time, with <code>env run --connect</code> and with <code>env serve</code>. Some of them patched, reset, failed or were killed. None found a trace of the one before, also not after a power cut.</p>
+<p><strong>Not tried on a whole machine yet (planned):</strong> the four libraries, <code>env run --patch</code>, <code>env take</code> and <code>env give</code> by hand, <code>env keep</code>, a pool on more than one machine, and jobs of CI. They run in simulation or in tests of their own.</p>
+</div>
+<p>It works only in an installation that was set up for tests:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>sudo kermanich setup --test</code></pre><p class="skip">Not tested: needs a second installation</p></div>
+<p>An installation says for ever which of the two it is. In production every command on this page is refused.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-prepare-a-state">1. Prepare a state</a></li><li><a href="#2-make-a-pool">2. Make a pool</a></li><li><a href="#3-test-in-it">3. Test in it</a></li><li><a href="#in-the-code-of-a-test">In the code of a test</a></li><li><a href="#who-may">Who may</a></li><li><a href="#what-is-different-in-an-environment">What is different in an environment</a></li><li><a href="#if-none-is-free">If none is free</a></li><li><a href="#how-many-fit">How many fit</a></li></ul></nav><h2 id="1-prepare-a-state">1. Prepare a state<a class="here" href="#1-prepare-a-state" aria-label="Link to: 1. Prepare a state">#</a></h2>
+<p>Run your programs in a namespace, and bring their data into the state in which every test should begin: run the migrations, load the test data. Then hold it:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich env capture /test/shop --name seeded</code></pre><p class="skip">Not tested: needs an installation for tests</p></div>
+<p>All programs there stop for it, so that all disks show the same moment, and start again as soon as the copies are made. <code>--plan</code> shows first what stops. <strong>Capture test data only.</strong> Whoever may take an environment can read everything in it, also the secrets.</p>
+<h2 id="2-make-a-pool">2. Make a pool<a class="here" href="#2-make-a-pool" aria-label="Link to: 2. Make a pool">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: TestPool
+name: shop
+spec:
+  of: /test/shop
+  capture: seeded
+  ready: 2
+  most: 6</code></pre></div>
+<p>Apply it with the files of the target. Two environments are now made ahead, and never more than six. All fields: <a href="../reference/kinds/TestPool.html">TestPool</a>.</p>
+<h2 id="3-test-in-it">3. Test in it<a class="here" href="#3-test-in-it" aria-label="Link to: 3. Test in it">#</a></h2>
+<p>Any command, in any language:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich env run shop --connect Service/web -- npm test</code></pre><p class="skip">Not tested: needs an installation for tests</p></div>
+<p>The tests find the address of the service in <code>KERMANICH_SERVICE_WEB</code> and the environment in <code>KERMANICH_ENV</code>. The exit code is theirs. At the end the environment goes back, also after Ctrl-C.</p>
+<p>To test a version that is not in Git yet, lay it over first: <code>--patch Service/web:image=ghcr.io/acme/web@sha256:…</code>. The command waits until it serves.</p>
+<p>By hand it is the same in steps: <code>kermanich env take shop</code>, <code>kermanich env give</code>. In between, <code>logs</code>, <code>exec</code>, <code>connect</code> and <code>patch</code> work there as everywhere, with <code>--namespace</code> and the name that <code>take</code> has printed.</p>
+<h2 id="in-the-code-of-a-test">In the code of a test<a class="here" href="#in-the-code-of-a-test" aria-label="Link to: In the code of a test">#</a></h2>
+<p>The libraries take an environment for each test, or for each file of tests. All four have the same calls.</p>
+<p>Node and TypeScript:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>import { take } from &quot;@kermanich/env&quot;;
+
+await using env = await take(&quot;shop&quot;);
+await env.patch({ &quot;Service/web&quot;: { &quot;env.MODE&quot;: &quot;test&quot; } });
+const web = await env.address(&quot;Service/web&quot;); // 127.0.0.1:50123
+const password = await env.secret(&quot;Secret/db&quot;, &quot;password&quot;);</code></pre></div>
+<p>Go:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>e, err := env.Take(ctx, &quot;shop&quot;, env.Options{})
+if err != nil {
+	t.Fatal(err)
+}
+defer e.Give()
+web, err := e.Address(ctx, &quot;Service/web&quot;, 0)</code></pre></div>
+<p>Java:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>try (Env env = Env.take(&quot;shop&quot;)) {
+  InetSocketAddress web = env.address(&quot;Service/web&quot;);
+}</code></pre></div>
+<p>Rust:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>let env = kermanich_env::take(&quot;shop&quot;)?;
+let web = env.address(&quot;Service/web&quot;)?;</code></pre></div>
+<ul>
+<li><strong>Between two tests of one file:</strong> <code>reset()</code>. It brings back disks, files and patches.</li>
+<li><strong>Between files:</strong> give it back and take another one, because the pool prepares the next one meanwhile.</li>
+<li><strong>When a test fails:</strong> <code>logs(&quot;Service/web&quot;)</code> for the report. To look at it in peace, an operator takes it out of the pool: <code>kermanich env keep /test/shop-3 --why &quot;bug 812&quot;</code>. It takes its room until <code>kermanich env drop /test/shop-3</code> and a signature. <code>kermanich env list</code> shows who keeps which one, and how large it is.</li>
+<li><strong>When the test process dies</strong>, its environments go back at once. When <code>kermanich</code> dies with it, or the computer is lost, they go back after 10 minutes: nobody renews them any more. Until then they count as taken. One that you took by hand with <code>env take</code> lasts an hour, unless you say another time.</li>
+</ul>
+<p>The libraries are in the repository <code>sdk</code>, folder <code>env</code>. They need the program <code>kermanich</code>, and use the installation that it is signed in to. For another language: <a href="../reference/env-serve.html">what they say to it</a>.</p>
+<h2 id="who-may">Who may<a class="here" href="#who-may" aria-label="Link to: Who may">#</a></h2>
+<p>The role <code>tester</code>, in the namespace of the pool. It takes environments, and may do everything in its own as long as it has it. Outside it only looks.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich role grant ann tester --namespace /test</code></pre><p class="skip">Not tested: needs an installation for tests</p></div>
+<p>Jobs of CI: <a href="ci.html#tests-in-an-environment-of-their-own">Tests in an environment of their own</a>.</p>
+<h2 id="what-is-different-in-an-environment">What is different in an environment<a class="here" href="#what-is-different-in-an-environment" aria-label="Link to: What is different in an environment">#</a></h2>
+<ul>
+<li><strong>Schedules are off.</strong> Start a job yourself: <code>kermanich run</code>.</li>
+<li><strong>Alerts are off.</strong> A test may break what it holds, and nobody is called.</li>
+<li><strong>All environments of a pool have the same secrets.</strong> A test that changes a password at somebody else's service changes it for all of them.</li>
+<li><strong>Public names:</strong> a <code>Route</code> needs <code>hosts</code> in the pool.</li>
+<li>Cloud resources and <code>Postgres</code> of the class <code>production</code> cannot be captured. Leave them out with <code>--without</code>.</li>
+</ul>
+<h2 id="if-none-is-free">If none is free<a class="here" href="#if-none-is-free" aria-label="Link to: If none is free">#</a></h2>
+<p><code>kermanich env list</code> shows who has which one and until when, and why a pool makes none. Whoever has the fewest is next. All jobs of one rule for CI count as one, so a large build does not shut out a person.</p>
+<p>If the machine has no room for one more, <code>env list</code> says so. Then one of these helps: a larger disk for volumes, a captured state with smaller disks, or an old environment that somebody keeps and nobody needs.</p>
+<h2 id="how-many-fit">How many fit<a class="here" href="#how-many-fit" aria-label="Link to: How many fit">#</a></h2>
+<p>The disks of all environments lie on the machine that has the capture, and the programs that use them run there too. Count disk and memory before you set <code>most</code>.</p>
+<p><strong>Disk.</strong> Each environment takes three times 10 % of every captured disk, but at least three times 1 GiB, or three times the disk if that is smaller: what it begins with, what it writes, and a second copy for its reset. All other volumes on that machine count in full, also those of the programs that you captured, and so does the capture. An example with 38 GiB for volumes, and a database of 1 GiB and files of 10 GiB:</p>
+<table class="two">
+<thead><tr><th scope="col"></th><th scope="col">GiB</th></tr></thead><tbody>
+<tr><td data-of=""><div>The volumes of the programs that were captured</div></td><td data-of="GiB"><div>11</div></td></tr>
+<tr><td data-of=""><div>The capture</div></td><td data-of="GiB"><div>11</div></td></tr>
+<tr><td data-of=""><div>Each environment: two disks, 3 GiB for each</div></td><td data-of="GiB"><div>6</div></td></tr>
+<tr><td data-of=""><div>Left for environments: 38 - 22 = 16</div></td><td data-of="GiB"><div><strong>2 environments</strong></div></td></tr>
+</tbody></table>
+<p><strong>Memory.</strong> An environment runs all programs of the capture, also while it waits for somebody. So each one takes the memory that all of them ask for under <code>resources</code>. The pool does not look at that: if the memory is missing, the programs do not start, the environment never gets ready, and after three in a row the pool stops and says so.</p>
+<p><strong>Fewer environments than tests at once means waiting.</strong> In our runs with the example above ten tests at a time shared the two environments. We did that three times with 200 tests, and each time it took 36 to 42 minutes. Half of the tests waited less than two minutes, and the longest wait was a little over three. Half of the resets took less than 17 seconds. The slowest took 133 seconds in the first run, and 49 in the other two. After a power cut the environments came back after 9 to 10 minutes, because those who had them were gone.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../develop/ci.html"><span>Before</span> Plans in CI</a><a href="../operate/get.html"><span>Next</span> Get the programs</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/develop/test.md">Source of this page</a></span></div></footer>
+</body></html>

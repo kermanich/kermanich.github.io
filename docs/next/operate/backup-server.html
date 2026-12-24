@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>A backup server of your own · kermanich next</title>
+<meta name="description" content="A machine outside of the installation keeps the backups of your databases, with every version of every file. Somebody who has stolen the login of a database can hide its backups there, but not remove them.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/volume-backup.html">Backup of volumes</a></li><li><a href="../operate/backup-server.html" aria-current="page">A backup server of your own</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/certificate.html">A certificate is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/volume-taken.html">Another machine took a disk</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/volume-backup-behind.html">No new backups of a volume</a></li><li><a href="../alerts/volume-backup-unproven.html">Nobody knows whether a backup of a volume can come back</a></li><li><a href="../alerts/backup-data.html">The backup of a database or volume does not work</a></li><li><a href="../alerts/backup-test.html">A backup did not pass its test</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="a-backup-server-of-your-own">A backup server of your own</h1>
+<p class="lead">A machine outside of the installation keeps the backups of your databases, with every version of every file. Somebody who has stolen the login of a database can hide its backups there, but not remove them.</p>
+<p class="tested no">A program can carry out the commands of this page, and has not done it yet on real machines. Replace the yellow parts, such as <code><var>&lt;question&gt;</var></code>, with your own.</p>
+<p><strong>Do you need it?</strong> If you have a bucket in the account of a cloud that keeps versions, and a login that cannot delete them, take that one and leave this page out. This is for people without a cloud.</p>
+<div class="note">
+<p>Only <code>Postgres</code> with <code>class: production</code> uses it, and that class is refused so far (planned). So today you can do steps 1 and 2, and not 3 to 5. The backup of the control plane and of volumes cannot go there yet (planned).</p>
+</div>
+<p>It needs Debian 13 with a disk of its own for the backups, and nothing else on it. 1 CPU and 1 GiB of memory are enough. We tried it on a 64-bit Intel or AMD processor. The program for ARM is there too, but nobody has run a backup server on ARM yet.</p>
+<div class="note">
+<p><strong>Keep it apart.</strong> It helps only if a thief in your installation cannot get onto it. Give it an SSH key of its own that lies on no machine of the installation, and put it into another room or house.</p>
+</div>
+<p>You need your own computer too, with SSH to this machine as root, and with <code>kermanich</code> <a href="people.html">signed in</a> at the installation. <strong>Not a machine of the installation:</strong> that one must have no way to log in at the backup server.</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-set-it-up">1. Set it up</a></li><li><a href="#2-a-folder-for-one-database">2. A folder for one database</a></li><li><a href="#3-in-your-files">3. In your files</a></li><li><a href="#4-fill-both-logins">4. Fill both logins</a></li><li><a href="#5-two-copies-of-keys">5. Two copies of keys</a></li><li><a href="#restore">Restore</a></li><li><a href="#what-goes-and-when">What goes, and when</a></li><li><a href="#how-much-room">How much room</a></li><li><a href="#when-it-is-full">When it is full</a></li><li><a href="#when-this-machine-is-dead">When this machine is dead</a></li><li><a href="#when-a-login-was-stolen">When a login was stolen</a></li><li><a href="#remove-a-folder">Remove a folder</a></li><li><a href="#a-new-version">A new version</a></li><li><a href="#without-our-program">Without our program</a></li></ul></nav><h2 id="1-set-it-up">1. Set it up<a class="here" href="#1-set-it-up" aria-label="Link to: 1. Set it up">#</a></h2>
+<p>Bring the programs of kermanich into <code>/root/kermanich</code> on this machine, as in <a href="../try/first-service.html#what-you-need">First service</a>. Find the empty disk with <code>lsblk</code>. Then, as root on this machine:</p>
+<div class="block run"><p>On <b>backup</b></p><pre tabindex="0" aria-label="Commands on backup"><code>/root/kermanich/kermanich backup-server setup --from /root/kermanich \
+  --disk /dev/sdb --name backup.example.com</code></pre></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…
+It answers at https://backup.example.com:7443…
+…</code></pre></div>
+<ul>
+<li><code>--disk</code> gets a file system and is mounted at <code>/srv/backups</code>. A disk that holds anything is refused. If you have mounted one yourself (ext4, XFS, Btrfs or ZFS), write <code>--at <var>&lt;folder&gt;</var></code> instead. Shares of the network are refused.</li>
+<li><code>--name</code> is how the installation reaches this machine: a name in your DNS, or its address. Repeat it for more than one.</li>
+</ul>
+<p>If a firewall stands in between, open port 7443 for the machines of the installation, and SSH only for your computer.</p>
+<p>This installs the <a href="https://github.com/versity/versitygw">Versity S3 Gateway</a>, which speaks S3, with a certificate of its own. You can repeat the command: what is there stays, above all the keys.</p>
+<p>Without internet on this machine, get the release on another computer with <code>kermanich release get --backup-server</code>, and give its folder to <code>--from</code>. There the signature is checked as well.</p>
+<h2 id="2-a-folder-for-one-database">2. A folder for one database<a class="here" href="#2-a-folder-for-one-database" aria-label="Link to: 2. A folder for one database">#</a></h2>
+<div class="block run"><p>On <b>backup</b></p><pre tabindex="0" aria-label="Commands on backup"><code>kermanich backup-server add orders --limit 100Gi</code></pre></div>
+<p>This makes the bucket <code>orders</code>. <strong><code>--limit</code> protects the others:</strong> somebody who has stolen this login could fill the disk with junk. Above the limit only this login has to stop, and all others go on. All limits together can be at most 90 % of the disk.</p>
+<p>Begin with twenty times the size of the database, so 100 GiB for one of 5 GiB. Look at <code>status</code> after two months, and change it with the same command. <a href="#how-much-room">How much it needs</a>.</p>
+<p>If the database keeps another number of <code>backup.days</code> than 14, add <code>--days</code> with <strong>the same number.</strong> With a larger one here no old version ever goes.</p>
+<h2 id="3-in-your-files">3. In your files<a class="here" href="#3-in-your-files" aria-label="Link to: 3. In your files">#</a></h2>
+<p>Beside the database <code>orders</code>: two logins, one that writes and one that only reads.</p>
+<div class="block file"><p>On your computer, the file <code>/root/shop/targets/home/backup.yaml</code></p><pre tabindex="0" aria-label="File /root/shop/targets/home/backup.yaml"><code>kind: Secret
+name: backup-login
+spec:
+  source: {import: {keys: [key, secret, ca]}}
+  access:
+    - {to: StatefulService/orders-pg}   # the database `orders`
+---
+kind: Secret
+name: backup-reader
+spec:
+  source: {import: {keys: [key, secret, ca]}}
+  access:
+    - {to: Job/orders-pg-test}          # its weekly test</code></pre></div>
+<p>And in the database itself:</p>
+<div class="block file"><p>On your computer, the file <code>/root/shop/targets/home/orders.yaml</code></p><pre tabindex="0" aria-label="File /root/shop/targets/home/orders.yaml"><code>kind: Postgres
+name: orders
+spec:
+  class: production
+  backup:
+    to:
+      endpoint: backup.example.com
+      port: 7443
+      bucket: orders             # the name that you gave to `add`
+      folder: /data              # always this one
+      login: Secret/backup-login
+      reader: Secret/backup-reader</code></pre></div>
+<p><code>backup.to</code> also opens the way out, to this port of this server and only for the programs of this database. <code>kermanich plan</code> says so. You need no <a href="../reference/kinds/NetworkPolicy.html">NetworkPolicy</a> for it.</p>
+<div class="block run"><p>On your computer</p><pre tabindex="0" aria-label="Commands on you"><code>cd /root/shop
+kermanich apply targets/home</code></pre></div>
+<h2 id="4-fill-both-logins">4. Fill both logins<a class="here" href="#4-fill-both-logins" aria-label="Link to: 4. Fill both logins">#</a></h2>
+<p>On your computer:</p>
+<div class="block run"><p>On your computer</p><pre tabindex="0" aria-label="Commands on you"><code>ssh root@backup.example.com kermanich backup-server login orders write | kermanich secret set Secret/backup-login --map
+ssh root@backup.example.com kermanich backup-server login orders read | kermanich secret set Secret/backup-reader --map</code></pre></div>
+<p>The secrets go through the pipe and are shown nowhere. Each call makes a new one and ends the one before.</p>
+<p>The database makes its first backup by itself, within a few minutes:</p>
+<div class="block run"><p>On your computer</p><pre tabindex="0" aria-label="Commands on you"><code>kermanich get Postgres/orders</code></pre><p class="until">Repeat it until it shows this. It may take 10 minutes.</p></div>
+<div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Postgres/orders in /shop: ready
+…</code></pre></div>
+<h2 id="5-two-copies-of-keys">5. Two copies of keys<a class="here" href="#5-two-copies-of-keys" aria-label="Link to: 5. Two copies of keys">#</a></h2>
+<ul>
+<li><strong><code>/etc/kermanich-backup-server</code> of the backup server</strong> holds its keys. Copy it to a safe place now, and each time after you added a folder. Without it every login has to be made anew after a loss of the machine.</li>
+<li><strong>The key of the backups</strong> is a <code>Secret</code> of the installation. So you need a <a href="backup.html">backup of the control plane</a> as well, at another place. Without it nobody can read these backups once all members are lost. Until such a backup holds the key, the status says <code>never</code>.</li>
+</ul>
+<h2 id="restore">Restore<a class="here" href="#restore" aria-label="Link to: Restore">#</a></h2>
+<p>A restore is always a new database, next to the old one. So it needs as much disk again:</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Postgres
+name: orders-again
+spec:
+  class: production
+  from: Postgres/orders@2026-12-22T14:20:00Z   # or @newest</code></pre></div>
+<p>The old one has to allow it: add <code>{to: Postgres/orders-again, role: restore}</code> to its <code>access</code>, and <code>{to: StatefulService/orders-again-pg}</code> to the <code>access</code> of <code>backup-reader</code>. <code>kermanich plan</code> names what is missing.</p>
+<h3 id="if-the-disks-are-lost">If the disks are lost<a class="here" href="#if-the-disks-are-lost" aria-label="Link to: If the disks are lost">#</a></h3>
+<p>If the machine or both disks of <code>orders</code> are gone, the same database can come back, and no program needs another <code>ref</code>. Every lost thing asks. Answer its two volumes with <code>create-empty</code>, and then the database itself:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich status
+kermanich answer <var>&lt;question&gt;</var> from-backup</code></pre><p class="skip">Not tested: a test for it is written and has not run on machines yet</p></div>
+<p><code>from-backup</code> takes the newest state that arrived on the backup server, <code>from-backup@2026-12-22T14:20:00Z</code> an earlier one. What was written after that is lost. The database gets new passwords and begins a new folder of backups. The old folder stays.</p>
+<h3 id="if-the-database-was-deleted">If the database was deleted<a class="here" href="#if-the-database-was-deleted" aria-label="Link to: If the database was deleted">#</a></h3>
+<div class="note">
+<p>This has unit tests only. Its test on machines is written and has not run yet.</p>
+</div>
+<p>Its backups stay on the backup server, and the key that opens them waits for a signature of its own: &quot;this loses the secret value, and with it all backups of …&quot;. In a small installation other questions stand beside it (&quot;7 of 24 objects of this target are to be deleted&quot;). Those are for the parts of the database, and not for its key. As long as you do not sign that, <code>kermanich status</code> counts the database, with its ID and the moments that its backups reach. Take the ID and make a new database:</p>
+<div class="block file"><pre tabindex="0" aria-label="Example of a file"><code>kind: Postgres
+name: orders-again
+spec:
+  class: production
+  from: Postgres/01kd3v8w2h5n7q9r1s4t6x8y0z@newest   # or a moment</code></pre></div>
+<ul>
+<li>The <code>Secret</code> in <code>reader</code> has to be in the files still, with <code>{to: StatefulService/orders-again-pg}</code> in its <code>access</code>. <code>kermanich plan</code> says so if not.</li>
+<li><strong>This needs a signature,</strong> because the old database can no longer say who may read it. The question names it, the day it was deleted, and the moments. &quot;Until at least&quot; means what the control plane heard last: later rows may be there too, and <code>@newest</code> finds them.</li>
+<li>The old folder is only read. The new database has its own folder and key, so two people may bring back the same one.</li>
+<li><code>kermanich status</code> may say &quot;moments that nobody has noted&quot;. Then the control plane knows of no backup in that folder, for example because it was restored to a state from before the first one. There may be backups all the same: the restore looks into the folder itself. If there are none, the new database does not start, and <code>kermanich why Postgres/&lt;new name&gt;</code> gives the reason of the last try.</li>
+<li><strong>It works only in the same namespace.</strong> If that one was deleted too and made again, an owner says first that it is the same: <code>kermanich backup adopt /shop --why &quot;the same team made it again&quot;</code>.</li>
+</ul>
+<p><strong>When you sign for its last key, nobody can bring the database back afterwards:</strong> without it the files on the backup server cannot be read. The question says so. (An older backup of the control plane still holds the key, for as long as you keep it. There is no command that takes it out of there.) The history keeps which database that was, who signed, and when.</p>
+<p>Databases that were deleted with a version of kermanich before this one cannot be brought back this way.</p>
+<h2 id="what-goes-and-when">What goes, and when<a class="here" href="#what-goes-and-when" aria-label="Link to: What goes, and when">#</a></h2>
+<p>A timer looks once a day. A file that was deleted or replaced goes only when all of this is true:</p>
+<ul>
+<li>It has been hidden for 30 days, and this server has looked on 30 days since then. So a clock that jumps ahead removes nothing.</li>
+<li>A weekly test that began after it was hidden was good, is at most 15 days old, and the backups still reach back as far as you asked for.</li>
+<li>The file never had another content, except for the few that pgBackRest writes anew each time.</li>
+</ul>
+<p>So if somebody deletes all backups or fills them with junk, nothing is removed.</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich backup-server status</code></pre><p class="skip">Not tested: e2e/backup-server/run.sh does this on a machine of its own</p></div>
+<p>It says how full the disk is, how many old versions there are, and why they stay. <strong>&quot;Another content than before&quot;</strong> may be a break-in: look at it before you do anything else.</p>
+<h2 id="how-much-room">How much room<a class="here" href="#how-much-room" aria-label="Link to: How much room">#</a></h2>
+<p>What is deleted stays for 30 to 45 days more, so with 14 days there are about 60 days of backups: nine whole copies, the log, and the daily differences, which are at most about as large as the log times four. For a database of 50 GiB that writes 5 GiB of log a day:</p>
+<table class="two">
+<thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody>
+<tr><td data-of=""><div>Whole copies</div></td><td data-of=""><div>9 × 50 = 450 GiB</div></td></tr>
+<tr><td data-of=""><div>Log</div></td><td data-of=""><div>60 × 5 = 300 GiB</div></td></tr>
+<tr><td data-of=""><div>Differences, if every day changes other rows</div></td><td data-of=""><div>up to 60 × 5 × 4 = 1,200 GiB</div></td></tr>
+</tbody></table>
+<p>So between 750 and 1,950 GiB, before compression. This is calculated, not measured. Each file counts for at least 16 KiB.</p>
+<p><strong>The weekly test reads all of it</strong> through the network, and may take 12 hours. With 1 Gbit/s that is enough for about 4 TB (calculated). If it does not finish, nothing old is removed here any more, and <code>kermanich get Postgres/orders</code> says <code>failed</code> under <code>backupTest</code>. Then ask for fewer days, or give the machines a faster network.</p>
+<h2 id="when-it-is-full">When it is full<a class="here" href="#when-it-is-full" aria-label="Link to: When it is full">#</a></h2>
+<table>
+<thead><tr><th scope="col">What is full</th><th scope="col">What happens</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><td data-of="What is full"><div>One folder is at 80 % of its limit</div></td><td data-of="What happens"><div><code>status</code> says so</div></td><td data-of="What to do"><div><code>backup-server add orders --limit 300Gi</code>, or fewer days</div></td></tr>
+<tr><td data-of="What is full"><div>One folder is at its limit</div></td><td data-of="What happens"><div>Only its login may write nothing more. Restores and the weekly test go on</div></td><td data-of="What to do"><div>The same. It may write again at once</div></td></tr>
+<tr><td data-of="What is full"><div>95 % of the disk</div></td><td data-of="What happens"><div>No login may write. The rest is for the server itself</div></td><td data-of="What to do"><div>A larger disk</div></td></tr>
+</tbody></table>
+<p>The server looks every 20 seconds and needs up to two looks, so a fast thief can get above the limit by what fits into about 40 seconds. That is what the last 10 % of the disk are for.</p>
+<p>A database whose backups have to stop goes on and keeps its log on its own disk. <strong>That disk fills next, and then the database stops.</strong> So do not wait. <code>kermanich status</code> in the installation does not show the backup server yet (planned), so look at it yourself.</p>
+<h2 id="when-this-machine-is-dead">When this machine is dead<a class="here" href="#when-this-machine-is-dead" aria-label="Link to: When this machine is dead">#</a></h2>
+<p>The databases go on, and keep their log on their own disks until this server is back.</p>
+<p><strong>The disk with the backups still works.</strong> Put it into another machine, and get <code>/etc/kermanich-backup-server</code> back from your copy. Give the machine the old name or address, and repeat the <code>setup</code> command with this disk: it is mounted, and nothing on it changes. All logins and backups are as before.</p>
+<p><strong>Without that copy</strong> <code>setup</code> makes new keys and names the folders on the disk. Repeat <code>add</code> for each of them, and fill both Secrets again.</p>
+<p><strong>The disk is lost, and so are the backups on it.</strong> Repeat <code>setup</code> with the new one and <code>--new-disk</code>. Without that word it refuses, because a disk that is not mounted looks the same. Fill both Secrets again. Each database makes a new whole backup by itself. Until that is done, it has no backup.</p>
+<h2 id="when-a-login-was-stolen">When a login was stolen<a class="here" href="#when-a-login-was-stolen" aria-label="Link to: When a login was stolen">#</a></h2>
+<ol>
+<li><code>kermanich backup-server stop orders</code>. From now on it can write and hide nothing. Restores still work.</li>
+<li>Close the hole in the installation.</li>
+<li>Make both logins anew, as in step 4 above. That ends the stolen ones.</li>
+<li><code>kermanich backup-server start orders</code>. If the junk has reached the limit, raise it first.</li>
+<li><code>kermanich operate Postgres/orders new-backup-key</code> gives the database a new folder and a new key. It begins with a whole backup, which the thief has not touched.</li>
+<li>The old folder keeps everything, also what the thief hid. If you do not need it any more: <a href="#remove-a-folder">remove it</a>.</li>
+</ol>
+<h2 id="remove-a-folder">Remove a folder<a class="here" href="#remove-a-folder" aria-label="Link to: Remove a folder">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich backup-server remove orders</code></pre><p class="skip">Not tested: e2e/backup-server/run.sh does this on a machine of its own</p></div>
+<p>This removes nothing yet. It lists what lies there, the databases that wrote in the last day, and the command that really removes it, with the name typed again. With <code>--path</code> it is only one of the folders below.</p>
+<p>Then the login stops, and the daily look deletes everything after <strong>7 days.</strong> <code>status</code> counts them. Until then one command takes it back:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich backup-server keep orders</code></pre><p class="skip">Not tested: e2e/backup-server/run.sh does this on a machine of its own</p></div>
+<p>If you need the room today, add <code>--now</code>. <strong>Nothing brings that back.</strong></p>
+<h2 id="a-new-version">A new version<a class="here" href="#a-new-version" aria-label="Link to: A new version">#</a></h2>
+<p>Install the new <code>kermanich</code> on that machine and repeat the <code>setup</code> command. If the new S3 program does not answer, the one before runs again. <strong>Security fixes come only this way,</strong> so do it with every release.</p>
+<h2 id="without-our-program">Without our program<a class="here" href="#without-our-program" aria-label="Link to: Without our program">#</a></h2>
+<p>The newest state lies as ordinary files under <code>/srv/backups/objects/orders/</code>, older versions under <code>/srv/backups/versions/orders/</code>. The files of databases are encrypted. The key is a <code>Secret</code> of the installation, and so it is in the backup of the control plane.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/volume-backup.html"><span>Before</span> Backup of volumes</a><a href="../operate/care.html"><span>Next</span> Updates, hardware and power</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/backup-server.md">Source of this page</a></span></div></footer>
+</body></html>

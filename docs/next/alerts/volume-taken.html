@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Another machine took a disk · kermanich next</title>
+<meta name="description" content="A program runs, and its disk belongs to another machine. What it writes is not kept. It may go on answering from its memory, so from outside it looks well.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/volume-backup.html">Backup of volumes</a></li><li><a href="../operate/backup-server.html">A backup server of your own</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/certificate.html">A certificate is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/volume-taken.html" aria-current="page">Another machine took a disk</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/volume-backup-behind.html">No new backups of a volume</a></li><li><a href="../alerts/volume-backup-unproven.html">Nobody knows whether a backup of a volume can come back</a></li><li><a href="../alerts/backup-data.html">The backup of a database or volume does not work</a></li><li><a href="../alerts/backup-test.html">A backup did not pass its test</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="another-machine-took-a-disk">Another machine took a disk</h1>
+<p class="lead">A program runs, and its disk belongs to another machine. <strong>What it writes is not kept.</strong> It may go on answering from its memory, so from outside it looks well.</p>
+<table>
+<thead><tr><th scope="col">Name</th><th scope="col">Urgent</th><th scope="col">Told after</th></tr></thead><tbody>
+<tr><td data-of="Name"><div><code>volume:<var>&lt;volume&gt;</var>/taken</code></div></td><td data-of="Urgent"><div>yes</div></td><td data-of="Told after"><div>1 minute</div></td></tr>
+</tbody></table>
+<p>The machine looks every 5 minutes, so it can take 6 minutes until you hear of it.</p>
+<p>Only volumes with the class <code>ceph</code> can have this.</p>
+<div class="note">
+<p>Tried only with a simulated cluster, not with a real Ceph.</p>
+</div>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-it-means">What it means</a></li><li><a href="#what-to-do">What to do</a></li><li><a href="#when-it-is-over">When it is over</a></li></ul></nav><h2 id="what-it-means">What it means<a class="here" href="#what-it-means" aria-label="Link to: What it means">#</a></h2>
+<p>Ceph lets only one machine write to an image, and it is not the one that this core knows. What was written before is safe: Ceph refuses every write of the program here. That happens in two ways:</p>
+<ul>
+<li><strong>The core came back from an old backup.</strong> The image has moved since, and the core does not know it.</li>
+<li><strong>Somebody else took it by hand,</strong> or another installation uses the same pool.</li>
+</ul>
+<p>When a machine is lost and its program goes on elsewhere, this alert does not come. That is the ordinary way.</p>
+<h2 id="what-to-do">What to do<a class="here" href="#what-to-do" aria-label="Link to: What to do">#</a></h2>
+<ol>
+<li>Find out who has the image, before you take it back: <code>rbd lock ls <var>&lt;pool&gt;</var>/<var>&lt;image&gt;</var></code> on a machine of Ceph names the address. If a second installation runs there, stop it first.</li>
+<li>End the program here: write <code>copies: 0</code> for what uses the volume, and apply it. <code>kermanich why Volume/<var>&lt;name&gt;</var></code> names the volume and the machine.</li>
+<li>Now <code>kermanich operations</code> asks who gets the image. <code>take-it</code> shuts the other one out and gives it to this installation. <code>look-again</code> changes nothing.</li>
+<li>Write the old number of copies again.</li>
+</ol>
+<p>What the program wrote after the image was taken is lost. Look into its log for the time.</p>
+<h2 id="when-it-is-over">When it is over<a class="here" href="#when-it-is-over" aria-label="Link to: When it is over">#</a></h2>
+<p>It ends by itself when the program has ended or has its disk again.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../alerts/disk-silent.html"><span>Before</span> A disk does not answer any more</a><a href="../alerts/heat.html"><span>Next</span> A machine is too hot</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/alerts/volume-taken.md">Source of this page</a></span></div></footer>
+</body></html>

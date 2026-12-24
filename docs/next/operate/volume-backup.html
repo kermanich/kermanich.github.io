@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Backup of volumes · kermanich next</title>
+<meta name="description" content="A copy of all files of a Volume in a bucket, for the day when the disk is gone. A Postgres has no backup yet (planned): take copies with pg_dump.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../docs.js" defer data-up="../" data-version="next"></script>
+</head>
+<body>
+<a class="skip-to" href="#text">Skip to the text</a>
+<header><div class="edge"></div><div class="in"><a class="logo" href="../index.html"><img src="../icon.svg" width="34" height="34" alt="">kermanich <span>docs</span></a>
+<nav aria-label="Parts of the docs"><ul class="doors"><li><a href="../develop/laptop.html">Try</a></li><li><a href="../concepts/parts.html">How it works</a></li><li><a href="../develop/check.html">Develop</a></li><li><a href="../operate/get.html" aria-current="true">Operate</a></li><li><a href="../security/model.html">Security</a></li><li><a href="../aws/from-empty.html">AWS</a></li><li><a href="../reference/commands.html">Reference</a></li><li><a href="../contribute/kinds.html">Work on kermanich</a></li></ul></nav>
+<div class="tools"><a href="../all.html">All pages</a> <a href="../../index.html">Version next</a></div></div></header>
+<div class="in body"><details class="menu" open><summary>Operate: all pages</summary><nav aria-label="Operate"><ul><li><a href="../operate/get.html">Get the programs</a><ul><li><a href="../operate/offline.html">Install without internet</a></li><li><a href="../operate/verify.html">Check a release yourself</a></li></ul></li><li><a href="../operate/plan.html">Plan your servers</a></li><li><a href="../operate/install.html">Install a production cluster</a><ul><li><a href="../operate/add-machine.html">Add a machine for programs</a></li><li><a href="../operate/storage.html">Storage</a></li><li><a href="../operate/addresses.html">Addresses for your users</a></li><li><a href="../operate/certificates.html">Names and certificates</a></li><li><a href="../operate/people.html">People and rights</a></li><li><a href="../operate/console.html">The web console</a></li><li><a href="../operate/backup.html">Backup</a></li><li><a href="../operate/volume-backup.html" aria-current="page">Backup of volumes</a></li><li><a href="../operate/backup-server.html">A backup server of your own</a></li><li><a href="../operate/care.html">Updates, hardware and power</a></li><li><a href="../operate/go-live.html">Before real users come</a></li></ul></li><li><a href="../operate/limits.html">Limits and zones</a></li><li><a href="../operate/tracing.html">Follow a request</a></li><li><a href="../operate/tokens.html">Tokens for others</a></li><li><a href="../operate/installations.html">Several installations</a></li><li><a href="../operate/upgrade.html">Upgrade, and back</a></li><li><a href="../operate/move.html">Move to new machines</a></li><li><a href="../operate/uninstall.html">Take kermanich off a machine</a></li><li><a href="../operate/approvals.html">Approve a loss</a></li><li><a href="../operate/dead-machine.html">A machine is dead</a></li><li><a href="../operate/dead-disk.html">A disk is dead</a></li><li><a href="../operate/lost-members.html">Members are lost</a></li><li><a href="../operate/lost-keys.html">The TPM or the mainboard is gone</a></li><li><a href="../operate/restore.html">Everything is gone</a></li><li><a href="../alerts/index.html">Alerts</a><ul><li><a href="../alerts/machine-lost.html">A machine does not answer</a></li><li><a href="../alerts/machine-core.html">The core on one machine does not answer</a></li><li><a href="../alerts/machine-keys.html">The keys of a machine do not open</a></li><li><a href="../alerts/machine-power.html">The core cannot switch a machine off</a></li><li><a href="../alerts/question.html">Something waits for a person</a></li><li><a href="../alerts/not-ready.html">Something is not ready</a></li><li><a href="../alerts/renewal.html">A certificate or token is not renewed</a></li><li><a href="../alerts/certificate.html">A certificate is not renewed</a></li><li><a href="../alerts/own-rule.html">A rule of yours is broken</a></li><li><a href="../alerts/own-rule-blind.html">A rule of yours has no numbers</a></li><li><a href="../alerts/disk-full.html">The disk of a machine is nearly full</a></li><li><a href="../alerts/volumes-full.html">The disk for volumes is nearly full</a></li><li><a href="../alerts/memory.html">The memory of a machine has errors</a></li><li><a href="../alerts/disk-failing.html">A disk fails or is worn</a></li><li><a href="../alerts/disk-silent.html">A disk does not answer any more</a></li><li><a href="../alerts/volume-taken.html">Another machine took a disk</a></li><li><a href="../alerts/heat.html">A machine is too hot</a></li><li><a href="../alerts/port-down.html">A network port has no link</a></li><li><a href="../alerts/address-nowhere.html">An address is on no machine</a></li><li><a href="../alerts/address-twice.html">Two machines have the same address</a></li><li><a href="../alerts/address-mute.html">A machine cannot tell the others that it has an address</a></li><li><a href="../alerts/address-stranger.html">Somebody else uses an address</a></li><li><a href="../alerts/address-router.html">Not all is well with the routers</a></li><li><a href="../alerts/updates-stopped.html">The updates have stopped</a></li><li><a href="../alerts/updates-skipped.html">A machine was not updated</a></li><li><a href="../alerts/updates-old.html">A machine does not reach its package servers</a></li><li><a href="../alerts/updates-alone.html">A machine may start again by itself</a></li><li><a href="../alerts/ups-battery.html">Machines run on battery</a></li><li><a href="../alerts/ups-silent.html">Nobody knows how the UPS is</a></li><li><a href="../alerts/backup.html">The last backup is too old</a></li><li><a href="../alerts/volume-backup-behind.html">No new backups of a volume</a></li><li><a href="../alerts/volume-backup-unproven.html">Nobody knows whether a backup of a volume can come back</a></li><li><a href="../alerts/backup-data.html">The backup of a database or volume does not work</a></li><li><a href="../alerts/backup-test.html">A backup did not pass its test</a></li><li><a href="../alerts/receiver.html">Alerts do not reach somebody</a></li></ul></li></ul></nav></details>
+<main id="text">
+<article><h1 id="backup-of-volumes">Backup of volumes</h1>
+<p class="lead">A copy of all files of a <code>Volume</code> in a bucket, for the day when the disk is gone. <strong>A <code>Postgres</code> has no backup yet</strong> (planned): take copies with <code>pg_dump</code>.</p>
+<p class="tested no">Nobody has carried this page out as it stands here. Below each command you see why.</p>
+<p>It works for volumes on the disk of a machine, which was tried on a virtual machine, and for <code>class: ceph</code>, which was only tried with a simulated cluster. <code>kermanich plan</code> refuses <code>backup</code> for <code>class: aws</code> (planned). Files on your NFS server need copies of your own.</p>
+<p>It uses the place of <code>kermanich backup setup</code>, and that has to be a bucket: <a href="backup.html">Backup</a>. A folder will not do, and <a href="backup-server.html">a backup server of your own</a> will not yet (planned).</p>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-write-it-to-the-volume">1. Write it to the volume</a></li><li><a href="#2-see-that-it-works">2. See that it works</a></li><li><a href="#3-bring-it-back">3. Bring it back</a></li><li><a href="#4-without-kermanich">4. Without kermanich</a></li><li><a href="#what-goes-and-when">What goes, and when</a></li></ul></nav><h2 id="1-write-it-to-the-volume">1. Write it to the volume<a class="here" href="#1-write-it-to-the-volume" aria-label="Link to: 1. Write it to the volume">#</a></h2>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>kind: Volume
+name: uploads
+spec:
+  size: 100Gi
+  backup: {every: 24h, keep: 30d}</code></pre></div>
+<ul>
+<li><strong>The content is as after a power cut.</strong> All files are from the same moment, and what a program had not written yet is missing. A program that survives a power cut survives this.</li>
+<li><strong>Large files that change are expensive.</strong> Each time, a file that has changed is read from its beginning to its end. Only what is new in it is sent. If a backup takes more than half of <code>every</code>, <code>kermanich get</code> says so: write a longer <code>every</code>.</li>
+<li>Nothing stops while it is made. The program goes on.</li>
+</ul>
+<h2 id="2-see-that-it-works">2. See that it works<a class="here" href="#2-see-that-it-works" aria-label="Link to: 2. See that it works">#</a></h2>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich get Volume/uploads</code></pre><p class="skip">Not tested: needs a bucket. A test of its own does this</p></div>
+<table class="two">
+<thead><tr><th scope="col">Line</th><th scope="col">What it says</th></tr></thead><tbody>
+<tr><td data-of="Line"><div><code>backup</code></div></td><td data-of="What it says"><div>the last good one, or why there is none</div></td></tr>
+<tr><td data-of="Line"><div><code>backupTest</code></div></td><td data-of="What it says"><div>the last backup that really came back, and how long that took</div></td></tr>
+<tr><td data-of="Line"><div><code>backups</code></div></td><td data-of="What it says"><div>every moment that can come back</div></td></tr>
+</tbody></table>
+<p>While a backup is made, tested or brought back, the line also says how far it is, once a minute: <code>60 of 200 files and 30 % of the bytes</code>. With <code>and it waits for memory most of the time</code> the machine is too small for it, or too full. <strong>If nothing at all moves for 30 minutes, it ends as failed</strong> and is tried again. After five minutes already if it only waits for memory.</p>
+<p>What happens by itself:</p>
+<ul>
+<li><strong>The first backup, and then one each week, is brought back for trial</strong>: onto a new disk on the same machine, which goes afterwards. Every file is compared with the volume: content, owner, rights, times, links and attributes. That needs room in the disk for volumes, and memory: about 1 GB for each million files.</li>
+<li><strong>Once a week the member that leads looks at the place</strong>, and reads 5 GiB of it by chance, or all if it is less.</li>
+<li>If one of the two finds something, <strong>no old backup is taken away</strong> until it is good again.</li>
+<li>There are alerts when <a href="../alerts/volume-backup-behind.html">no new one comes</a>, and when <a href="../alerts/volume-backup-unproven.html">nobody knows whether it can come back</a>.</li>
+</ul>
+<p>To read everything that is in the place for one volume, once:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich backup check Volume/uploads</code></pre><p class="skip">Not tested: needs a bucket. A test of its own does this</p></div>
+<h2 id="3-bring-it-back">3. Bring it back<a class="here" href="#3-bring-it-back" aria-label="Link to: 3. Bring it back">#</a></h2>
+<h3 id="the-disk-is-lost">The disk is lost<a class="here" href="#the-disk-is-lost" aria-label="Link to: The disk is lost">#</a></h3>
+<p>Then kermanich asks, and one answer brings the same volume back, under its name and for the same programs:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich why Volume/uploads
+kermanich answer <var>&lt;question&gt;</var> from-backup</code></pre><p class="skip">Not tested: needs a bucket. A test of its own does this</p></div>
+<ul>
+<li><strong>The question says from when the backup is, how many files it has and how large it is.</strong> What was written later is lost. The answer means the backup that the question names. If that one goes before you answer, you are asked again and never get an older one without a word.</li>
+<li>For an older one: <code>from-backup@2026-12-20T04:00:00Z</code>, with a moment from the line <code>backups</code>.</li>
+<li>The program starts when all files are there. If the machine is dead, another one gets the volume. If the old disk is found again before the files are there, nothing is put in its place.</li>
+<li><strong>If the files do not come for 30 minutes, you are asked again.</strong> It goes on trying meanwhile. <code>look-again</code> lets it, and <code>create-empty</code> ends it with an empty disk.</li>
+<li>It is not offered when there is no backup, or when the last one failed its trial. The question says so.</li>
+<li>For a volume with <code>class: aws</code> this answer is (planned). Its backup comes back as a new volume, as below.</li>
+<li><strong>After <code>create-empty</code> this answer is not there any more</strong>, because something may have been written to the empty disk. The backup can still come back as a new volume, as below.</li>
+<li>For a copy of a <code>StatefulService</code> on a dead machine it is offered too. Take it only if the other copies are lost as well: one with old data among newer ones can do harm. Otherwise <code>kermanich operate StatefulService/<var>&lt;name&gt;</var> replace</code> begins with an empty disk, which the program fills from the others.</li>
+</ul>
+<h3 id="you-want-old-files-beside-the-new-ones">You want old files beside the new ones<a class="here" href="#you-want-old-files-beside-the-new-ones" aria-label="Link to: You want old files beside the new ones">#</a></h3>
+<p>Nothing is ever written over a volume. Make a new one that begins with the backup, and let a program use that:</p>
+<div class="block file"><pre tabindex="0" aria-label="Part of a file"><code>kind: Volume
+name: uploads-2
+spec:
+  size: 100Gi
+  from: Volume/uploads@backup/2026-12-21T04:00:00Z</code></pre></div>
+<p>Take the moment from the line <code>backups</code>. If it is wrong, <code>kermanich plan</code> names the newest five. The new volume can be on any machine that has room for it. It is there when all files are, and not before. If they do not come, <code>kermanich get</code> says why.</p>
+<ul>
+<li><strong>Many files need memory.</strong> Bringing them back takes about 1 GB for each million files. If no machine has so much, <code>kermanich plan</code> says it. If one has it and it is taken, <code>kermanich why</code> says it.</li>
+<li><strong>The namespace was deleted and made again:</strong> an owner gives it the old backups with <code>kermanich backup adopt</code>. It lists the volumes and the deleted databases first.</li>
+</ul>
+<h2 id="4-without-kermanich">4. Without kermanich<a class="here" href="#4-without-kermanich" aria-label="Link to: 4. Without kermanich">#</a></h2>
+<p>The backups are ordinary repositories of <a href="https://restic.net">restic</a>. For the day when there is no kermanich, take their password and the right lines with you. As root on a member:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich backup key Volume/uploads -n /shop --to /root/uploads-backup</code></pre><p class="skip">Not tested: needs a bucket. A test of its own does this</p></div>
+<p>The first time it asks for a signature: <a href="approvals.html">Approve a loss</a>. After that run it again within an hour. The folder has the password and a <code>README.txt</code> with the commands. <strong>Whoever has it and reaches the bucket can read all backups of this volume</strong>, so keep it with the recovery key and not on the machine.</p>
+<p>Do it while the volume exists. If you have not, restore the installation first: <a href="restore.html">Everything is gone</a>.</p>
+<h2 id="what-goes-and-when">What goes, and when<a class="here" href="#what-goes-and-when" aria-label="Link to: What goes, and when">#</a></h2>
+<p>Each backup stays for <code>keep</code>. The last good one stays as long as the volume exists. After the delete of the volume all of them stay for <code>keep</code> again.</p>
+</article>
+<nav class="steps" aria-label="Before and next"><a href="../operate/backup.html"><span>Before</span> Backup</a><a href="../operate/backup-server.html"><span>Next</span> A backup server of your own</a></nav>
+</main></div>
+<footer><div class="in"><span>Early work, not ready for production.</span> <span>Apache 2.0. No cookies, no tracking. <a href="https://github.com/kermanich/core/blob/main/docs/operate/volume-backup.md">Source of this page</a></span></div></footer>
+</body></html>
