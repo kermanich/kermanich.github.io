@@ -19,7 +19,7 @@
 <main id="text">
 <article><h1 id="approve-a-loss">Approve a loss</h1>
 <p class="lead">A change that destroys data waits until a person signs it with a key. This page shows how you become that person, and how you sign.</p>
-<p class="tested yes">All commands of this page, except those marked "Not tested", ran on 2026-12-22, on Debian 13, and printed what is shown here. Replace the yellow parts, such as <code><var>&lt;operation&gt;</var></code>, with your own.</p>
+<p class="tested no">The commands of this page changed after their last run on 2026-12-22. Replace the yellow parts, such as <code><var>&lt;operation&gt;</var></code>, with your own.</p>
 <nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#who-may-sign">Who may sign</a></li><li><a href="#sign">Sign</a></li><li><a href="#many-at-once">Many at once</a></li><li><a href="#if-you-do-not-want-it">If you do not want it</a></li></ul></nav><h2 id="who-may-sign">Who may sign<a class="here" href="#who-may-sign" aria-label="Link to: Who may sign">#</a></h2>
 <p>Root on a member adds the first one. After that, each new one needs a signature of those who are there.</p>
 <p>The best key is one that nobody can copy, on a security key such as a YubiKey or in a phone. Make it on your computer:</p>
@@ -59,14 +59,17 @@ Config/word-1 in /words: … waits for a person
 …
   kermanich approve …
 …</code></pre></div>
-<p>If all of it is meant, give all the numbers at once. They are all shown once more. <code>--yes</code> leaves out the last question, which you would answer with <code>12 losses</code>:</p>
+<p>If all of it is meant, sign the whole plan. <code>kermanich status</code> shows its number, too. Every object is shown once more, with what is lost. <code>--yes</code> leaves out the last question, which you would answer with <code>12 losses</code>:</p>
 <div class="block run"><p>On <b>m1</b></p><pre tabindex="0" aria-label="Commands on m1"><code>kermanich approve --yes --key /root/approver \
-  $(kermanich status | sed -n 's/^ *kermanich approve //p')</code></pre></div>
+  --plan $(kermanich status | sed -n 's/.*kermanich approve --plan //p')</code></pre></div>
 <div class="block out"><pre tabindex="0" aria-label="What it prints"><code>…</code></pre></div>
 <ul>
-<li><strong>There may be a second round.</strong> First goes what uses something, and only then what it used. So look at <code>kermanich status</code> again after a minute.</li>
-<li><strong>A yes counts for one hour.</strong> What has not had its turn by then asks again.</li>
-<li><strong>Each one is signed by itself.</strong> With a security key you touch it once for each object.</li>
+<li><strong>Not between an upgrade and its end:</strong> until <code>kermanich upgrade finish</code> it is refused, because the old programs do not know it. Give the numbers then, as above.</li>
+<li><strong>It is one signature</strong>, so with a security key you touch it once. It counts for exactly the objects that you saw, for exactly what they lose, and for a day.</li>
+<li><strong>First goes what uses something</strong>, and only then what it used. You need not come back for what it used.</li>
+<li><strong>Parts ask when it is their turn</strong>, such as the disks of a <code>StatefulService</code>: only its class knows whether they go. <code>kermanich status</code> shows them with the same plan, and one more signature with <code>--plan</code> is enough for all that ask at that moment. Parts can also ask one after the other: with a <code>Postgres</code> it is its service, then its disk, once more before the disk is destroyed for good, and then its password. So look at <code>kermanich status</code> again until nothing waits.</li>
+<li><strong>What is different asks again:</strong> an object that would lose something else, one that a later commit takes away, and one that was back in the files meanwhile. After a restore from a backup every yes that was not used yet is gone. A signature from before the restore counts for nothing in the restored installation, so sign again.</li>
+<li><strong>If only some of them are meant,</strong> give their numbers: <code>kermanich approve op-… op-…</code>. Each of these is signed by itself and counts for one hour, and what they used asks in a second round.</li>
 </ul>
 <h2 id="if-you-do-not-want-it">If you do not want it<a class="here" href="#if-you-do-not-want-it" aria-label="Link to: If you do not want it">#</a></h2>
 <p>Do not sign. Until somebody does, the object works as before, however long that takes. Put it back into the files, and the question is gone.</p>

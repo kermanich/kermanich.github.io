@@ -30,6 +30,7 @@
 <nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#before-you-do-anything">Before you do anything</a></li><li><a href="#new-keys">New keys</a></li><li><a href="#before-you-change-a-mainboard-on-purpose">Before you change a mainboard on purpose</a></li></ul></nav><h2 id="before-you-do-anything">Before you do anything<a class="here" href="#before-you-do-anything" aria-label="Link to: Before you do anything">#</a></h2>
 <p><strong>Was there more than one power cut in a short time?</strong> Then the TPM may refuse everything for minutes or hours, and opens again by itself. The log says so: <code>journalctl -u kermanich-node -n 50</code>. Wait, and make no new keys.</p>
 <p><strong>Is an upgrade not finished?</strong> Then <code>replace-key</code> is refused. <code>kermanich upgrade finish</code> first, or <a href="upgrade.html">go back</a>.</p>
+<p><strong>Was the core restored from a backup while this machine ran on?</strong> Then its keys are still good, and new ones are not the way: <a href="restore.html#machines-that-ran-on">Machines that ran on</a>.</p>
 <h2 id="new-keys">New keys<a class="here" href="#new-keys" aria-label="Link to: New keys">#</a></h2>
 <p>On a member:</p>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich node replace-key m2</code></pre><p class="skip">Not tested: needs a machine whose TPM has gone. A test of its own does this, with TPMs in software</p></div>

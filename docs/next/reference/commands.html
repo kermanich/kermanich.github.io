@@ -549,14 +549,15 @@ kermanich apply targets/dev --expect 3f2a77ab</code></pre></div>
 <tr><td data-of="Option"><div><code>[OBJECT]</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Such as Service/shop.</div></td></tr>
 <tr><td data-of="Option"><div><code>[PATH=VALUE]</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Fields as <code>kermanich get -o yaml</code> shows them, such as copies=3. <code>image</code>, <code>command</code>, <code>args</code> and <code>env</code> are those of the main container. Nothing after the <code>=</code> takes the field away.</div></td></tr>
 <tr><td data-of="Option"><div><code>--from &lt;FOLDER&gt;</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Instead: everything in which the files of this target differ from what runs.</div></td></tr>
-<tr><td data-of="Option"><div><code>-n, --namespace &lt;NAMESPACE&gt;</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Namespace, such as /shop. Not needed when the name is unique. Or the variable <code>KERMANICH_NAMESPACE</code>.</div></td></tr>
+<tr><td data-of="Option"><div><code>-n, --namespace &lt;NAMESPACE&gt;</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Namespace, such as /shop. Not needed when the name is unique. With --from: the environment that gets the change, and not the target itself. Or the variable <code>KERMANICH_NAMESPACE</code>.</div></td></tr>
 <tr><td data-of="Option"><div><code>--for &lt;TIME&gt;</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>How long it stays, such as 30m. Default: 2h, at most 7d.</div></td></tr>
 <tr><td data-of="Option"><div><code>--wait &lt;TIME&gt;</code></div></td><td data-of="Default"><div><code>10m</code></div></td><td data-of="Meaning"><div>How long to wait until the changed programs serve and the old ones are gone. 0: not at all.</div></td></tr>
 <tr><td data-of="Option"><div><code>--plan</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Only show what it would change.</div></td></tr>
 </tbody></table>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich patch Service/shop copies=3 --for 30m
 kermanich patch Service/shop env.LOG_LEVEL=debug --plan
-kermanich patch --from targets/dev</code></pre></div>
+kermanich patch --from targets/dev
+kermanich patch --from targets/dev --namespace /test/shop-3</code></pre></div>
 <h3 id="kermanich-patch-list">kermanich patch list<a class="here" href="#kermanich-patch-list" aria-label="Link to: kermanich patch list">#</a></h3>
 <p>What lies over which target, by whom and until when.</p>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich patch list [options]</code></pre></div>
@@ -808,10 +809,11 @@ kermanich secret set Secret/shop --key password &lt; password.txt
 kermanich secret set Secret/shop-tls --file tls.crt=shop.crt --file tls.key=shop.key</code></pre></div>
 <h2 id="kermanich-approve">kermanich approve<a class="here" href="#kermanich-approve" aria-label="Link to: kermanich approve">#</a></h2>
 <p>Sign that something may be lost, after showing what.</p>
-<div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich approve &lt;OPERATIONS&gt; [options]</code></pre></div>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich approve [OPERATIONS] [options]</code></pre></div>
 <table>
 <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
-<tr><td data-of="Option"><div><code>&lt;OPERATIONS&gt;</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>IDs from <code>kermanich operations</code>.</div></td></tr>
+<tr><td data-of="Option"><div><code>[OPERATIONS]</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>IDs from <code>kermanich operations</code>.</div></td></tr>
+<tr><td data-of="Option"><div><code>--plan &lt;PLAN&gt;</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Everything that waits with this plan, with one signature. <code>kermanich status</code> shows the plan.</div></td></tr>
 <tr><td data-of="Option"><div><code>-k, --key &lt;KEY&gt;</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Key to sign with. A <code>.pub</code> file uses the key in ssh-agent. Default: ~/.ssh/id_ed25519_sk.</div></td></tr>
 <tr><td data-of="Option"><div><code>--print</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Print what has to be signed, for <code>kermanich sign</code> on the machine with the key.</div></td></tr>
 <tr><td data-of="Option"><div><code>--content &lt;CONTENT&gt;</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>What was signed elsewhere, as <code>--print</code> gave it. The signature comes from standard input.</div></td></tr>
@@ -1250,8 +1252,11 @@ kermanich member hand-over --to m2</code></pre></div>
 <tr><td data-of="Option"><div><code>&lt;PERSON&gt;</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>Name of a person, or <code>group:</code> and a name of the provider.</div></td></tr>
 <tr><td data-of="Option"><div><code>&lt;ROLE&gt;</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>planner (plans files and sees nothing else, for CI), viewer, tester (takes environments, and does everything in its own), developer (changes what runs), operator (permits, drains) or owner (roles, exec).</div></td></tr>
 <tr><td data-of="Option"><div><code>-n, --namespace &lt;NAMESPACE&gt;</code></div></td><td data-of="Default"><div><code>/</code></div></td><td data-of="Meaning"><div>In this one, and in everything below it.</div></td></tr>
+<tr><td data-of="Option"><div><code>--keep</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>If this is the first role or share: also give the shares for what is in use, so nothing stops.</div></td></tr>
+<tr><td data-of="Option"><div><code>--yes</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Do it although names or accounts in use stop.</div></td></tr>
 </tbody></table>
-<div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich role grant kim developer -n /shop
+<div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich role grant kim owner --keep
+kermanich role grant kim developer -n /shop
 kermanich role grant group:operators operator</code></pre></div>
 <h3 id="kermanich-role-revoke">kermanich role revoke<a class="here" href="#kermanich-role-revoke" aria-label="Link to: kermanich role revoke">#</a></h3>
 <p>Take the role away that somebody has in this namespace.</p>
@@ -1276,6 +1281,8 @@ kermanich role grant group:operators operator</code></pre></div>
 <tr><td data-of="Option"><div><code>&lt;NAME&gt;</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>The zone, such as corp.example.</div></td></tr>
 <tr><td data-of="Option"><div><code>&lt;NAMESPACE&gt;</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>This one, and everything below it.</div></td></tr>
 <tr><td data-of="Option"><div><code>--remove</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Take it back.</div></td></tr>
+<tr><td data-of="Option"><div><code>--keep</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>If this is the first role or share: also give the shares for what is in use, so nothing stops.</div></td></tr>
+<tr><td data-of="Option"><div><code>--yes</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Do it although names or accounts in use stop.</div></td></tr>
 </tbody></table>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich share zone example.com /shop</code></pre></div>
 <h3 id="kermanich-share-account">kermanich share account<a class="here" href="#kermanich-share-account" aria-label="Link to: kermanich share account">#</a></h3>
@@ -1287,6 +1294,8 @@ kermanich role grant group:operators operator</code></pre></div>
 <tr><td data-of="Option"><div><code>&lt;NAMESPACE&gt;</code></div></td><td data-of="Default"><div><strong>required</strong></div></td><td data-of="Meaning"><div>This one, and everything below it.</div></td></tr>
 <tr><td data-of="Option"><div><code>--manage</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Also change it, not only look.</div></td></tr>
 <tr><td data-of="Option"><div><code>--remove</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Take it back.</div></td></tr>
+<tr><td data-of="Option"><div><code>--keep</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>If this is the first role or share: also give the shares for what is in use, so nothing stops.</div></td></tr>
+<tr><td data-of="Option"><div><code>--yes</code></div></td><td data-of="Default"><div></div></td><td data-of="Meaning"><div>Do it although names or accounts in use stop.</div></td></tr>
 </tbody></table>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich share account 123456789012 /shop --manage</code></pre></div>
 <h2 id="kermanich-limit">kermanich limit<a class="here" href="#kermanich-limit" aria-label="Link to: kermanich limit">#</a></h2>
@@ -1438,7 +1447,7 @@ kermanich authority root 2</code></pre></div>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich authority new
 kermanich authority new --only example.com</code></pre></div>
 <h3 id="kermanich-authority-use">kermanich authority use<a class="here" href="#kermanich-authority-use" aria-label="Link to: kermanich authority use">#</a></h3>
-<p>Sign with this one from now on. Every page gets a new certificate within about ten minutes.</p>
+<p>Sign with this one from now on. Every page gets a new certificate, which can take up to a quarter of an hour.</p>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich authority use &lt;NUMBER&gt;</code></pre></div>
 <table>
 <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
@@ -1555,7 +1564,7 @@ kermanich signin --out</code></pre></div>
 </tbody></table>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich person accept <var>&lt;code&gt;</var> --as kim</code></pre></div>
 <h3 id="kermanich-person-block">kermanich person block<a class="here" href="#kermanich-person-block" aria-label="Link to: kermanich person block">#</a></h3>
-<p>Signed out at once, on every computer, and cannot sign in.</p>
+<p>Shut somebody out at once: signed out everywhere, no new sign-in, and their keys and roles open nothing. The name may also be one that has only a key or a role.</p>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich person block &lt;NAME&gt;</code></pre></div>
 <table>
 <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
@@ -1563,7 +1572,7 @@ kermanich signin --out</code></pre></div>
 </tbody></table>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich person block kim</code></pre></div>
 <h3 id="kermanich-person-unblock">kermanich person unblock<a class="here" href="#kermanich-person-unblock" aria-label="Link to: kermanich person unblock">#</a></h3>
-<p>They may sign in again.</p>
+<p>Their keys and roles count again, and they may sign in.</p>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich person unblock &lt;NAME&gt;</code></pre></div>
 <table>
 <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>
@@ -1571,7 +1580,7 @@ kermanich signin --out</code></pre></div>
 </tbody></table>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich person unblock kim</code></pre></div>
 <h3 id="kermanich-person-remove">kermanich person remove<a class="here" href="#kermanich-person-remove" aria-label="Link to: kermanich person remove">#</a></h3>
-<p>Forget them. Take their roles away first.</p>
+<p>Forget them and their keys. Take their roles away first.</p>
 <div class="block "><pre tabindex="0" aria-label="Text"><code>kermanich person remove &lt;NAME&gt;</code></pre></div>
 <table>
 <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody>

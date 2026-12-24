@@ -27,7 +27,7 @@
 <nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-steps">The steps</a></li><li><a href="#when-it-does-not-get-on">When it does not get on</a></li><li><a href="#what-never-happens">What never happens</a></li></ul></nav><h2 id="the-steps">The steps<a class="here" href="#the-steps" aria-label="Link to: The steps">#</a></h2>
 <p><strong>1. Read.</strong> The core looks at your Git server every 30 seconds, or at once after <code>kermanich sync</code>. <code>kermanich apply</code> sends files from your computer instead. Only a commit that follows the last one counts. If somebody rewrote the history, nothing happens until a person says that it is right.</p>
 <p><strong>2. Check.</strong> All files of the target are read together. <strong>One mistake stops all of it</strong>, and the last good state stays. You see the same mistakes on your computer with <a href="../develop/check.html"><code>kermanich check</code></a>.</p>
-<p><strong>3. Plan.</strong> The core compares three things: your files, what it wrote down before, and what is really there. The result is a list of lines. <code>kermanich plan</code> shows it and changes nothing. Each line says how sure it is:</p>
+<p><strong>3. Plan.</strong> The core compares three things: your files, what it wrote down before, and what is really there. The result is a list of lines. <code>kermanich plan</code> shows it and changes nothing. Each line says at its end, in brackets, how sure it is:</p>
 <table class="two">
 <thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody>
 <tr><td data-of="Word"><div><code>exact</code></div></td><td data-of="Meaning"><div>This will happen</div></td></tr>

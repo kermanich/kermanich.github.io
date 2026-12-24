@@ -51,10 +51,18 @@ kermanich backup list</code></pre><p class="skip">Not tested: needs two releases
 <p>If nobody has installed a root of a machine, do only step 3, also after <code>finish</code>.</p>
 <p>If you go back to the older version, before you finish, nothing changes either: each machine signs with its own root all the time.</p>
 <p><code>doctor</code> of the new version and the plan below say the same about your machines.</p>
+<h3 id="if-you-have-blocked-somebody">If you have blocked somebody<a class="here" href="#if-you-have-blocked-somebody" aria-label="Link to: If you have blocked somebody">#</a></h3>
+<p>From this version on, <code>kermanich person block</code> also stops the keys and roles of that person, and a login of the same name on a member. That goes for people whom you blocked before, too. <strong>But it counts only when every member runs the new version:</strong> until then a member with the old one can still let them in. So do not wait for the upgrade:</p>
+<ol>
+<li>See who is blocked: <code>kermanich person list</code>. Take their keys and roles away now, and close their logins on the members: <code>kermanich key remove <var>&lt;fingerprint&gt;</var></code> for each in <code>kermanich key list</code>, and <code>kermanich role revoke <var>&lt;name&gt;</var> -n <var>&lt;namespace&gt;</var></code> for each in <code>kermanich role list</code>.</li>
+<li>Does a program use the key of somebody who is blocked? It stops working with the new version. Give it a key with a name of its own first.</li>
+<li>When all members are on the new version, look at <code>kermanich person list</code> and <code>kermanich key list</code> once more. Keys of blocked people say <code>blocked</code> there.</li>
+</ol>
+<p>If you go back to the old version, a block stops no keys any more. The rest of it: <a href="people.html#when-somebody-leaves">When somebody leaves</a>.</p>
 <h2 id="2-see-what-would-happen">2. See what would happen<a class="here" href="#2-see-what-would-happen" aria-label="Link to: 2. See what would happen">#</a></h2>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>/root/new/kermanich upgrade --from /root/new --plan</code></pre><p class="skip">Not tested: needs two releases. The test of upgrades does this on three machines</p></div>
 <p>Use the <code>kermanich</code> of the new release. If you have machines of both kinds, x86-64 and ARM64, give <code>--from</code> twice.</p>
-<p>It compares every program with the list in <code>manifest.json</code>, and shows all steps and what it will do about the backup. Only the next release is possible: never leave one out.</p>
+<p>It compares every program with the list in <code>manifest.json</code>, and shows all steps and what it will do about the backup. Only the next release is possible: never leave one out. The versions of 23 December 2026 and of the night of 24 December (<code>core</code> 100f41d) can both go straight to this one. The jump from the one of 23 December was tried too: <a href="#what-was-tried">What was tried</a>.</p>
 <h2 id="3-do-it">3. Do it<a class="here" href="#3-do-it" aria-label="Link to: 3. Do it">#</a></h2>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>/root/new/kermanich upgrade --from /root/new</code></pre><p class="skip">Not tested: needs two releases. The test of upgrades does this on three machines</p></div>
 <p>Members come first, one by one, and the one that leads is the last. Then the other machines. After each step it waits until everything is well again.</p>
@@ -67,10 +75,26 @@ kermanich backup list</code></pre><p class="skip">Not tested: needs two releases
 <p>A machine that is off can be left out: <code>--without <var>&lt;machine&gt;</var></code>, also if <code>--at</code> names it. It needs the upgrade before you finish: when it is back, run the same command again without this option. <strong>Of three members none may be off:</strong> while another one is replaced, there would be no majority, so the upgrade does not begin.</p>
 <p>With one member the core is away for some seconds. Programs do not notice.</p>
 <p>A backup of a volume that is being made meanwhile goes on, and so does a new disk that is being filled from one. That was tried on one machine, forward and back.</p>
-<p><strong>What was tried from the version of 23 December 2026,</strong> on four virtual machines of which three were members: forward, back, all machines without power at once, forward again, and <code>finish</code>. The programs and two databases ran on without a new start, except when the power was gone, and all rows were there. Not shown there: the content of a plain <code>Volume</code>. The check did not find its file, also not before the upgrade.</p>
+<h3 id="what-was-tried">What was tried<a class="here" href="#what-was-tried" aria-label="Link to: What was tried">#</a></h3>
+<p>On 24 December 2026, on four virtual machines of which three were members. Once from the version of the night of 24 December (<code>core</code> 100f41d), and once from the one of 23 December (<code>core</code> 97560cc) straight to this one. Both runs did the same, one after the other:</p>
+<ol>
+<li>The upgrade, and the way back.</li>
+<li>All machines lost their power at once. The upgrade began as soon as they answered again, and went through.</li>
+<li>The way back once more, and then the upgrade without the fourth machine, which was left out with <code>--without</code>. <code>finish</code> was refused and named that machine. The same command without the option brought it up to date.</li>
+<li><code>kermanich upgrade finish</code>. After that there was no way back.</li>
+</ol>
+<ul>
+<li><strong>What ran went on.</strong> After each upgrade, after the way back and after <code>finish</code> the same copies of the programs ran, and none was started anew, except when the power was gone. The file on a volume was there each time, and a stored secret had the same value.</li>
+<li><strong>What is new waited until <code>finish</code>.</strong> One signature for a whole plan was refused before. From the version of 23 December the role <code>tester</code> was refused too, and the plan said to finish the upgrade first. From the one of 24 December that role could be given during the upgrade.</li>
+<li><strong>Only from the version of 24 December,</strong> in an installation for tests: a patch that was laid before the upgrade stayed all the time, and a second one could be laid and dropped at each step.</li>
+</ul>
+<p>There was no database in these two runs.</p>
+<p><strong>An earlier run,</strong> from the version of 23 December to a state from shortly before the one of 24 December, on four virtual machines of which three were members: forward, back, all machines without power at once, forward again, and <code>finish</code>. The programs and two databases ran on without a new start, except when the power was gone, and all rows were there. Not shown there: the content of a plain <code>Volume</code>. The check did not find its file, also not before the upgrade.</p>
 <h2 id="4-look-at-it-for-some-days">4. Look at it for some days<a class="here" href="#4-look-at-it-for-some-days" aria-label="Link to: 4. Look at it for some days">#</a></h2>
 <p><code>kermanich status</code>, <code>kermanich alert</code>, and your own numbers.</p>
-<p><strong>New things of the release wait until you finish</strong>, because the old programs could not read them if you go back. If you use one too early, <code>kermanich plan</code> or the command says <code>finish the upgrade first</code>, and nothing was changed. After an upgrade from the sources of the morning of 23 December 2026 these are:</p>
+<p><strong>New things of the release wait until you finish</strong>, because the old programs could not read them if you go back. If you use one too early, <code>kermanich plan</code> or the command says <code>finish the upgrade first</code>, and nothing was changed. What waits depends on the version that you come from:</p>
+<p><strong>From the version of the night of 24 December 2026 (<code>core</code> 100f41d),</strong> if you had finished the upgrade to it, or installed it anew: only one signature for a whole plan, <code>kermanich approve --plan <var>&lt;number&gt;</var></code>. All that you have used until now goes on during the upgrade.</p>
+<p><strong>From the version of 23 December 2026,</strong> or if you never ran <code>kermanich upgrade finish</code> for the one of 24 December: that, and also these. One <code>kermanich upgrade finish</code> at the end is enough for all.</p>
 <ul>
 <li><code>Volume</code>: <code>backup</code>, a <code>from</code> with <code>@backup/</code>, and the operation <code>backup-key</code>. <code>backup</code> in the <code>volumes</code> of a <code>StatefulService</code> too</li>
 <li><code>Postgres</code>: <code>class: production</code> (planned), <code>backup</code>, <code>from</code>, <code>movedTo</code>, the role <code>restore</code> in <code>access</code>, and the operations <code>update</code> and <code>new-backup-key</code></li>

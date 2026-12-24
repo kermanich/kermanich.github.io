@@ -32,34 +32,26 @@
 <p>A role counts in a namespace and everything below it. <strong>Without <code>--namespace</code> it counts for the whole installation.</strong> Some things concern everybody, such as machines, alerts and <code>kermanich status</code>. They need a role for the whole installation: <a href="../reference/roles.html#by-role">Roles and rights</a>.</p>
 <p><strong>Destroying data is no role.</strong> It needs a <a href="approvals.html">signature</a> with a key, whatever role somebody has.</p>
 <div class="note">
-<p>The first role ends the rule that the whole group <code>kermanich</code> may do everything. So give yourself <code>owner</code> first, for the whole installation: <code>kermanich role grant <var>&lt;you&gt;</var> owner</code>. <strong>But do the next part before that:</strong> the first role also takes names and cloud accounts away from namespaces that have no share.</p>
+<p>The first role ends the rule that the whole group <code>kermanich</code> may do everything. So give yourself <code>owner</code> first, for the whole installation: <code>kermanich role grant <var>&lt;you&gt;</var> owner</code>. If names or cloud accounts are in use, the command asks first what to do with them, as the next part says.</p>
 </div>
 <h3 id="before-the-first-role">Before the first role<a class="here" href="#before-the-first-role" aria-label="Link to: Before the first role">#</a></h3>
-<p>Until there is a role or a share, every namespace may use every name in a <code>Domain</code> and every account of a cloud. <strong>The first role or the first share ends that for all namespaces but <code>/</code>.</strong> From then on each one needs a share for what it uses, <strong>also for what it has already</strong>. No command warns you. So do this first, on a member, as root:</p>
-<ol>
-<li><p>Look what is in use:</p>
-<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich get Domain -o yaml
-kermanich status aws</code></pre><p class="skip">Not tested: only before the first role in an installation that is in use</p></div>
-<p>The first one shows each name as <code>dnsName</code>, with its <code>namespace</code>. The second one shows each account with the folder of its target, and the <code>target.yaml</code> there names the namespace. Objects of a target can also be in other namespaces.</p>
-</li>
-<li><p>Write a line for each zone and for each account that a namespace uses. <code>--manage</code> belongs to those whose target has <code>manage: true</code>:</p>
-<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich share zone example.com /shop
-kermanich share account 123456789012 /shop --manage</code></pre><p class="skip">Not tested: only before the first role in an installation that is in use</p></div>
-<p>A share counts for the namespace and everything below it. With <code>/</code> in place of <code>/shop</code> it counts for all, and then nothing changes for this zone or account.</p>
-</li>
-<li><p>Run all lines right after each other. The first one already limits all other namespaces, until their own line has run.</p>
-</li>
-<li><p>Compare with <code>kermanich share list</code>, and then give the first role.</p>
-</li>
-</ol>
-<p><strong>If you forgot it,</strong> nothing is deleted, and the missing share brings all back within some minutes. Until then:</p>
+<p>Until there is a role or a share, every namespace may use every name in a <code>Domain</code> and every account of a cloud. <strong>The first role or the first share ends that for all namespaces but <code>/</code>.</strong> From then on each one needs a share for what it uses, also for what it has already.</p>
+<p>If something in use would stop, the command changes nothing. It lists what would stop and the commands for the missing shares:</p>
+<div class="block "><pre tabindex="0" aria-label="Text"><code>error: nothing was changed. With the first role, a namespace needs a share for each name and each account of a cloud, also for those in use. These would stop:
+       /shop: the name pay.example.com (Domain/pay)
+       /shop: changes in the account 123456789012 (targets/shop)
+  next: kermanich role grant ann owner --keep
+          gives the missing shares in the same step, and nothing stops
+        or give them yourself, one right after the other:
+          kermanich share zone pay.example.com /shop --yes
+          kermanich share account 123456789012 /shop --manage
+        or let them stop: kermanich role grant ann owner --yes</code></pre></div>
 <ul>
-<li><code>kermanich get Domain</code> says <code>this namespace has no share of the zone: kermanich share zone</code>. Programs inside get no answer for an internal name.</li>
-<li>A certificate from an authority is not renewed. The old one stays in use, and after its end browsers warn. You get an <a href="../alerts/certificate.html">alert</a> weeks before, if you have alerts set up.</li>
-<li>Nothing is changed in the account any more. <code>kermanich why</code> then says <code>this target only observes</code> and advises <code>manage: true</code>. <strong>That advice is wrong here:</strong> the share is missing.</li>
-<li><code>kermanich plan</code> and <code>kermanich apply</code> refuse such a target, and name the share that is missing.</li>
+<li><strong><code>--keep</code> is right for most.</strong> Each namespace gets a share for the names and accounts that it uses now, in the same step as the role. A share is also good for names below its own (<code>a.pay.example.com</code>) and for namespaces below its own. Look at them afterwards with <code>kermanich share list</code>, and take away what should not be: <code>kermanich share zone <var>&lt;name&gt;</var> <var>&lt;namespace&gt;</var> --remove</code>.</li>
+<li><strong>Your own shares are wider:</strong> <code>kermanich share zone example.com /shop</code> is good for all names that end with <code>example.com</code>. A share counts for the namespace and everything below it, and with <code>/</code> for all. Only the first one needs <code>--yes</code>. It already limits all others, until their own line has run.</li>
+<li><strong><code>--yes</code> alone</strong> takes the names and accounts away. Nothing is deleted, and a missing share brings all back within some minutes. Until then programs inside get no answer for an internal name, a certificate from an authority is not renewed, and nothing is changed in the account. <code>kermanich why</code> names the share that is missing.</li>
 </ul>
-<p>This is read in the code. It was not run on machines.</p>
+<p>The same question comes later when you take away a share with <code>--remove</code> and something in use still needs it, or give one that allows less than before. Then <code>--yes</code> goes on. Taking a role away never stops a name or an account.</p>
 <h2 id="somebody-with-a-key">Somebody with a key<a class="here" href="#somebody-with-a-key" aria-label="Link to: Somebody with a key">#</a></h2>
 <p>On their computer:</p>
 <div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich key new</code></pre><p class="skip">Not tested: needs a second computer</p></div>
@@ -94,17 +86,23 @@ kermanich role grant ann developer --namespace /shop</code></pre><p class="skip"
 <p>Google has no groups. With a provider that has them, add <code>--groups groups</code>, and then give a role to a whole group: <code>kermanich role grant group:ops operator --namespace /shop</code>. Its people come in without <code>accept</code>.</p>
 <p>On another computer they use <code>kermanich signin</code>, with the code from there at the console.</p>
 <h2 id="when-somebody-leaves">When somebody leaves<a class="here" href="#when-somebody-leaves" aria-label="Link to: When somebody leaves">#</a></h2>
-<p><strong><code>kermanich person block</code> alone is not enough:</strong> it ends only what came through your sign-in provider. With a key, or with a login on a member, they still get in, and an <code>owner</code> could lift the block: <a href="../reference/known-faults.html#somebody-who-is-blocked-still-gets-in-with-their-key">Known faults</a>. So do all of this, in this order, as root on a member:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich person block ann</code></pre><p class="skip">Not tested: needs a person to block. A test of its own does this</p></div>
+<p>This shuts out the name <code>ann</code>, at once and everywhere: signed out of the console and of every computer, no new sign-in, and their keys and roles open nothing. What is open ends within a few seconds. The answer lists what was stopped. It also works for somebody who has only a key or a role and never came through your provider.</p>
+<div class="note">
+<p><strong>The version from the night of 24 December 2026 (<code>core</code> 100f41d) does not do this yet.</strong> There a block ends only what came through your provider. Until you have upgraded, also take away each key (<code>kermanich key remove <var>&lt;fingerprint&gt;</var></code>) and each role (<code>kermanich role revoke ann -n <var>&lt;namespace&gt;</var></code>), and look at both lists once more at the end.</p>
+</div>
+<p><strong>A block does not cover everything.</strong> Do this too, right after it, as root on a member:</p>
 <ol>
-<li><strong>Their logins on the members.</strong> Whoever is root there may do everything, and can add a key. Close the login of each member, and take them out of the group <code>kermanich</code>.</li>
-<li><strong>Their keys.</strong> <code>kermanich key list</code> shows each key, whose it is, and who added it under <code>BY</code>. Remove theirs, and also those that they added and nobody else knows: <code>kermanich key remove <var>&lt;fingerprint&gt;</var></code>. What is open with it ends within some seconds.</li>
-<li><strong>Their roles.</strong> <code>kermanich role list</code> shows them. Take away each one, with its namespace: <code>kermanich role revoke ann -n /shop</code>. If theirs is the last role of all, give yourself one first: without any role the whole group <code>kermanich</code> may do everything again.</li>
-<li><strong>Their sign-in.</strong> <code>kermanich person block ann</code> signs them out at the console and on every computer that they allowed there, and ends what they had through a group of the provider. If it says <code>nobody is called ann</code>, they never came through the provider, and there is nobody to block yet. Then take them out of every group there that has a role here.</li>
-<li><strong>Their signature.</strong> If they are in <code>kermanich approver list</code>: <code>kermanich approver remove ann</code>. It waits for signatures.</li>
-<li><strong>Look once more</strong> at <code>kermanich key list</code> and <code>kermanich role list</code>. Until step 4 an <code>owner</code> could still have changed something there.</li>
+<li><strong>Their logins on the members.</strong> Whoever is root there may do everything, also after a block. Close the login of each member, and take them out of the group <code>kermanich</code>.</li>
+<li><strong>Keys and roles under another name.</strong> An owner can have added a key for a second name and given it a role. With that they still get in, and could lift the block. <code>kermanich key list</code> and <code>kermanich role list</code> show under <code>BY</code> who added each one. Remove what nobody else knows: <code>kermanich key remove <var>&lt;fingerprint&gt;</var></code>, <code>kermanich role revoke <var>&lt;name&gt;</var> -n <var>&lt;namespace&gt;</var></code>. Then look once more that <code>kermanich person list</code> still says <code>blocked</code>.</li>
+<li><strong>Their signature.</strong> An approver key lets nobody in, but what it signs still counts, whoever brings it. If the answer says that there is an approver of this name: <code>kermanich approver remove ann</code>. It waits for signatures of the others.</li>
+<li><strong>Your provider.</strong> Take them out of every group there that has a role here.</li>
+<li><strong>CI.</strong> A rule that they made goes on: <code>kermanich ci list</code>.</li>
 </ol>
-<p>Did they have the <a href="#the-key-for-the-worst-day">key for the worst day</a> in their hands? It stands in <code>kermanich key list</code> as <code>administrator</code>, and may do everything. Make a new one, and remove the old one.</p>
-<p>Leave them blocked, and do not run <code>kermanich person remove</code>. Somebody who is removed can come in again if your provider still has them in a group with a role.</p>
+<p>Did they have the <a href="#the-key-for-the-worst-day">key for the worst day</a> in their hands? It stands in <code>kermanich key list</code> as <code>administrator</code>, may do everything, and is not blocked with them. Make a new one, and remove the old one.</p>
+<p><strong>To undo it:</strong> <code>kermanich person unblock ann</code>. Keys and roles count again. Signing in is needed again.</p>
+<p><strong>Leave them blocked</strong> if your provider still has them in a group with a role: somebody who is removed can come in again. <code>kermanich person remove ann</code> forgets the person together with their keys, and wants the roles gone first, so a later person called <code>ann</code> gets nothing of theirs.</p>
+<p>Nobody can block themselves, <code>root</code> or <code>administrator</code>. So somebody can always undo a block.</p>
 <p>Blocking them only at the provider counts when their session ends, after at most 12 hours, and does nothing about keys.</p>
 <h2 id="the-key-for-the-worst-day">The key for the worst day<a class="here" href="#the-key-for-the-worst-day" aria-label="Link to: The key for the worst day">#</a></h2>
 <p>If the provider is down and everybody has lost their key, root on a member still gets in. For the day when that is not possible either:</p>

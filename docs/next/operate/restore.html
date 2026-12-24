@@ -24,7 +24,7 @@
 <div class="note">
 <p><strong>For a drill, use a machine that cannot reach the real ones.</strong> After step 4 it does everything that the real installation does, also in your clouds.</p>
 </div>
-<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-an-empty-machine">1. An empty machine</a></li><li><a href="#2-restore">2. Restore</a></li><li><a href="#3-look-before-anything-happens">3. Look, before anything happens</a></li><li><a href="#4-let-it-work">4. Let it work</a></li><li><a href="#5-decide-about-the-disks">5. Decide about the disks</a></li><li><a href="#6-make-it-whole">6. Make it whole</a></li><li><a href="#when-is-it-over">When is it over?</a></li></ul></nav><h2 id="1-an-empty-machine">1. An empty machine<a class="here" href="#1-an-empty-machine" aria-label="Link to: 1. An empty machine">#</a></h2>
+<nav class="on" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-an-empty-machine">1. An empty machine</a></li><li><a href="#2-restore">2. Restore</a></li><li><a href="#3-look-before-anything-happens">3. Look, before anything happens</a></li><li><a href="#4-let-it-work">4. Let it work</a></li><li><a href="#5-decide-about-the-disks">5. Decide about the disks</a></li><li><a href="#machines-that-ran-on">Machines that ran on</a></li><li><a href="#6-make-it-whole">6. Make it whole</a></li><li><a href="#when-is-it-over">When is it over?</a></li></ul></nav><h2 id="1-an-empty-machine">1. An empty machine<a class="here" href="#1-an-empty-machine" aria-label="Link to: 1. An empty machine">#</a></h2>
 <p>Debian 13 and the programs in <code>/root/kermanich</code>, as in <a href="install.html">Install a production cluster</a>. Use the same release as before. Here it is called <code>m5</code>.</p>
 <p>If the backups are in a folder, mount it at the same place. For a bucket have the credentials there.</p>
 <p>What belongs to a machine is not in the backup. If the old ones had their own <code>node.yaml</code>, with an LVM group for example, write it again now.</p>
@@ -44,18 +44,14 @@ Restored from …
 <li>Try another backup, on an empty machine again, with <code>--backup <var>&lt;name&gt;</var></code>. The names are those of the files in the place of the backups. They begin with the time.</li>
 <li>If no backup has them, you can go on without. Programs that use a missing secret do not start until you <a href="../concepts/secrets.html#changing-it">set it again</a>. A volume whose key is missing cannot be opened by anybody.</li>
 </ul>
-<p><strong>Was a deletion signed in the hour before this backup, and taken back later?</strong> The restored installation does not know that it was taken back. A signature counts for one hour, and one that was not used yet is in the backup. So if you go on within that hour, the object is deleted without a question. <code>kermanich status</code> does not name such a deletion, but <code>kermanich operations</code> does: it says <code>Permitted</code>. If there is one that you do not want, do one of these before step 4:</p>
-<ul>
-<li>Take it back again: <code>kermanich undelete <var>&lt;object&gt;</var> -n <var>&lt;namespace&gt;</var></code>.</li>
-<li>Or wait until an hour has gone since the backup was made. <code>kermanich status</code> says from when it is. After that you are asked again.</li>
-</ul>
-<p>This was read in the code. Nobody has tried it.</p>
+<p><strong>What was allowed before is asked again.</strong> A signature or an answer that had no effect yet when the backup was made does not count any more. <code>kermanich status</code> shows the question again. That holds also for a deletion that had begun: a disk that a machine was told to destroy is kept until somebody signs again. The exception is a test environment whose end had begun: its disks are still deleted.</p>
+<p>Everybody signs in again. Tokens for new machines and members, and CI jobs that ran at the time of the backup, are not accepted any more: make a new token, and run the job again. This was tested with simulated machines and storage, not on real ones.</p>
 <p><strong>Was somebody blocked, or a right taken away, after this backup was made?</strong> The restored installation does not know that. Roles, people, keys, approvers and CI rules are as they were at the moment of the backup, so whoever lost their access since then has it again. Go through these lists now, and take away again what should be gone:</p>
 <table class="two">
 <thead><tr><th scope="col">Look at</th><th scope="col">Take it away again with</th></tr></thead><tbody>
-<tr><td data-of="Look at"><div><code>kermanich person list</code></div></td><td data-of="Take it away again with"><div><code>kermanich person block <var>&lt;name&gt;</var></code>, which also signs them out</div></td></tr>
+<tr><td data-of="Look at"><div><code>kermanich person list</code></div></td><td data-of="Take it away again with"><div><code>kermanich person block <var>&lt;name&gt;</var></code>, which also signs them out and stops their keys and roles</div></td></tr>
 <tr><td data-of="Look at"><div><code>kermanich role list</code></div></td><td data-of="Take it away again with"><div><code>kermanich role revoke <var>&lt;person&gt;</var> -n <var>&lt;namespace&gt;</var></code>, with the namespace from the list</div></td></tr>
-<tr><td data-of="Look at"><div><code>kermanich key list</code></div></td><td data-of="Take it away again with"><div><code>kermanich key remove <var>&lt;fingerprint&gt;</var></code>. Blocking a person does not take their keys away</div></td></tr>
+<tr><td data-of="Look at"><div><code>kermanich key list</code></div></td><td data-of="Take it away again with"><div><code>kermanich key remove <var>&lt;fingerprint&gt;</var></code>. The keys of somebody who is blocked say <code>blocked</code> and open nothing</div></td></tr>
 <tr><td data-of="Look at"><div><code>kermanich approver list</code></div></td><td data-of="Take it away again with"><div><code>kermanich approver remove <var>&lt;name&gt;</var></code>. It waits for signatures, and says which command to sign with</div></td></tr>
 <tr><td data-of="Look at"><div><code>kermanich ci list</code></div></td><td data-of="Take it away again with"><div><code>kermanich ci forget <var>&lt;name&gt;</var></code></div></td></tr>
 </tbody></table>
@@ -64,13 +60,14 @@ Restored from …
 <p><code>kermanich get</code> shows every object. <strong>In this state nothing is started, stopped or changed</strong>, on machines and in clouds. So take your time, and compare with what you expect.</p>
 <h2 id="4-let-it-work">4. Let it work<a class="here" href="#4-let-it-work" aria-label="Link to: 4. Let it work">#</a></h2>
 <div class="note">
-<p><strong>All old machines have to be off for good.</strong> Two installations that both believe to be the real one fight over the same databases and cloud resources. Pull the plugs.</p>
+<p><strong>All members from before have to be off for good.</strong> Two installations that both believe to be the real one fight over the same databases and cloud resources. Pull the plugs.</p>
 </div>
+<p><strong>Does a machine that only ran programs still run?</strong> <a href="#machines-that-ran-on">Bring it back first</a>, before you go on here. If you do not want it back, switch it off too.</p>
 <p>The command first says which machines it does not hear:</p>
 <div class="block run"><p>On <b>m5</b></p><pre tabindex="0" aria-label="Commands on m5"><code>kermanich backup release --why &quot;the building burnt down&quot;</code></pre></div>
 <div class="block out"><pre tabindex="0" aria-label="What it prints"><code>… would count as dead: <var>&lt;list&gt;</var>
 …</code></pre></div>
-<p>Read that list. If all of them are off, say so:</p>
+<p>Read that list, and <strong>trust it and not <code>kermanich node list</code></strong>. Until the release that one still shows the states from the backup: <a href="../reference/known-faults.html#while-a-restored-core-waits-node-list-shows-old-states">it can call a machine lost that is connected</a>. A machine that still runs and was not brought back stands in the list of <code>backup release</code> too, because it does not talk to this core. If all of them are off, say so:</p>
 <div class="block run"><p>On <b>m5</b></p><pre tabindex="0" aria-label="Commands on m5"><code>kermanich backup release --why &quot;the building burnt down&quot; --dead <var>&lt;list&gt;</var></code></pre></div>
 <div class="block out"><pre tabindex="0" aria-label="What it prints"><code>Work goes on here. …</code></pre></div>
 <p>From now on programs start here, as far as there is room:</p>
@@ -90,15 +87,72 @@ kermanich answer …
 kermanich answer <var>&lt;question&gt;</var> from-backup</code></pre><p class="skip">Not tested: needs a bucket. A test of its own does this</p></div>
 <p>The backup of the installation can be older than the newest backup of a volume. So a member looks into the place first, which takes up to five minutes after the release. If <code>from-backup</code> is not offered yet, wait for that. <code>kermanich get Volume/uploads -n /shop</code> lists the backups that it knows.</p>
 <p>For the rest you need your own copies.</p>
-<p><strong>Did a machine with volumes run on, and does it belong to the restored installation now?</strong> Then a later change of such a volume can wait for ever, for example a new size: <a href="../reference/known-faults.html#after-a-restore-a-change-of-a-volume-can-wait-for-ever">Known faults</a>.</p>
-<p>If the disks of an old machine are whole, do not put them into the new one: it does not take over volumes that it did not make. Read them <a href="https://github.com/kermanich/node/blob/main/spec7.md#2-encrypted-volumes">by hand</a>, with the keys that came back with the secrets.</p>
+<p>If the disks of an old machine are whole, do not put them into the new one: it does not take over volumes that it did not make. Read them <a href="https://github.com/kermanich/node/blob/main/spec7.md#2-encrypted-volumes">by hand</a>, with the keys that came back with the secrets. Nobody has tried that after a restore. The key of a volume that is newer than the backup did not come back: only its old machine can open it.</p>
+<h2 id="machines-that-ran-on">Machines that ran on<a class="here" href="#machines-that-ran-on" aria-label="Link to: Machines that ran on">#</a></h2>
+<p>A machine that only runs programs goes on when the core is lost. But it knows the old core by its key, and the restored one has another. So it takes no orders from it until you say so on the machine itself. Do this after step 3 and before <code>kermanich backup release</code>, for each of them. In a drill leave this section out: there the old core is alive.</p>
+<div class="note">
+<p>This ran on five virtual machines on 24 December 2026, with disks of the machines and with Ceph. First the restored core had the name and the address of the old one, later it was another machine with another name and address, as in this guide. Three machines took it each time, and every disk that we looked at held what it held before, also what was written after the backup.</p>
+<p><strong>Do your machines still have the version of the night of 24 December 2026 (<code>core</code> 100f41d)?</strong> It does not know <code>new-core</code>. Then begin with <a href="#if-the-machines-have-the-version-from-before">the new agent</a>.</p>
+</div>
+<p><strong>1. Get a token,</strong> where the restored core is. It counts for 15 minutes. The command prints two ways to use it. You need the second one, <code>new-core</code>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich node replace-key m2</code></pre><p class="skip">Not tested: needs a machine that ran on. A test of its own does this</p></div>
+<p><strong>2. Let the machine look for the old core.</strong> As root on <code>m2</code>:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich-node new-core <var>&lt;token&gt;</var></code></pre><p class="skip">Not tested: needs a machine that ran on. A test of its own does this</p></div>
+<p>It changes nothing yet, and names the addresses at which no core answers.</p>
+<p><strong>3. Look at the old core yourself.</strong> The machine cannot tell a core that is lost from a network that is down. <strong>Two cores that give orders to one disk destroy it.</strong> So go there, or look at its power, and do not trust the network.</p>
+<p><strong>4. Say that it is gone.</strong> On <code>m2</code> again:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich-node new-core <var>&lt;token&gt;</var> --old-core-is-gone</code></pre><p class="skip">Not tested: needs a machine that ran on. A test of its own does this</p></div>
+<p>The machine keeps its keys, its programs and its disks, and nobody has to accept it. If a core that it knows still answers, it refuses, also with these words.</p>
+<p>Now go on with <a href="#4-let-it-work">step 4</a>. Only machines that are really lost belong into <code>--dead</code>. If <code>kermanich node list</code> calls this one <code>lost</code> until then, that is <a href="../reference/known-faults.html#while-a-restored-core-waits-node-list-shows-old-states">a known fault</a>: look at what <code>kermanich backup release</code> lists.</p>
+<ul>
+<li><strong>It says that one of the two is an installation for tests?</strong> That can also be so for a machine that joined an installation for tests with an older version. It has to join anew.</li>
+<li><strong>Are the keys of the machine lost too?</strong> Then <code>kermanich-node new-keys <var>&lt;token&gt;</var> --old-core-is-gone</code>, and <a href="lost-keys.html#new-keys">accept the new key</a>. That was tried only with files, not on a machine.</li>
+<li>We have not tried a power cut during step 4 on a machine, only in a test with files. The same command goes on.</li>
+</ul>
+<h3 id="if-the-machines-have-the-version-from-before">If the machines have the version from before<a class="here" href="#if-the-machines-have-the-version-from-before" aria-label="Link to: If the machines have the version from before">#</a></h3>
+<p>This is for you if you lost the core before you had upgraded from the version of the night of 24 December 2026 (<code>core</code> 100f41d). Restore the core with the programs of the <strong>new</strong> version. That is an exception from <a href="#1-an-empty-machine">step 1</a>. Then:</p>
+<p><strong>First the new agent, on each machine that ran on,</strong> while the core waits for <code>kermanich backup release</code>. It is one file. Bring <code>kermanich-node</code> of the new version to the machine, for example to <code>/root/kermanich-node</code>, and as root there:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>install -m 755 /root/kermanich-node /usr/local/bin/kermanich-node</code></pre><p class="skip">Not tested: needs a machine that ran on with the version from before. A test of its own does this</p></div>
+<p>The programs run on. If the agent was stopped, start it before that: <code>systemctl start kermanich-node</code>. Now do the four steps above, and go on with this page until the questions about the disks are answered.</p>
+<p><strong>Then the rest of the new version.</strong> The other programs of kermanich on these machines are still old. As root on the restored core, with the new programs in <code>/root/kermanich</code>, and with <code>m1</code> for the lost machine:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich node remove m1
+/root/kermanich/kermanich upgrade --from /root/kermanich
+kermanich upgrade finish</code></pre><p class="skip">Not tested: needs a restored core and machines with the version from before. It was done by hand on virtual machines</p></div>
+<ul>
+<li>SSH has to reach each machine as root, <a href="upgrade.html">as for every upgrade</a>. If it does not at the addresses that kermanich uses, name another one in both commands: <code>--at m2=192.0.2.12</code>.</li>
+<li><strong>Have you built the programs yourself?</strong> Then run <code>/root/kermanich/kermanich upgrade pack /root/kermanich</code> before the second line, and add <code>--unsigned</code> to that line.</li>
+<li>Without the first line, <a href="../reference/known-faults.html#upgrade-finish-stops-at-a-dead-machine"><code>upgrade finish</code> stops at the lost machine</a>. Without the second one it stops too.</li>
+</ul>
+<div class="note">
+<p>The new agent and <code>new-core</code> ran twice like this on virtual machines. The rest was done by hand once, on the same machines, with programs that we had built ourselves: three agents were upgraded, all programs there ran on, and seven disks held what they held before the loss. Nobody has tried it with a release.</p>
+</div>
+<h3 id="programs-that-are-newer-than-the-backup">Programs that are newer than the backup<a class="here" href="#programs-that-are-newer-than-the-backup" aria-label="Link to: Programs that are newer than the backup">#</a></h3>
+<p>The restored core does not know what was started after the backup. Such programs run on and keep their disks, and nothing ends them but you, because they may have the newest data. <code>kermanich status</code> names them after the release. If one of them holds a disk that a program of the core needs, <code>kermanich why</code> of that program names it.</p>
+<p>On the machine, as root, look what they are, and stop those that nobody needs:</p>
+<div class="block run"><pre tabindex="0" aria-label="Commands"><code>kermanich-node copies
+kermanich-node stop-copy <var>&lt;id&gt;</var></code></pre><p class="skip">Not tested: needs a machine that ran on. A test of its own does this</p></div>
+<ul>
+<li>Its disks stay. If the core knows the volume, its own program takes the disk over, with everything that was written to it.</li>
+<li><strong>A volume that was made after the backup is unknown to the core.</strong> Its disk stays on the machine, and the core does not use it. If the volume stands in your files, the core makes another one. So copy what you need out of the old one before you stop its program: as root, open disks are under <code>/run/kermanich-node/volumes/</code>. Its key exists only on that machine, so do not uninstall kermanich there and do not give it new keys.</li>
+<li>If the agent does not run, the command says that the program stops when the agent starts.</li>
+</ul>
+<h3 id="their-volumes">Their volumes<a class="here" href="#their-volumes" aria-label="Link to: Their volumes">#</a></h3>
+<p>The machine can have heard later orders than the backup knows, for example a new size. The core goes on after them by itself. Some things it leaves to you:</p>
+<ul>
+<li><strong>A disk that should be deleted, and the machine knows a later order.</strong> The deletion may have been taken back since the backup. Nothing is deleted, and <code>kermanich why Volume/<var>&lt;name&gt;</var></code> says so. <code>kermanich undelete Volume/<var>&lt;name&gt;</var></code> keeps the disk. Put the volume back into your files too, or the next change deletes it again.</li>
+<li><strong>A deletion that was signed before the backup and had not ended</strong> asks for a new signature. Look twice before you sign.</li>
+<li><strong>A <code>class: ceph</code> volume that has moved or grown since the backup.</strong> The core asks before it takes the image. Stop the program that still has it, then <code>kermanich answer <var>&lt;question&gt;</var> take-it</code>. A program that runs with it elsewhere loses its disk.</li>
+<li><strong>A volume that was deleted after the backup.</strong> It is missing now, and the core asks whether to make an empty one. <code>create-empty</code> is right only if you want that. If it is to be deleted, sign for that.</li>
+</ul>
+<p><code>kermanich status</code> shows all these questions. Look there, also if <code>kermanich why</code> of a program says that it goes on by itself: while its volume waits for an answer, that is not so.</p>
+<p>Disks of <a href="../develop/test.html">test environments</a> and captures are not covered: an order for one of them can still wait for ever.</p>
 <h2 id="6-make-it-whole">6. Make it whole<a class="here" href="#6-make-it-whole" aria-label="Link to: 6. Make it whole">#</a></h2>
 <ol>
 <li><strong>Two more members</strong> under new names: <a href="../try/lose-a-server.html#2-add-the-second-server">Survive the loss of a server</a>.</li>
-<li><strong>The other machines</strong>, installed anew: <a href="add-machine.html">Add a machine for programs</a>.</li>
+<li><strong>The other machines</strong> that were lost, installed anew: <a href="add-machine.html">Add a machine for programs</a>.</li>
 <li><strong>The backup.</strong> A restored installation has none, so that a drill never writes among the real ones. <a href="backup.html">Set it up again</a>, at a new place, with a new key. The old place is still read, so that volumes can come back from there, and nothing is written or removed there. The old installation may still be alive and use it, so <code>backup setup</code> refuses the old place itself. When you do not need it any more: <code>kermanich backup forget-old</code>, on each member.</li>
 <li><strong>Your DNS</strong>, if the addresses have changed.</li>
-<li>Forget the dead machines: <code>kermanich node remove <var>&lt;machine&gt;</var></code>. If the new machine has the name of a dead one, the command names both and asks for the ID of the one that goes. Every other command means the living one.</li>
+<li>Forget the dead machines: <code>kermanich node remove <var>&lt;machine&gt;</var></code>. A lost machine can stand there twice, dead and new. If the new machine has the name of a dead one, the command names both and asks for the ID of the one that goes. Every other command means the living one.</li>
 </ol>
 <h2 id="when-is-it-over">When is it over?<a class="here" href="#when-is-it-over" aria-label="Link to: When is it over?">#</a></h2>
 <p><code>kermanich status</code> says <code>settled</code>, <code>kermanich member list</code> shows three members, and <code>kermanich doctor</code> finds nothing, also not about the backup.</p>
